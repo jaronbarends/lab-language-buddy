@@ -3,6 +3,9 @@
 - Styling is CSS Modules naast het component, over het design system in
   `src/app/tokens/` (`colors`, `type`, `sizes`, `borders`, `animation`), `reset.css` en
   `elements.css`. Gebruik de tokens; voer geen losse waarden in voor kleur, spacing of radius.
+- Waarvoor de tokens en componenten dienen (de betekenis van elke kleur, welk component wanneer,
+  de schrijfstijl van UI-tekst) staat in `docs/huisstijl.md`; de korte regels laden vanzelf uit
+  `.claude/rules/huisstijl.md`.
 - De tokens, `reset.css` en `elements.css` zijn overgenomen uit de bestaande Language
   Buddy-app en zijn nu van deze app zelf.
 - `language-buddy.tsx` bezit de session reducer, rendert per phase en geeft state als props

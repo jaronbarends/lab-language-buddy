@@ -23,8 +23,8 @@ Jarón wil toekomstige features in dezelfde stijl bouwen. Die stijl stond verspr
   correctie (PDR-005, Hoe de correctie eruitziet) en meer. Een overzicht ontbrak.
 - `src/components/CLAUDE.md` zei alleen "gebruik de tokens". De betekenis van de kleuren, welk
   component wanneer, en de schrijfstijl van UI-tekst stonden nergens.
-- UI-tekst ontstaat ook buiten `src/components/`: foutmeldingen in `src/lib`, de titel en het
-  manifest in `src/app`. Daar laadt die `CLAUDE.md` niet.
+- UI-tekst ontstaat ook buiten `src/components/`: foutmeldingen in `src/lib` en `src/hooks`, de
+  titel en het manifest in `src/app`. Daar laadt die `CLAUDE.md` niet.
 - Het oude Claude Design-project, dat nu naast de repo staat in `resources/oude-claude-designs/`,
   wijkt op punten af van de code: het nummert de kleurschalen andersom, heeft 16px als basis in
   plaats van 18px en maakt de live-stip blauw in plaats van roze.
@@ -45,8 +45,10 @@ Dit is geen incident (geen regel in het incidentregister).
   `src/app/elements.css` en `src/components` (HDR-008, Een driftsignaal meldt wanneer de code die
   een leidend document beschrijft is doorgegroeid).
 - **`.claude/rules/huisstijl.md`** draagt de korte regels voor builders en laadt bij werk in
-  `src/components`, `src/app` en `src/lib`. `src/components/CLAUDE.md` krijgt een verwijsregel; de
-  contexttabel in de root-`CLAUDE.md` krijgt een rij.
+  `src/components`, `src/app`, `src/lib` en `src/hooks`. `src/hooks` kwam erbij na de review van
+  de pull request (11-12-2026): daar maakt de chat-driver de foutmelding die de gebruiker ziet.
+  `src/components/CLAUDE.md` krijgt een verwijsregel; de contexttabel in de root-`CLAUDE.md`
+  krijgt een rij.
 - **Schrijfstijl hoort erbij**, maar alleen voor de tekst van de app zelf. Wat de AI zegt (PDR-007,
   Persona van de AI) en de uitleg in de correctie vallen erbuiten.
 
@@ -70,8 +72,9 @@ De keuzes van Jarón (2026-11-17):
 Afgewogen door de lead:
 
 - **Geen waarden in het document.** De waarden staan in de CSS; een kopie zou weglopen.
-- **`src/lib` niet in het werkgebied.** De meeste wijzigingen daar raken geen UI-tekst, en elke
-  wijziging zou de huisstijl als achterstallig melden. Het rules-bestand laadt er wel.
+- **`src/lib` en `src/hooks` niet in het werkgebied.** De meeste wijzigingen daar raken geen
+  UI-tekst, en elke wijziging zou de huisstijl als achterstallig melden. Het rules-bestand laadt er
+  wel.
 
 ## Grenzen
 
@@ -79,9 +82,10 @@ Afgewogen door de lead:
   reconcileert nu ook de huisstijl (HDR-026, Een pull request die code in een werkgebied raakt,
   sluit met een reconciliatie). `src/components` viel al onder de reconciliatie via zijn eigen
   `CLAUDE.md` en de software-balans; het is één document meer in dezelfde DFT.
-- **Drift in foutmeldingen wordt niet gesignaleerd**, omdat `src/lib` buiten het werkgebied valt.
-- **Het rules-bestand laadt ook bij `src/lib`-bestanden zonder UI-tekst**; dat kost een paar
-  dozijn regels context.
+- **Drift in foutmeldingen wordt niet gesignaleerd**, omdat `src/lib` en `src/hooks` buiten het
+  werkgebied vallen.
+- **Het rules-bestand laadt ook bij bestanden in `src/lib` en `src/hooks` zonder UI-tekst**; dat
+  kost een paar dozijn regels context.
 - **Het karakter (§ 1) is afgeleid** uit de ontwerprondes en de code, niet door Jarón geformuleerd.
   Het document stond op `concept` tot Jarón het accepteerde; dat deed hij op 2026-12-11, waarna
   het op `v1` ging en de wijzigingen in beide `CLAUDE.md`'s erbij kwamen.

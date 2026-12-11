@@ -380,7 +380,7 @@ documents:
     read_when: laadt vanzelf voor components, hooks, STT-code en CSS.
   - path: .claude/rules/huisstijl.md
     what: De huisstijl in korte regels voor builders (kleur, typografie, diepte, beweging, componenten, iconen, UI-tekst); verwijst naar docs/huisstijl.md.
-    read_when: laadt vanzelf bij werk in src/components, src/app of src/lib.
+    read_when: laadt vanzelf bij werk in src/components, src/app, src/lib of src/hooks.
   - path: .claude/agents/builder.md
     what: Agent die één afgebakende taak binnen een bestandsgrens uitvoert; rapporteert in zeven velden.
     read_when: je een bouwtaak delegeert, alleen of parallel aan andere builders.

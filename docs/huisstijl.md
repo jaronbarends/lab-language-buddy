@@ -63,8 +63,10 @@ Vier kenmerken dragen het:
 De schalen lopen van `50` (lichtst) tot `950` (donkerst). Let op: het oude ontwerp nummert
 andersom, daar is `pink-50` het donkerst.
 
-De enige primitieve kleur in een component is `--color-blue-50` in de evaluatiesectie, bewust:
-"info" is daar te algemeen (PDR-005, Hoe de correctie eruitziet). De dev-tools in
+Twee componenten gebruiken een primitieve kleur, allebei met een reden. De evaluatiesectie
+gebruikt `--color-blue-50`, bewust: "info" is daar te algemeen (PDR-005, Hoe de correctie
+eruitziet). De haarlijn rond een vlag is `--color-gray-900` op 16% dekking: een vlag met wit aan de
+rand loopt anders weg in de witte kaart (comment in `ui/flag-icon.module.css`). De dev-tools in
 `src/components/dev/` vallen buiten de huisstijl.
 
 ### Wat elke kleur betekent
@@ -125,8 +127,8 @@ Beide worden via `next/font` geladen; de familie-tokens verwijzen naar wat die g
 | `--font-weight-heading`, `--font-weight-label` | semibold | Koppen, bijschriften, taalkaarten, de select (dicht), de AI/Me-opties |
 | `--font-weight-button` | bold | Knoppen |
 
-**Regelhoogte.** `--line-height-body` (1.5) voor lopende tekst, `--line-height-body-tight` (1.25)
-voor bubbels en knoppen (PDR-004), `--line-height-heading` (1.2) voor koppen.
+**Regelhoogte.** `--line-height-body` voor lopende tekst, `--line-height-body-tight` voor bubbels
+en knoppen (PDR-004), `--line-height-heading` voor koppen.
 
 **Bijzondere opmaak.**
 
@@ -189,8 +191,8 @@ schuivende pil. De timings van de bubbels zijn eigen aan die feature en staan in
 `conversation-thread.module.css`, niet in de tokens.
 
 **Reduced motion.** Elke animatie heeft een variant voor `prefers-reduced-motion: reduce`: geen
-ring om de stip, stilstaande puntjes, indrukken zonder verschuiving. Een nieuwe animatie krijgt die
-variant ook.
+ring om de stip, stilstaande puntjes, en een knop of kaart die bij indrukken meteen inzakt, zonder
+overgang. Een nieuwe animatie krijgt die variant ook.
 
 ## 6. Componenten
 

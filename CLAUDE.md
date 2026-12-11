@@ -164,7 +164,7 @@ machineleesbare inhoudsopgave: lees die eerst en open dan alleen het document da
 | Safari / iPhone | `.claude/rules/safari-ios.md` | wanneer componenten, hooks of STT-code worden aangeraakt |
 | Next.js 16 | `.claude/rules/nextjs-16.md` | wanneer een bestand in `src/app/`, `src/components/` of `next.config.ts` wordt aangeraakt |
 | Design system, componenten | `src/components/CLAUDE.md` | bij werk in `src/components/` |
-| Huisstijl | `.claude/rules/huisstijl.md` + `docs/huisstijl.md` | de regels wanneer een bestand in `src/components/`, `src/app/` of `src/lib/` wordt aangeraakt; het document op aanvraag, vóór een scherm, component, kleur, animatie of UI-tekst |
+| Huisstijl | `.claude/rules/huisstijl.md` + `docs/huisstijl.md` | de regels wanneer een bestand in `src/components/`, `src/app/`, `src/lib/` of `src/hooks/` wordt aangeraakt; het document op aanvraag, vóór een scherm, component, kleur, animatie of UI-tekst |
 | Providers, state machine | `src/lib/CLAUDE.md` | bij werk in `src/lib/` |
 | Beslissingen | `docs/grootboek/` (ADR, PDR, HDR), via de registers en `docs/index.yml` | op aanvraag |
 | Code-architectuur | `docs/code-architectuur.md` + `docs/code-architectuur-register.json` | op aanvraag; vóór het splitsen of laten groeien van een bestand |

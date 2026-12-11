@@ -3,6 +3,7 @@ paths:
   - "src/components/**"
   - "src/app/**"
   - "src/lib/**"
+  - "src/hooks/**"
 ---
 
 # Huisstijl

@@ -113,3 +113,17 @@ dfts:
       - src/components/CLAUDE.md
     getoetst-tegen: b66a147
     bestand: dft-008-reconciliatie-na-enter-en-escape-in-het-bewerkvak.md
+  - id: "DFT-009"
+    titel: "Reconciliatie na de gedeelde STT-lifecycle-helper — geen drift"
+    status: resolved
+    datum: 2026-12-11
+    aanleiding: "Reconciliatie per pull request (HDR-026) voor de branch stt-lifecycle: vier commits (0486fa6, 2da6107, 63abc7c, 5a9e058; ADR-012, versie 1.1) raken src/lib/stt, het werkgebied van de balans en van src/lib/CLAUDE.md. Kosten: niet gemeten, Jarón wilde zonder meting doorwerken"
+    bevindingen: 0
+    hoog: 0
+    midden: 0
+    laag: 0
+    documenten:
+      - docs/grootboek/software-architectuur.md
+      - src/lib/CLAUDE.md
+    getoetst-tegen: 5a9e058
+    bestand: dft-009-reconciliatie-na-de-lifecycle-helper.md

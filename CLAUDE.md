@@ -60,6 +60,10 @@ dan in plaats van een van beide blind te volgen.
   gereedschap op steunt (`CLAUDE.md`, `README.md`, `SKILL.md`, `index.yml`, registerbestanden, namen
   van agents en skills) blijven Engels. Houd vaktermen Engels in plaats van Nederlandse
   termen te verzinnen (hook, worktree, branch, dryrun; niet "werkboom" of "droogloop").
+- **Datums** (HDR-014, Documentatie is Nederlands; code, UI en commits blijven Engels). In lopende
+  tekst staat een datum voluit als dag-maand-jaar: `13-10-2026`, nooit maand-dag zoals `10-13` of
+  `10/13`. Gestructureerde velden blijven `YYYY-MM-DD`, omdat scripts ze zo lezen: `Date` van een
+  record, en `datum` en de andere datumvelden in registers en front matter.
 - **Geen AI-of-zelf-oordelen.** Dit project is een experiment in bouwen met een AI die het
   meeste van de code schrijft. Sla de eenregelige aanbeveling "laat AI dit genereren / schrijf dit
   zelf" en de framing van de Next.js/TypeScript-leerdoelen uit de globale instructies over. Wijzen

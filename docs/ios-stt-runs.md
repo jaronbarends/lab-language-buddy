@@ -1,6 +1,6 @@
 # iPhone: native spraakherkenning, tweede beurt en volume — samenvatting van de runs
 
-De runs achter kwestie K9 in JNL-004 (Openstaande kwesties; gevonden 10-13, onderzocht 10-14).
+De runs achter kwestie K9 in JNL-004 (Openstaande kwesties; gevonden 13-10-2026, onderzocht 14-10-2026).
 Eén iPhone (iOS-versie niet vastgelegd), Safari, `NEXT_PUBLIC_STT_PROVIDER=native` tenzij een
 rij Deepgram zegt, Nederlands tenzij anders vermeld, de AI opent het gesprek, twee beurten van
 de gebruiker per run.

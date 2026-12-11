@@ -49,7 +49,7 @@ alleen in de component.
 `microphoneIsLive` komt uit de review van stage 3. De recorder start pas in de `onopen` van de
 socket, dus woorden die werden gezegd terwijl het token en de socket nog werden opgezet, gingen
 verloren, terwijl het scherm al "Listening…" met een levende stip toonde. Dat was in strijd met de
-definitie van de stip van 09-25. De formulering is van Jarón; de vlag en de actie zijn door de
+definitie van de stip van 25-09-2026. De formulering is van Jarón; de vlag en de actie zijn door de
 agent voorgesteld.
 
 `getPreviousInteractionId` komt uit een review: de server rekent erop dat beide aanroepen een
@@ -58,12 +58,12 @@ bericht laten aftakken van dezelfde beurt, en niets dwong dat af.
 ## Voorgeschiedenis
 
 - **State context.** Eerst waren er een state context, `useSession` en `useConversation`. Die zijn
-  op 09-29 verwijderd: ze werden nooit gebruikt, want `LanguageBuddy` narrowt al op `phase` en
+  op 29-09-2026 verwijderd: ze werden nooit gebruikt, want `LanguageBuddy` narrowt al op `phase` en
   geeft `turns` en `turnState` door. **Open optie:** een state context plus een narrowende
   `useConversation()` (die buiten de `conversation`-phase gooit) opnieuw toevoegen als een diepere
   component of een hook van stage 2 of 3 anders state moet doorgeven via props. Doen als dat
   praktisch is, niet eerder.
-- **De afleiding van de vorige interactie-id.** Een eerdere stap van 10-10 liet die afleiding
+- **De afleiding van de vorige interactie-id.** Een eerdere stap van 10-10-2026 liet die afleiding
   dubbel staan. `getPreviousInteractionId` heeft die stap vervangen.
 
 ## Gevolgen

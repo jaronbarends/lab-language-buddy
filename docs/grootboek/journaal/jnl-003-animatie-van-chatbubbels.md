@@ -237,7 +237,7 @@ al doet. De meeleesvertraging van K5 verdwijnt dan ook voor die gebruikers.
 
 ### K9 — Overlap met ander animatiewerk
 
-Het plan heeft een pulse gepland voor de stip van de actieve microfoon (besluitenlog, 09-25) en de
+Het plan heeft een pulse gepland voor de stip van de actieve microfoon (besluitenlog, 25-09-2026) en de
 mens heeft na de TTS-latentiemetingen een richting van puntjes en bounce genoemd. **Vraag:** in of
 buiten dit journaal? Standaard: erbuiten, om dit journaal bij de bubbels te houden.
 
@@ -361,7 +361,7 @@ verschijnt nadat de thread is gemount animeert: de thread houdt zijn aantal beur
 vast in lazy state (de baseline zei een ref; de lazy state is hetzelfde idioom als
 `startedAsThinking` in de AI-bubbel en voorkomt het lezen van een ref tijdens het renderen). Een
 dev-only previewknop toont de verstuurde bubbel zonder gesprek (zie `docs/plan.md`, besluitenlog
-10-27).
+27-10-2026).
 
 Guidance-resultaat voor de proef (alleen feiten, het oordeel is aan de mens): de Modern Web
 Guidance was het op alle inhoudelijke punten eens met de baseline (een gedeelde module, alleen
@@ -657,7 +657,7 @@ cosmetische punten hierboven.
   vertraagde tekstfade. K3 blijft open voor tuning; K10 heeft feiten maar geen oordeel.
 - **2026-10-27 — timing vastgelegd, K11 en K12 geopend.** De mens is tevreden met de timing en wil
   hem houden. Een dev-only preview van de AI-bubbel is toegevoegd om de overgang opnieuw af te
-  spelen (zie `docs/plan.md`, besluitenlog 10-27; een eerste poging via de reducer werd in review
+  spelen (zie `docs/plan.md`, besluitenlog 27-10-2026; een eerste poging via de reducer werd in review
   afgewezen). K11: de bubbel van de gebruiker animeren bij Send. K12: spraakstart na de onthulling,
   geparkeerd. K5 ongewijzigd.
 - **2026-10-27 — K11 gebouwd.** De bubbel van de gebruiker onthult bij het versturen, met de tekst

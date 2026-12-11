@@ -15,8 +15,8 @@ andere Gemini-modellen gedaan.
 
 Gemini als leverancier lag vooraf vast (`docs/plan.md` → Fixed constraints); het specifieke
 model niet. `flash-lite` is het goedkope uiteinde van de familie, wat past bij een persoonlijk
-project dat dagelijks door zijn eigen bouwer wordt gebruikt. De metingen in het plan (10-06 tot
-10-10) beschrijven hoe goed dit model zijn taak uitvoert; ze vergelijken het niet met een ander
+project dat dagelijks door zijn eigen bouwer wordt gebruikt. De metingen in het plan (06-10-2026 tot
+10-10-2026) beschrijven hoe goed dit model zijn taak uitvoert; ze vergelijken het niet met een ander
 model.
 
 ## Gevolgen

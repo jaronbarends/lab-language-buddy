@@ -79,7 +79,7 @@ hdrs:
     datum: 2026-10-27
     implementatie-datum: 2026-10-27
     beslissing: "Records worden vóór de merge hernummerd, niet erna: npm run docs:renumber hernummert de botsende records van de branch, docs:check faalt op een dubbel id, en een guard-hook houdt een merge van arc/arc-main of main tegen tot het script is gedraaid"
-    notitie: "Draait de volgorde van HDR-005 om (hernummeren vóór het mergen) en vervangt de handmatige controle daarvan. Eerste geautomatiseerde test in de repo, alleen voor scripts (plan, log 10-27). Geprobeerd op een wegwerp-worktree van arc/bubble-animation: HDR-006 naar HDR-007"
+    notitie: "Draait de volgorde van HDR-005 om (hernummeren vóór het mergen) en vervangt de handmatige controle daarvan. Eerste geautomatiseerde test in de repo, alleen voor scripts (plan, log 27-10-2026). Geprobeerd op een wegwerp-worktree van arc/bubble-animation: HDR-006 naar HDR-007"
     bestand: hdr-007-mechanisch-hernummeren.md
   - id: "HDR-008"
     titel: "Een driftsignaal meldt wanneer de code die een leidend document beschrijft is doorgegroeid"
@@ -150,13 +150,13 @@ hdrs:
   - id: "HDR-014"
     titel: "Documentatie is Nederlands; code, UI en commits blijven Engels"
     status: implemented
-    versie: "1.1"
+    versie: "1.2"
     implementatie: 100
     omgeving: geen
     datum: 2026-10-30
     implementatie-datum: 2026-11-07
-    beslissing: "Alle documentatie die geen code is (grootboek, CLAUDE.md-bestanden, rules, agent- en skill-instructies, hook-meldingen, docs/) is Nederlands; code, code-comments, UI-teksten, commitberichten, README.md, AGENTS.md en spikes/ blijven Engels; bestaande Engelse documenten worden vertaald"
-    notitie: "Regel staat in de drie taalregels van de leidende documenten; de vertaalronde is op 2026-11-07 afgerond (uitzondering: de prompttemplates van de skill stage-review blijven Engels). Bestandsnamen van documenten volgen sinds 2026-11-06 de taal van hun inhoud (versie 1.1). Vertalen is geen nieuwe beslissing (HDR-001). De labels Status/Date/Implementation blijven Engels omdat scripts/records.mjs ze leest (HDR-012). Geen check op taal: pas bouwen bij herhaling"
+    beslissing: "Alle documentatie die geen code is (grootboek, CLAUDE.md-bestanden, rules, agent- en skill-instructies, hook-meldingen, docs/) is Nederlands; code, code-comments, UI-teksten, commitberichten, README.md, AGENTS.md en spikes/ blijven Engels; bestaande Engelse documenten worden vertaald. Datums in lopende tekst staan als dag-maand-jaar (13-10-2026), nooit maand-dag; gestructureerde velden blijven YYYY-MM-DD"
+    notitie: "Regel staat in de drie taalregels van de leidende documenten; de vertaalronde is op 2026-11-07 afgerond (uitzondering: de prompttemplates van de skill stage-review blijven Engels). Bestandsnamen van documenten volgen sinds 2026-11-06 de taal van hun inhoud (versie 1.1). Vertalen is geen nieuwe beslissing (HDR-001). De labels Status/Date/Implementation blijven Engels omdat scripts/records.mjs ze leest (HDR-012). Geen check op taal: pas bouwen bij herhaling. Versie 1.2 (11-12-2026): de datumregel, maatregel van het incidentpatroon date-month-first; de maand-dag-datums in 25 documenten onder docs/ zijn omgezet, bestaande ISO-datums in lopende tekst blijven staan (keuze van Jarón)"
     bestand: hdr-014-documentatie-nederlands.md
   - id: "HDR-015"
     titel: "plan.md vervalt als bron; beslissingen leven in het grootboek"
@@ -189,7 +189,7 @@ hdrs:
     datum: 2026-09-23
     implementatie-datum: 2026-09-23
     beslissing: "De app heeft geen testsuite (handmatige verificatie); scripts onder scripts/ die documenten herschrijven krijgen wel een node:test-test"
-    notitie: "Overgezet uit plan.md (HDR-015): het besluit van 09-23 (geen tests) is op 10-27 versmald met de uitzondering voor scripts; de huidige stand staat in Besluit, de eerste stand in Voorgeschiedenis. Versie 1.1 (2026-11-15): de test is verplicht voor een script dat documenten herschrijft; test:scripts draait daarnaast tests voor checks die alleen lezen en voor twee hooks, zonder regel daarvoor, al sinds 2026-10-27. Proef besluiten toetsen, tweede ronde (getoetst: HDR-016, HDR-017, HDR-018)"
+    notitie: "Overgezet uit plan.md (HDR-015): het besluit van 23-09-2026 (geen tests) is op 27-10-2026 versmald met de uitzondering voor scripts; de huidige stand staat in Besluit, de eerste stand in Voorgeschiedenis. Versie 1.1 (2026-11-15): de test is verplicht voor een script dat documenten herschrijft; test:scripts draait daarnaast tests voor checks die alleen lezen en voor twee hooks, zonder regel daarvoor, al sinds 2026-10-27. Proef besluiten toetsen, tweede ronde (getoetst: HDR-016, HDR-017, HDR-018)"
     bestand: hdr-017-geen-testsuite-behalve-scripts.md
   - id: "HDR-018"
     titel: "Contextlagen en een drift-check voor de documentatie"
@@ -200,7 +200,7 @@ hdrs:
     datum: 2026-10-20
     implementatie-datum: 2026-10-20
     beslissing: "De context is gelaagd (.claude/rules, CLAUDE.md in src/components en src/lib, docs/index.yml als register, .claude/agents) en npm run docs:check maakt van drift in de documentatie een falend commando"
-    notitie: "Overgezet uit plan.md (HDR-015): één logrij van 10-20. De regel dat parallelle builders plan.md niet bewerken is vervallen met het plan. Versie 1.1 (2026-11-15): docs/adr/ is sinds het grootboek docs/grootboek/adr/; de lijst in het record is de stand van 2026-10-20, de actuele lagen staan in de tabel van de root-CLAUDE.md. Proef besluiten toetsen, tweede ronde (getoetst: HDR-016, HDR-017, HDR-018)"
+    notitie: "Overgezet uit plan.md (HDR-015): één logrij van 20-10-2026. De regel dat parallelle builders plan.md niet bewerken is vervallen met het plan. Versie 1.1 (2026-11-15): docs/adr/ is sinds het grootboek docs/grootboek/adr/; de lijst in het record is de stand van 2026-10-20, de actuele lagen staan in de tabel van de root-CLAUDE.md. Proef besluiten toetsen, tweede ronde (getoetst: HDR-016, HDR-017, HDR-018)"
     bestand: hdr-018-contextlagen-en-drift-check.md
   - id: "HDR-019"
     titel: "Elke stage verifiëren op de iPhone"

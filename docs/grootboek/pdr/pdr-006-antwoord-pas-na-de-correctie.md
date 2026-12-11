@@ -38,9 +38,9 @@ TTS-audio wordt niet vooraf opgehaald terwijl het antwoord op de evaluatie wacht
 
 ## Voorgeschiedenis
 
-Dezelfde dag, 10-08, is één punt teruggedraaid:
+Dezelfde dag, 08-10-2026, is één punt teruggedraaid:
 
-1. **Ophalen kan eerder beginnen.** De eerste versie van het besluit (10-08) zei dat het ophalen
+1. **Ophalen kan eerder beginnen.** De eerste versie van het besluit (08-10-2026) zei dat het ophalen
    van de audio eerder kan starten.
 2. **Niet vooraf ophalen.** Een latere rij van dezelfde dag draaide dat terug: terwijl het antwoord op de evaluatie
    wacht, wordt geen TTS-audio opgehaald. Reden: vooraf ophalen vraagt extra state en levert
@@ -54,6 +54,6 @@ Dezelfde dag, 10-08, is één punt teruggedraaid:
   afgewacht en afgebroken is de eigen call van ADR-007 (Evaluatie per beurt, in een eigen call).
 - De correctie die vóór het antwoord moet verschijnen, staat in de bubbel van de gebruiker; hoe
   die eruitziet staat in PDR-005 (Hoe de correctie eruitziet).
-- De stand van 10-08, ten tijde van het besluit (het record is inmiddels `implemented`): de 13
+- De stand van 08-10-2026, ten tijde van het besluit (het record is inmiddels `implemented`): de 13
   reducer-scenario's waren gedraaid met een wegwerpscript via de type stripping van Node; de
   drivers en de time-out van 10 seconden waren toen nog niet in een browser gedraaid.

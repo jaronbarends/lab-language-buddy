@@ -50,7 +50,7 @@ daarom is de procedure "vóór de merge" en niet "wanneer dan ook".
 - **Eerste geautomatiseerde test in deze repo.** `scripts/renumber-records.test.mjs`, met
   `node:test` (zit in Node, geen dependency), uitgevoerd door `npm run test:scripts`. Het plan
   zei "geen testsuite" (`docs/plan.md`, Decisions); nu staat er dat de app er geen heeft en dat
-  scripts die documenten herschrijven een test krijgen (decision log 10-27). Open vraag 2 in het
+  scripts die documenten herschrijven een test krijgen (decision log 27-10-2026). Open vraag 2 in het
   plan, tests voor de app, blijft ongewijzigd.
 - **Uitgevoerd op het echte geval** op 2026-10-27 in een wegwerp-worktree van
   `arc/bubble-animation`: de Modern Web Guidance-proef ging van HDR-006 naar HDR-007, vijf

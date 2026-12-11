@@ -23,7 +23,7 @@ De gestippelde rand van de luisterbubbel is weggelaten.
 
 ## Waarom
 
-De stip is de indicator dat de microfoon live is, en de pulse was al sinds 09-25 gepland. De
+De stip is de indicator dat de microfoon live is, en de pulse was al sinds 25-09-2026 gepland. De
 gestippelde rand zei hetzelfde als de stip: twee signalen voor één toestand, en hij week af van de
 referentie.
 
@@ -40,7 +40,7 @@ nodig had (proef HDR-013: Modern Web Guidance proberen op de bubbelanimatie, met
 ## Voorgeschiedenis
 
 - De stip was eerst 8 px en pulseerde niet; de pulse stond als plan.
-- Op 10-27 is de pulse gebouwd. Alleen die ene regel met zijn keyframes is in het bestand van de
+- Op 27-10-2026 is de pulse gebouwd. Alleen die ene regel met zijn keyframes is in het bestand van de
   originele app gelezen, op Jaróns aanwijzing.
 
 ## Gevolgen

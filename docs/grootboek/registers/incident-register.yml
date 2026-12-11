@@ -216,3 +216,11 @@ patronen:
       - datum: 2026-11-13
         wat: "Jarón gaf akkoord om de checker op het transcript van één sessie te draaien; de opdracht aan de reviewer van de id-with-title-hook zei alleen 'lees de transcripten niet in je context, replay mag', zonder die grens. De reviewer draaide scripts over alle 45 transcripten van het project (alleen tellingen en geanonimiseerde vormen)"
         bron: "rapport van de reviewer van de id-with-title-hook, gemeld door de lead"
+  - patroon: date-month-first
+    titel: "Een datum in lopende tekst staat als maand-dag, de Amerikaanse volgorde"
+    maatregel: HDR-014
+    beoordeeld-tot: 1
+    incidenten:
+      - datum: 2026-12-11
+        wat: "In 25 documenten onder docs/ stonden datums zonder jaar als maand-dag, zoals 10-13 voor 13 oktober 2026. Jarón las dat als Amerikaanse notatie en zei dat datums die nooit mogen hebben; rechtgezet naar 13-10-2026"
+        bron: "correctie van Jarón bij docs/ios-stt-runs.md"

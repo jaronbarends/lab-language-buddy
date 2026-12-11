@@ -22,7 +22,7 @@ bestanden en git, en een verkeerde hernummering wordt pas maanden later gevonden
 ## Voorgeschiedenis
 
 Het besluit begon als "geen testsuite": alleen handmatige verificatie voor de app, met één
-uitzondering voor scripts onder `scripts/` die documenten herschrijven. Op 10-27 is dat versmald
+uitzondering voor scripts onder `scripts/` die documenten herschrijven. Op 27-10-2026 is dat versmald
 tot de huidige stand hierboven: de app heeft er nog steeds geen, maar zo'n script krijgt een test
 met `node:test`.
 

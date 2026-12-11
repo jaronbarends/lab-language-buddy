@@ -47,14 +47,14 @@ De Deepgram-provider doet live transcriptie met een eigen set keuzes:
 - **Abort.** Een geannuleerde of verlopen start liet de tokenaanvraag doorlopen, en de check
   was het enige tussen een late token en een socket. Het advies van de review, en van de agent,
   was alleen een commentaar; Jarón koos de abort. De Deepgram-route moest op een iPhone worden
-  nagelopen. Kruisverwijzing, niet uit de rijen van dit record: op 10-19 is dat geprobeerd, zie
+  nagelopen. Kruisverwijzing, niet uit de rijen van dit record: op 19-10-2026 is dat geprobeerd, zie
   ADR-012 (ElevenLabs Scribe-provider).
 
 ## Voorgeschiedenis
 
-De eerste versie (10-03) controleerde het opnameformaat en verstuurde `MICROPHONE_STARTED` direct
-na `start()`. Dat is op 10-05 verplaatst naar het `start`-event, om de reden onder Waarom. De
-Deepgram-code stond eerst in `use-live-transcription.ts`; die is op 10-12 uit de hook gehaald. De tokenroute heette eerst `api/stt/token` en is op 10-19
+De eerste versie (03-10-2026) controleerde het opnameformaat en verstuurde `MICROPHONE_STARTED` direct
+na `start()`. Dat is op 05-10-2026 verplaatst naar het `start`-event, om de reden onder Waarom. De
+Deepgram-code stond eerst in `use-live-transcription.ts`; die is op 12-10-2026 uit de hook gehaald. De tokenroute heette eerst `api/stt/token` en is op 19-10-2026
 hernoemd naar `deepgram-token`, zie ADR-009 (STT: providerkeuze en configuratie).
 
 ## Gevolgen

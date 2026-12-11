@@ -75,7 +75,7 @@ een zichtbare bubbel met Send uitgeschakeld. Daarna gecontroleerd op een iPhone,
 poging was mislukt: het gedraagt zich. Dat dekte Enter, het toetsenbord en autocorrect, de open
 risico's.
 
-De rij van 09-30 over `Bubble` kende een `as`-prop (`p` of `div`). Die is op 10-08 vervallen;
+De rij van 30-09-2026 over `Bubble` kende een `as`-prop (`p` of `div`). Die is op 08-10-2026 vervallen;
 `thinking-bubble.tsx` en `draft-review.tsx` verloren daardoor hun `as="div"`.
 
 ## Gevolgen

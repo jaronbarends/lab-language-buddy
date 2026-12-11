@@ -223,3 +223,11 @@ patronen:
       - datum: 2026-11-17
         wat: "Het Claude Design-canvas op claude.ai laadde (titel zichtbaar), maar screenshot en get_page_text liepen drie keer vast op 'script injection timed out'. Eerder gebeurde dit op localhost en lag het aan de site-toegang van de extensie ('on click'); of dat hier ook de oorzaak is, is niet vastgesteld"
         bron: "de agent zelf, bij het openen van het design voor een huisstijl"
+  - patroon: date-month-first
+    titel: "Een datum in lopende tekst staat als maand-dag, de Amerikaanse volgorde"
+    maatregel: HDR-014
+    beoordeeld-tot: 1
+    incidenten:
+      - datum: 2026-12-11
+        wat: "In 25 documenten onder docs/ stonden datums zonder jaar als maand-dag, zoals 10-13 voor 13 oktober 2026. Jarón las dat als Amerikaanse notatie en zei dat datums die nooit mogen hebben; rechtgezet naar 13-10-2026"
+        bron: "correctie van Jarón bij docs/ios-stt-runs.md"

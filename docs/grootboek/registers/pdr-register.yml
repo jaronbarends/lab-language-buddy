@@ -37,7 +37,7 @@ pdrs:
     datum: 2026-09-24
     implementatie-datum: 2026-09-24
     beslissing: "Het live transcript staat in de control bar, niet in de thread; listening, reviewing en editing delen één set bediening zonder Stop"
-    notitie: "Overgezet uit plan.md (HDR-015): decision log, twee rijen van 09-24; de derde rij (editing als eigen beurtstatus) is ADR-006. Proefrecord van de overzetting"
+    notitie: "Overgezet uit plan.md (HDR-015): decision log, twee rijen van 24-09-2026; de derde rij (editing als eigen beurtstatus) is ADR-006. Proefrecord van de overzetting"
     bestand: pdr-003-een-set-bediening-zonder-stop.md
   - id: "PDR-004"
     titel: "Tekst in spraakbubbels: regelhoogte 1.25 en gewicht medium"
@@ -48,7 +48,7 @@ pdrs:
     datum: 2026-09-30
     implementatie-datum: 2026-09-30
     beslissing: "Alle spraakbubbels gebruiken --line-height-body-tight (1.25) en --font-weight-medium; de conceptbubbel komt daarmee overeen met het live transcript; de foutbox is geen bubbel"
-    notitie: "Overgezet uit plan.md (HDR-015): decision log, drie rijen van 09-30, met 1.3 als ingehaalde tussenstap. Proefrecord van de overzetting"
+    notitie: "Overgezet uit plan.md (HDR-015): decision log, drie rijen van 30-09-2026, met 1.3 als ingehaalde tussenstap. Proefrecord van de overzetting"
     bestand: pdr-004-tekst-in-spraakbubbels.md
   - id: "PDR-005"
     titel: "Hoe de correctie eruitziet"
@@ -92,7 +92,7 @@ pdrs:
     datum: 2026-09-24
     implementatie-datum: 2026-09-24
     beslissing: "De knop heeft twee varianten (primary, secondary) met elk een eigen uitgeschakelde stijl, Reply is een primaire knop, en de horizontale padding is 16px"
-    notitie: "Overgezet uit plan.md (HDR-015): drie logrijen (09-24, 09-24, 09-30). De 320px-breuk van Cancel edit staat nog open en komt in het JNL met open kwesties"
+    notitie: "Overgezet uit plan.md (HDR-015): drie logrijen (24-09-2026, 24-09-2026, 30-09-2026). De 320px-breuk van Cancel edit staat nog open en komt in het JNL met open kwesties"
     bestand: pdr-008-knoppen.md
   - id: "PDR-009"
     titel: "De live-indicator"
@@ -103,7 +103,7 @@ pdrs:
     datum: 2026-09-25
     implementatie-datum: 2026-09-25
     beslissing: "De stip in de luisterbubbel is een indicator dat de microfoon live is, staat er precies zolang de microfoon live is en pulseert via een ring (::after); de gestippelde rand is weggelaten"
-    notitie: "Overgezet uit plan.md (HDR-015): drie rijen (09-25, 09-25, 10-27); de pulse was op 09-25 gepland en is op 10-27 gebouwd, getest op iPhone"
+    notitie: "Overgezet uit plan.md (HDR-015): drie rijen (25-09-2026, 25-09-2026, 27-10-2026); de pulse was op 25-09-2026 gepland en is op 27-10-2026 gebouwd, getest op iPhone"
     bestand: pdr-009-de-live-indicator.md
   - id: "PDR-010"
     titel: "Sessieflow en schermen"
@@ -114,7 +114,7 @@ pdrs:
     datum: 2026-09-24
     implementatie-datum: 2026-09-24
     beslissing: "End session gaat zonder ended-fase rechtstreeks terug naar setup met lastConfig als beginwaarde; de eerste beurt heet Start conversation als de gebruiker opent, en Reply is ook actief in aiSpeaking (stopt de spraak)"
-    notitie: "Overgezet uit plan.md (HDR-015): vijf logrijen van 09-24 tot 10-03; de rij over Reply in aiSpeaking was alleen met tsc en eslint gecontroleerd, niet in de browser"
+    notitie: "Overgezet uit plan.md (HDR-015): vijf logrijen van 24-09-2026 tot 03-10-2026; de rij over Reply in aiSpeaking was alleen met tsc en eslint gecontroleerd, niet in de browser"
     bestand: pdr-010-sessieflow-en-schermen.md
   - id: "PDR-011"
     titel: "Scroll en tekstvakken"
@@ -136,7 +136,7 @@ pdrs:
     datum: 2026-09-30
     implementatie-datum: 2026-09-30
     beslissing: "Het setup-scherm is één form met een fieldset en legend per veld, een select met aria-labelledby, een starter-toggle van native radio's met een schuivende anchor-indicator (met terugval), een pijl als mask en een Start chat-knop met één --flex-basis"
-    notitie: "Overgezet uit plan.md (HDR-015): zes rijen van 09-30, gebundeld per scherm. De indicator heeft een feature-test met terugval die alleen op regelstructuur is geverifieerd, niet in een browser zonder anchor positioning"
+    notitie: "Overgezet uit plan.md (HDR-015): zes rijen van 30-09-2026, gebundeld per scherm. De indicator heeft een feature-test met terugval die alleen op regelstructuur is geverifieerd, niet in een browser zonder anchor positioning"
     bestand: pdr-012-setup-formulier.md
   - id: "PDR-013"
     titel: "Animatie van bubbels"
@@ -147,7 +147,7 @@ pdrs:
     datum: 2026-10-27
     implementatie-datum: 2026-10-27
     beslissing: "Bubbels groeien in met scale (gebruiker vanuit rechtsonder, AI vanuit linksboven, 350 ms, overshoot-curve); de denkbubbel start 800 ms na een verstuurde beurt, en het antwoord groeit vanaf de grootte van de denkbubbel"
-    notitie: "Overgezet uit plan.md (HDR-015): drie rijen (10-27, 10-28, 10-30) over één onderwerp. Ingehaald is de eerste spike met clip-path zonder overshoot (Voorgeschiedenis). De denkbubbel en de groei naar het antwoord zijn op een iPhone getest en slagen (denkbubbel: door Jarón bevestigd op 2026-11-06)"
+    notitie: "Overgezet uit plan.md (HDR-015): drie rijen (27-10-2026, 28-10-2026, 30-10-2026) over één onderwerp. Ingehaald is de eerste spike met clip-path zonder overshoot (Voorgeschiedenis). De denkbubbel en de groei naar het antwoord zijn op een iPhone getest en slagen (denkbubbel: door Jarón bevestigd op 2026-11-06)"
     bestand: pdr-013-animatie-van-bubbels.md
   - id: "PDR-014"
     titel: "Logo en favicons"

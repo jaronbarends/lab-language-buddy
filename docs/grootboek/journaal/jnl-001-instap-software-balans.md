@@ -121,7 +121,7 @@ constante in de chat- en de evaluatiecode; de reden voor dit model is niet vastg
 of het plan.
 
 **Besluit (2026-10-20, de mens):** een bewuste keuze, gemaakt op prijs. Er is geen uitgebreide
-vergelijking met andere modellen gedaan; de metingen in het plan (10-06 tot 10-10) beschrijven
+vergelijking met andere modellen gedaan; de metingen in het plan (06-10-2026 tot 10-10-2026) beschrijven
 hoe dit model presteert, ze vergeleken het niet met andere. **Geboekt als ADR-003.**
 
 ### K6 — Google TTS-key als URL-queryparameter
@@ -170,7 +170,7 @@ met `fetch-depth: 0`.
   geen journaalpost. K6 blijft ongeboekt: het is beantwoord, maar nog niet besloten of we
   ernaar handelen.
 - **2026-10-21 — balans uitgebreid met de frontendlaag.** Het scopegat van REQ-GG-01 is gedicht;
-  het meeste van wat de explorer vond was al besloten in `plan.md` (09-29, 09-30, 10-02, 10-03),
+  het meeste van wat de explorer vond was al besloten in `plan.md` (29-09-2026, 30-09-2026, 02-10-2026, 03-10-2026),
   en wordt vanuit de balans aangehaald in plaats van gedupliceerd.
 - **2026-10-21 — DFT-001: eerste reconciliatie, geen drift gevonden.** REQ-GG-05 een keer
   uitgeoefend. Sinds het schrijven van de balans is geen code veranderd, dus dit bewees het

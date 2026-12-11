@@ -54,11 +54,11 @@ providerkeuze en configuratie).
 
 ## Voorgeschiedenis
 
-De eerste versie van de rij over de worklet (10-16) zei dat de `AudioContext` in de tap werd
-aangemaakt, vóór iets werd afgewacht, zoals de spike deed. Op 10-19 is dat gecorrigeerd: een
+De eerste versie van de rij over de worklet (16-10-2026) zei dat de `AudioContext` in de tap werd
+aangemaakt, vóór iets werd afgewacht, zoals de spike deed. Op 19-10-2026 is dat gecorrigeerd: een
 cold review en CodeRabbit wezen erop dat de context in een effect na de klik wordt gemaakt, zodat
 iOS hem mogelijk suspended laat. De comment in `elevenlabs.ts` ("inside the tap") was fout en is
-op 10-19 gecorrigeerd; de code is niet gewijzigd. Jarón probeerde het op een iPhone en koos ervoor alleen de comment te wijzigen; het
+op 19-10-2026 gecorrigeerd; de code is niet gewijzigd. Jarón probeerde het op een iPhone en koos ervoor alleen de comment te wijzigen; het
 aantal runs en of de tweede beurt is geprobeerd, zijn niet vastgelegd. Toont een latere test een
 hang of een suspended context, dan is de oplossing de context in de Reply-handler te maken en aan
 de provider door te geven. Dat raakt `types.ts`, `index.ts`, de hook, `elevenlabs.ts` en drie

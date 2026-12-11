@@ -71,7 +71,7 @@ provider simpelweg niet luisteren.
 het wijzigen van de env var, wat `.env.local`, de documentatie en de foutmelding had geraakt.
 "Provider" is niet exact voor `native`, dat de browser is en geen leverancier; geaccepteerd. De
 eerdere logrijen en de open vraag over de iPhone-problemen houden het woord "engine": ze leggen vast
-wat toen geschreven werd. De eigen rijen van de agent van 10-16 en 10-19 houden het woord "engine"
+wat toen geschreven werd. De eigen rijen van de agent van 16-10-2026 en 19-10-2026 houden het woord "engine"
 ook.
 
 **Namen.** Jaróns punt: een naam beschrijft wat iets doet of van wie het is, niet een product, en

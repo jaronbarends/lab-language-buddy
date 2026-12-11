@@ -32,6 +32,11 @@ inhoud: een Nederlands document krijgt een Nederlandse kebab-case naam, met het 
 (`adr-003-`) ongewijzigd. Bestandsnamen waar gereedschap op steunt blijven Engels: `CLAUDE.md`,
 `README.md`, `SKILL.md`, `index.yml`, de registerbestanden en de namen van agents en skills.
 
+**Datums.** In lopende tekst staat een datum voluit als dag-maand-jaar: `13-10-2026`. Nooit
+maand-dag, ook niet zonder jaar (`10-13`, `10/13`). Gestructureerde velden blijven `YYYY-MM-DD`:
+het label `Date` van een record, en `datum` en de andere datumvelden in registers en front matter.
+Bestaande ISO-datums in lopende tekst (`2026-10-13`) blijven staan.
+
 ## Waarom
 
 **Kernprincipe:** de grens loopt langs het soort tekst, niet langs de map. Wat draait of
@@ -47,6 +52,14 @@ Het besluit om dat om te draaien is van Jarón, genomen op 2026-10-30, om twee r
 wil de werkwijze van ARC volgen, en daarin is Nederlands de standaard. En hij gaat zelf over
 op Nederlands in het gesprek met Claude, omdat hij zich daarin beter kan uitdrukken.
 
+**Datums.** Maand-dag zonder jaar leest voor een Nederlandse lezer als Amerikaanse notatie, en
+is dubbelzinnig: is `10-12` 12 oktober of 10 december? Jarón zag het op 11-12-2026 in
+`docs/ios-stt-runs.md` ("gevonden 10-13") en koos dag-maand-jaar, de Nederlandse volgorde. De
+gestructureerde velden blijven ISO, omdat `scripts/records.mjs` en `scripts/drift-signal.mjs` ze
+zo lezen. Bestaande ISO-datums in lopende tekst blijven staan: ze zijn niet dubbelzinnig, want het
+jaar staat vooraan, en omzetten zou ongeveer 110 bestanden raken, met registertekst vlak naast
+velden die scripts lezen. Jarón koos voor laten staan.
+
 ## Voorgeschiedenis
 
 De eerste versie van dit besluit liet bestaande bestandsnamen ongemoeid ("Bestaande bestandsnamen
@@ -55,6 +68,8 @@ Nederlandse namen, de oudere records en specs hadden Engelse, en een vertaald do
 Engelse bestandsnaam is inconsistent. ARC doet het ook zo (zijn voorbeeldbestanden heten
 `hdr-009-livegang-checklists.md`). De oudere records en specs zijn hernoemd, hun titels vertaald
 en de verwijzingen daarnaar bijgewerkt. Beslist door Jarón.
+
+Tot versie 1.2 (11-12-2026) zei dit besluit niets over datums.
 
 ## Gevolgen
 
@@ -72,3 +87,9 @@ en de verwijzingen daarnaar bijgewerkt. Beslist door Jarón.
 - **Drie leidende documenten wijzigen:** de root-`CLAUDE.md` (twee regels) en
   `docs/grootboek/CLAUDE.md` (één regel). De wijziging is vóór de commit aan Jarón getoond.
   De rest van die bestanden is in de vertaalronde vertaald.
+- **Datums rechtgezet, en een regel erbij (versie 1.2).** De maand-dag-datums in 25 documenten
+  onder `docs/` zijn op 11-12-2026 omgezet naar dag-maand-jaar; ze kwamen allemaal uit september
+  en oktober 2026. De root-`CLAUDE.md` kreeg een bullet Datums, die vóór de commit aan Jarón is
+  getoond. Dit besluit is de maatregel van het incidentpatroon `date-month-first`. Niets dwingt het
+  af: `docs:check` herkent geen datumvorm in lopende tekst, en lopende tekst heeft nu twee vormen,
+  ISO en dag-maand-jaar.

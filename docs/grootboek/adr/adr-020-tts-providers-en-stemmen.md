@@ -38,7 +38,7 @@ tekst van een `/api/tts`-verzoek is begrensd op 1500 tekens.
 niet doen; zie de stemtabellen hieronder.
 
 **Interface.** De spike had `nb-NO` hardgecodeerd. De taal moet de grens over, en elke provider
-lost hem anders op. Het geslacht kwam er op 10-03 bij, omdat Jarón één geslacht voor alle talen
+lost hem anders op. Het geslacht kwam er op 03-10-2026 bij, omdat Jarón één geslacht voor alle talen
 wil en beide wil kunnen testen.
 
 **Stemtabellen binnen de provider.** Azure en Google hebben elk een stemnaam per taal nodig.
@@ -46,7 +46,7 @@ ElevenLabs' `eleven_flash_v2_5` is meertalig en neemt er geen. Een gedeelde kolo
 configuratie van twee providers zetten in een tabel die de client importeert, zonder een
 zinnige plek voor het derde geval.
 
-**Stemkeuze.** De namen zijn op 10-03 gecontroleerd tegen de lijst-endpoints van beide
+**Stemkeuze.** De namen zijn op 03-10-2026 gecontroleerd tegen de lijst-endpoints van beide
 providers, niet uit het hoofd. Azures Dragon HD-stemmen bestaan niet voor elke taal en de
 MAI-stemmen zijn in preview. Een stem-ID van ElevenLabs is geen geheim en hoort bij de andere
 stemtabellen; vandaar constanten in plaats van een omgevingsvariabele.
@@ -62,13 +62,13 @@ veel korter.
 
 ## Voorgeschiedenis
 
-- **Positionele argumenten.** `synthesize` kreeg op 10-03 één object plus de `AbortSignal`, in
+- **Positionele argumenten.** `synthesize` kreeg op 03-10-2026 één object plus de `AbortSignal`, in
   plaats van positionele argumenten. ElevenLabs negeert `language`, wat een ongebruikte
   parameter zou hebben opgeleverd. De signal stopt een betaalde call als de client weggaat, net
   als in de chatroute.
-- **2000 tekens.** De tekstlimiet was 2000 tekens en is op 10-05 verlaagd naar 1500. Dit werd
+- **2000 tekens.** De tekstlimiet was 2000 tekens en is op 05-10-2026 verlaagd naar 1500. Dit werd
   aangekaart door CodeRabbit op de PR.
-- **Namen van de body.** Op 10-14 volgde de TTS-body de naamgeving van 10-08: `TtsRequest` werd
+- **Namen van de body.** Op 14-10-2026 volgde de TTS-body de naamgeving van 08-10-2026: `TtsRequest` werd
   `TtsRequestBody` en `TtsRequestSchema` werd `TtsRequestBodySchema`; in de `/api/tts`-route
   werd het `safeParse`-resultaat `parsedRequest` hernoemd naar `bodyParseResult`. Jarón: het is
   een request body, geen request, zoals bij `ChatRequestBody`; de routevariabele hield een

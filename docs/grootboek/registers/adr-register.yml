@@ -62,7 +62,7 @@ adrs:
     datum: 2026-09-28
     implementatie-datum: 2026-09-28
     beslissing: "De taalkiezer is in zijn geheel overgenomen uit de bestaande app: native radio in een label, fieldset met legend, kolomaantallen met :has(), style container query voor de richting van het label"
-    notitie: "Overgezet uit plan.md (HDR-015): decision log, rij van 09-28 (in het plan gemarkeerd als ported). Vervangt de role=radio-knoppen van de agent. Proefrecord van de overzetting"
+    notitie: "Overgezet uit plan.md (HDR-015): decision log, rij van 28-09-2026 (in het plan gemarkeerd als ported). Vervangt de role=radio-knoppen van de agent. Proefrecord van de overzetting"
     bestand: adr-005-taalkiezer-uit-de-bestaande-app.md
   - id: "ADR-006"
     titel: "`editing` is een eigen beurtstatus met `draftBeforeEdit`"
@@ -73,7 +73,7 @@ adrs:
     datum: 2026-09-24
     implementatie-datum: 2026-09-24
     beslissing: "editing is een eigen beurtstatus met draftBeforeEdit, omdat Cancel edit de tekst van vóór het bewerken moet terugzetten en alleen die state een plek heeft om die te bewaren"
-    notitie: "Overgezet uit plan.md (HDR-015): decision log, rij van 09-24. Hoort bij PDR-003 (de bediening). Proefrecord van de overzetting"
+    notitie: "Overgezet uit plan.md (HDR-015): decision log, rij van 24-09-2026. Hoort bij PDR-003 (de bediening). Proefrecord van de overzetting"
     bestand: adr-006-editing-eigen-beurtstatus.md
   - id: "ADR-007"
     titel: "Evaluatie per beurt, in een eigen call"
@@ -128,7 +128,7 @@ adrs:
     datum: 2026-10-03
     implementatie-datum: 2026-10-03
     beslissing: "De Deepgram-provider mint zijn token in de route zelf, weigert andere opnameformaten dan webm of ogg (gecontroleerd bij het start-event van de recorder), flusht niet bij het verlaten van listening, staat in een eigen module met gedeelde callbacks-vorm en breekt een lopende tokenaanvraag af met een AbortController"
-    notitie: "Overgezet uit plan.md (HDR-015): zes rijen (10-03 t/m 10-13) tot één besluit samengevoegd. De formaatcheck is op 10-05 van direct na start() naar het start-event verplaatst (Voorgeschiedenis), en de code is op 10-12 uit de hook naar src/lib/stt/deepgram.ts gehaald. De tokenroute heet nu deepgram-token. De abort moet nog op een iPhone worden nagelopen"
+    notitie: "Overgezet uit plan.md (HDR-015): zes rijen (03-10-2026 t/m 13-10-2026) tot één besluit samengevoegd. De formaatcheck is op 05-10-2026 van direct na start() naar het start-event verplaatst (Voorgeschiedenis), en de code is op 12-10-2026 uit de hook naar src/lib/stt/deepgram.ts gehaald. De tokenroute heet nu deepgram-token. De abort moet nog op een iPhone worden nagelopen"
     bestand: adr-011-deepgram-provider.md
   - id: "ADR-012"
     titel: "ElevenLabs Scribe-provider"
@@ -139,7 +139,7 @@ adrs:
     datum: 2026-10-16
     implementatie-datum: 2026-10-16
     beslissing: "ElevenLabs Scribe is de derde STT-provider, met PCM uit een AudioWorklet via een Blob URL, een eigen tokenroute en een door de event reference van ElevenLabs bepaalde set fatale berichttypes"
-    notitie: "Overgezet uit plan.md (HDR-015): de AudioContext-plaatsing is op 10-19 gecorrigeerd (in de effect, niet in de tap); de gedeelde lifecycle-helper (F2) is uitgesteld en nog niet gebouwd; bevat de testuitkomsten van Jarón op desktop Chrome en iPhone zoals vastgelegd, met de ontbrekende gegevens genoemd"
+    notitie: "Overgezet uit plan.md (HDR-015): de AudioContext-plaatsing is op 19-10-2026 gecorrigeerd (in de effect, niet in de tap); de gedeelde lifecycle-helper (F2) is uitgesteld en nog niet gebouwd; bevat de testuitkomsten van Jarón op desktop Chrome en iPhone zoals vastgelegd, met de ontbrekende gegevens genoemd"
     bestand: adr-012-elevenlabs-scribe-provider.md
   - id: "ADR-013"
     titel: "Next.js 16 met TypeScript strict"
@@ -205,7 +205,7 @@ adrs:
     datum: 2026-09-23
     implementatie-datum: 2026-09-23
     beslissing: "De sessiestate is één useReducer-machine met side effects in hooks, de beurtstatus een discriminated union met per-state data, en elke beurt krijgt een crypto.randomUUID()"
-    notitie: "Overgezet uit plan.md (HDR-015): acht rijen. De state context met useSession en useConversation is op 09-29 weer verwijderd (de open optie om hem terug te zetten staat in het record); getPreviousInteractionId verving een stap van 10-10 die de afleiding dubbel liet staan"
+    notitie: "Overgezet uit plan.md (HDR-015): acht rijen. De state context met useSession en useConversation is op 29-09-2026 weer verwijderd (de open optie om hem terug te zetten staat in het record); getPreviousInteractionId verving een stap van 10-10-2026 die de afleiding dubbel liet staan"
     bestand: adr-018-sessiestate-een-reducer.md
   - id: "ADR-019"
     titel: "Chat-API en gespreksgeschiedenis"
@@ -216,7 +216,7 @@ adrs:
     datum: 2026-09-23
     implementatie-datum: 2026-09-23
     beslissing: "De gespreksgeschiedenis staat server-side bij Google via previous_interaction_id, gelezen uit de laatste AI-beurt; de server bouwt de system instruction uit { language, level } en het chat-request is een discriminated union op kind"
-    notitie: "Overgezet uit plan.md (HDR-015): de responsvorm van stage 2 zonder correction per beurt staat als voorgeschiedenis; de rijen van 10-03 (ketting in de beurten, system instruction op de server, union op kind, foutschema, askGemini) zijn samengenomen"
+    notitie: "Overgezet uit plan.md (HDR-015): de responsvorm van stage 2 zonder correction per beurt staat als voorgeschiedenis; de rijen van 03-10-2026 (ketting in de beurten, system instruction op de server, union op kind, foutschema, askGemini) zijn samengenomen"
     bestand: adr-019-chat-api-en-gespreksgeschiedenis.md
   - id: "ADR-020"
     titel: "TTS-providers en stemmen"
@@ -238,7 +238,7 @@ adrs:
     datum: 2026-09-23
     implementatie-datum: 2026-09-23
     beslissing: "Fouten zijn herstelbaar en de weg terug hangt af van waar het misging; een mislukte AI-call wordt opnieuw geprobeerd, een mislukte opname brengt de gebruiker terug, een TTS-fout degradeert naar alleen tekst"
-    notitie: "Overgezet uit plan.md (HDR-015): 13 rijen (Decisions-rij Errors plus foutflow, lege reply, request.signal, ontbrekende API-key, abort-logging, TTS-fout, LIVE_CONNECT_TIMEOUT_MS, recorder- en WebSocket-fouten, unlockAudio bij Try again, retry van alleen de chat-call, EVALUATION_TIMEOUT_MS). Voorgeschiedenis: de foutflow van vóór de herziening van 09-29"
+    notitie: "Overgezet uit plan.md (HDR-015): 13 rijen (Decisions-rij Errors plus foutflow, lege reply, request.signal, ontbrekende API-key, abort-logging, TTS-fout, LIVE_CONNECT_TIMEOUT_MS, recorder- en WebSocket-fouten, unlockAudio bij Try again, retry van alleen de chat-call, EVALUATION_TIMEOUT_MS). Voorgeschiedenis: de foutflow van vóór de herziening van 29-09-2026"
     bestand: adr-021-fouten-en-herstel.md
   - id: "ADR-022"
     titel: "Design system overgenomen uit de bestaande app"
@@ -249,7 +249,7 @@ adrs:
     datum: 2026-09-28
     implementatie-datum: 2026-09-28
     beslissing: "Het design system van de bestaande app is overgenomen (vijf tokenbestanden, bevels in plaats van schaduw, reset.css en elements.css tussen de tokens en globals.css)"
-    notitie: "Overgezet uit plan.md (HDR-015): drie logrijen (09-28 twee keer, 09-30) in één record. De zin in Gevolgen over het vervallen van de synchronisatie (PDR-001) komt niet uit de rijen"
+    notitie: "Overgezet uit plan.md (HDR-015): drie logrijen (28-09-2026 twee keer, 30-09-2026) in één record. De zin in Gevolgen over het vervallen van de synchronisatie (PDR-001) komt niet uit de rijen"
     bestand: adr-022-design-system-overgenomen.md
   - id: "ADR-023"
     titel: "Safari/iPhone: safe area en geaccepteerde beperkingen"
@@ -271,7 +271,7 @@ adrs:
     datum: 2026-09-30
     implementatie-datum: 2026-09-30
     beslissing: "De taalregistry heeft per taal een eigen veld per consument, genoemd naar de leverancier plus Lang: htmlLang, deepgramLang, webSpeechLang en elevenLabsLang"
-    notitie: "Overgezet uit plan.md (HDR-015): vier rijen over een periode (09-30 tot 10-16). De hernoeming van deepgram naar deepgramLang en de verschuiving van de nova-2-waarschuwing naar een algemene opmerking staan als huidige stand in Besluit"
+    notitie: "Overgezet uit plan.md (HDR-015): vier rijen over een periode (30-09-2026 tot 16-10-2026). De hernoeming van deepgram naar deepgramLang en de verschuiving van de nova-2-waarschuwing naar een algemene opmerking staan als huidige stand in Besluit"
     bestand: adr-024-taalregistry.md
   - id: "ADR-025"
     titel: "Mockmodus voor ontwikkeling"

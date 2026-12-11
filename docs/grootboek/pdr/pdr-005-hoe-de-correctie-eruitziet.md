@@ -48,7 +48,7 @@ hem niet.
 
 ## Voorgeschiedenis
 
-De eerste versie (10-06) maakte van de correctie een aparte bubbel onder de beurt van de gebruiker,
+De eerste versie (06-10-2026) maakte van de correctie een aparte bubbel onder de beurt van de gebruiker,
 met dezelfde linkermarge als de gebruikersbubbels, een eigen CSS-klasse en nieuwe lichtgele
 achtergrond- en randtokens. De waarden
 van de tokens waren bij het bouwen te kiezen. Dit is ingehaald door de bijlage onderaan de

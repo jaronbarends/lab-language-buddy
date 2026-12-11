@@ -25,7 +25,7 @@ Ook het contrast van de randen van bedieningselementen is bewust geaccepteerd (b
 2026-10-02). De rand van de taalkaarten, de niveau-select en de starter-toggle is
 `--color-border-input` (`--color-gray-100`) op wit, ongeveer 1,48:1 (ongeveer 1,36:1 tegen de
 paginakleur `--color-gray-50`). WCAG 1.4.11 vraagt 3:1 voor de begrenzing van een bedieningselement.
-De waarden komen uit het ontwerpsysteem van de bestaande Language Buddy (besluit van 09-28), net
+De waarden komen uit het ontwerpsysteem van de bestaande Language Buddy (besluit van 28-09-2026), net
 als de 4,05:1 en 3,16:1 van de tekstparen. De geselecteerde toestanden halen de drempel wel: de
 roze rand met 4,05:1 en de blauwe pill met 3,16:1. De randcontrasten zijn berekend uit de
 oklch-tokenwaarden met de standaard sRGB-conversie, niet op een scherm gemeten.

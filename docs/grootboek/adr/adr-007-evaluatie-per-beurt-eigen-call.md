@@ -8,7 +8,7 @@
 ## Besluit
 
 De evaluatie is een correctie **per gebruikersbeurt**, geleverd door een **eigen call** naar een
-eigen prompt. De per-beurt-keuze viel op 10-06, de eigen call op 10-08 (de open vraag over het evaluatieontwerp is op 10-08 beslist).
+eigen prompt. De per-beurt-keuze viel op 06-10-2026, de eigen call op 08-10-2026 (de open vraag over het evaluatieontwerp is op 08-10-2026 beslist).
 Er is geen Evaluate-knop (`FaGraduationCap` blijft ongebruikt) en geen samenvatting aan het einde
 van de sessie.
 
@@ -53,10 +53,10 @@ lang Gemini bewaart wat het opslaat, en of het kosten of quotum verandert. Open 
 
 ## Voorgeschiedenis
 
-Eerst kwam de correctie per beurt in de chatrespons (10-06): die werd `{ interactionId, reply,
+Eerst kwam de correctie per beurt in de chatrespons (06-10-2026): die werd `{ interactionId, reply,
 correction }` met `correction: string | null`.
 
-Daarna bleven de correcties in de Gemini-keten, in één call (10-06); een aparte stateless
+Daarna bleven de correcties in de Gemini-keten, in één call (06-10-2026); een aparte stateless
 evaluatiecall was de terugvaloptie. Een keten kan geen velden weglaten, dus ze erbuiten houden
 vraagt een tweede call, een tweede route en een wacht- en foutstatus in de UI. Eerst simpel
 beginnen en latency en drift meten. Jarón had ze liever buiten de keten gehad; dit was de prijs van
@@ -69,14 +69,14 @@ Van 8 steekproefsgewijze correcties waren de types goed toegekend en was `userIn
 fragment, nooit het hele bericht; één had losse aanhalingstekens in een `text`-segment; de
 grammaticale uitleg was soms warrig, een kwestie van modelkwaliteit, niet van de structuur.
 
-**Op 10-08 ingehaald door de eigen call.** De metingen: 0 van 30 verkeerde types in de eigen call
+**Op 08-10-2026 ingehaald door de eigen call.** De metingen: 0 van 30 verkeerde types in de eigen call
 tegen 4 tot 7 van 30 in één call, de correcties buiten de keten, TTS niet vertraagd. Deze eigen call
 was eerst stateless: `{ language, level, input }`, zonder geschiedenis. De route heette eerst
 `/api/evaluate`; Jarón wilde het zelfstandig naamwoord, want wat wordt gevraagd is een evaluatie.
 Of de corrector context krijgt (een zijtak van de keten, zoals in de originele app) bleef ongetest,
 omdat context geen deel van de meting was.
 
-Meting van 10-08 (`gemini-3.1-flash-lite`, 40 calls per variant): één call (A), één call met een
+Meting van 08-10-2026 (`gemini-3.1-flash-lite`, 40 calls per variant): één call (A), één call met een
 tweede rol (C) en een aparte call (D). Verkeerde types 7/4/0; een correctie op een zin in kleine
 letters of zonder diakrieten 10/10/10 van 10; daarvan alleen spelling 6/3/4; `eld` gemarkeerd of
 `null` 1/0/3 van 5; aanhalingstekens in de tekst 4/3/7 van 30. Schema-`description`s in plaats van
@@ -85,7 +85,7 @@ per invoer, stringheuristieken, alleen een deel van de uitvoer met de hand gelez
 richting, geen uitslag. Het spellingverbod en de transcriptiehint houden niet volledig stand en D
 voegt aanhalingstekens toe; geen van de drie is opgelost (zie ADR-008, Prompts van de corrector).
 
-**Op 10-10 ingehaald: de stateless call.** De corrector kreeg het hele gesprek, vanwege de
+**Op 10-10-2026 ingehaald: de stateless call.** De corrector kreeg het hele gesprek, vanwege de
 koffietest hierboven.
 
 ## Gevolgen
@@ -99,7 +99,7 @@ koffietest hierboven.
   De evaluation driver krijgt de beurt via `getTurnToEvaluate(state)` en bouwt de body met
   `createEvaluationRequestBody`; `UserTurn` wordt uit de reducer geëxporteerd. `parsedRequest` in
   `api/tts/route.ts` heeft hetzelfde gebrek en is blijven staan, omdat het buiten de lijst viel.
-- **Stand ten tijde van het besluit (10-10):** de evaluation driver leidde `previousInteractionId`
+- **Stand ten tijde van het besluit (10-10-2026):** de evaluation driver leidde `previousInteractionId`
   zelf af, met dezelfde `findLast` op de AI-beurten als `createChatRequestBody`, in plaats van één
   helper te delen. Delen had de reducer en de chat driver ook geraakt, meer dan de bestanden
   waarnaar Jarón had gevraagd; een kandidaat voor een kleine vervolgstap. **Sindsdien ingehaald (uit

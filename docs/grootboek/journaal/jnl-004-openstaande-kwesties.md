@@ -27,7 +27,8 @@ bij de overzetting van het plan naar het grootboek (HDR-015). Bewoording en geta
 aangepast. K10 tot en met K13 zijn op 2026-11-08 overgenomen uit JNL-003, met de bevindingen en
 voorbehouden zoals ze daar stonden. K14 is op 2026-11-09 overgenomen uit JNL-001, K7. K1 kreeg op
 2026-11-10 een scherpere titel (eerst: "Er zijn geen tests; review is de enige kwaliteitspoort") en
-een gedateerde aanvulling; de tekst uit het plan staat er ongewijzigd boven.
+een gedateerde aanvulling; de tekst uit het plan staat er ongewijzigd boven. K9 kreeg op
+11-12-2026 een gedateerde aanvulling over Deepgram, onder de tekst uit het plan.
 
 ## Kwesties
 
@@ -290,6 +291,34 @@ is, is ze op desktop waarschijnlijk ook niet nodig.
 iPhone met beide mitigaties langer dan deze runs (de mislukte eerste beurten), en maak uit of
 iOS toch standaard Deepgram moet gebruiken. De native standaard van 2026-10-12 rustte op een
 indruk uit de spike; Jarón liet hem op 2026-10-14 staan.
+
+**Aangevuld op 11-12-2026: Deepgram mislukt in de tweede beurt.** Gevonden bij het testen van de
+gedeelde lifecycle-helper (F2) op een iPhone met Deepgram als STT-engine; de iOS-versie is niet
+vastgelegd. De runs staan als ronde 4 in `docs/ios-stt-runs.md`.
+
+- Speelde de spraak van de AI tot het einde, dan mislukte beurt 2 elke keer (ongeveer 3 tot 4
+  runs, ook na herladen): Deepgram sloot de socket met code 1011, "did not receive audio data or
+  a text message within the timeout window" (NET-0001). Op `main`, zonder de helper, gebeurde
+  hetzelfde, dus de fout hoort hier en niet bij F2.
+- Kapte Jarón de AI af met Reply, dan nam beurt 2 op (3 van 3).
+- Met ElevenLabs als engine en de AI tot het einde nam beurt 2 op (1 tot 2 runs).
+
+Wat dit verandert aan het beeld hierboven:
+
+- De vroege pauze staat voor elke engine aan (`use-audio-playback.ts`), en toch mislukte Deepgram
+  elke keer. Voor de native engine herstelde ze de opname (4 van 4); voor Deepgram is ze niet
+  genoeg, en afkappen wel. Waarom is niet bekend.
+- Met de native engine was de fout intermitterend, met Deepgram is hij herhaalbaar. Een hypothese
+  is daarmee in een paar runs te toetsen (een gevolg, geen besluit).
+- ElevenLabs nam wel op. Dat past niet bij "de microfoonbron is dood voor elke gebruiker"
+  hierboven, maar rust op één of twee runs. Een verschil dat een spoor kan zijn, niet getoetst:
+  ElevenLabs leest de microfoon via een `AudioContext` met een worklet, Deepgram via een
+  `MediaRecorder` op de stream.
+
+Het microfoonstipje van iOS ging in een mislukte beurt eerst aan en vóór Send weer uit.
+Vermoedelijk is dat de eigen teardown van de engine nadat Deepgram de socket sloot. Had iOS de
+microfoon gestopt, dan was naar verwachting de recorder gestopt en had de app "The microphone
+stopped." gemeld, niet de socketfout. Niet nagegaan.
 
 Verwant: ADR-010 (Native engine op iPhone: herstart en twee mitigaties). De runs: `docs/ios-stt-runs.md`.
 

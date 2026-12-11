@@ -85,7 +85,7 @@ wordt opnieuw geprobeerd, een mislukte opname brengt de gebruiker terug naar zic
 
 ## Voorgeschiedenis
 
-Tot de herziening van de foutflow op 09-29 ging het wegklikken van de fout altijd naar
+Tot de herziening van de foutflow op 29-09-2026 ging het wegklikken van de fout altijd naar
 `awaitingUser`. Een mislukte Gemini-call werd daardoor nooit opnieuw geprobeerd, een mislukte eerste AI-beurt
 toonde "Start conversation", en een late `FAILED` kon een concept overschrijven. Een TTS-fout
 toont sindsdien geen fout meer maar degradeert naar alleen tekst.

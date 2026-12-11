@@ -1,5 +1,6 @@
 import { LANGUAGES, type LanguageCode } from "@/lib/languages";
 
+import { createLifecycle } from "./lifecycle";
 import {
   CONNECTION_FAILED_MESSAGE,
   MIC_DENIED_MESSAGE,
@@ -56,7 +57,6 @@ export function startNativeTranscription(
     return () => {};
   }
 
-  let hasEnded = false;
   let hasReportedStart = false;
   let session: SpeechRecognition | null = null;
   let sessionStartedAt = 0;
@@ -80,8 +80,7 @@ export function startNativeTranscription(
     microphoneStream = null;
   }
 
-  function stop() {
-    hasEnded = true;
+  function teardown() {
     releaseMicrophoneStream();
     if (session) {
       releaseSession(session);
@@ -89,14 +88,8 @@ export function startNativeTranscription(
     }
   }
 
-  function fail(message: string, error: unknown) {
-    if (hasEnded) {
-      return;
-    }
-
-    stop();
-    callbacks.onFailed(message, error);
-  }
+  const lifecycle = createLifecycle(callbacks, teardown);
+  const { stop, fail } = lifecycle;
 
   function startSession(Recognition: typeof SpeechRecognition) {
     const newSession = new Recognition();
@@ -149,7 +142,7 @@ export function startNativeTranscription(
     };
 
     newSession.onend = () => {
-      if (hasEnded) {
+      if (lifecycle.hasEnded) {
         return;
       }
       releaseSession(newSession);
@@ -180,7 +173,7 @@ export function startNativeTranscription(
 
   openUnusedMicrophoneStream()
     .then((stream) => {
-      if (hasEnded) {
+      if (lifecycle.hasEnded) {
         stream?.getTracks().forEach((track) => track.stop());
         return;
       }

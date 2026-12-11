@@ -25,9 +25,11 @@ providerkeuze en configuratie).
   `console.warn`.
 - **`startStreamingAudio`** wordt bewaakt door de vlag `streamingAudioHasStarted`, gezet vóór de
   eerste await.
-- **De gedeelde lifecycle-helper** voor de engines (een eerder reviewpunt, te bouwen zodra er
-  een derde engine is) is nog niet gebouwd; `elevenlabs.ts` herhaalt de bookkeeping van `hasEnded`, `stop`
-  en `fail` voor de derde keer.
+- **De gedeelde lifecycle-helper** voor de engines (F2) is op 11-12-2026 gebouwd, in
+  `src/lib/stt/lifecycle.ts`. `createLifecycle(callbacks, teardown)` doet de bookkeeping van
+  `hasEnded`, `stop` en `fail` voor alle drie de engines; elke engine geeft zijn eigen teardown mee.
+  De teardown draait bij elke `stop()`, niet één keer: `connect()` roept `stop()` een tweede keer
+  aan om een stream vrij te geven die binnenkwam terwijl de toestemmingsvraag openstond.
 
 ## Waarom
 
@@ -44,6 +46,11 @@ providerkeuze en configuratie).
   op de iPhone gecontroleerd, in dezelfde wijziging als een nieuwe engine. Bij een regressie
   zou niet te zien zijn welke wijziging de oorzaak was. De agent stelde voor het als aparte
   stap erna te doen; Jarón ging akkoord.
+- **Lifecycle-helper: alleen de bookkeeping.** Jarón bakende F2 op 19-10-2026 af tot `hasEnded`,
+  `stop` en `fail` (scope A). De connect-volgorde, het token en de timer (scope B) zijn
+  aangehouden; het interpreteren van berichten als pure functie (R8) komt los daarna. Gebouwd in
+  drie stappen, één per engine, met na elke stap een test op de iPhone, zodat een regressie bij
+  één engine te plaatsen was.
 - **Fatale types.** De lijst had geen bron en een type buiten de lijst werd zonder spoor
   genegeerd. De docs zeggen niet per type dat de socket na een fout sluit, en ook niet wat
   `insufficient_audio_activity` betekent; de eigenaar koos deze indeling ("akkoord"). Voorgesteld
@@ -63,6 +70,8 @@ aantal runs en of de tweede beurt is geprobeerd, zijn niet vastgelegd. Toont een
 hang of een suspended context, dan is de oplossing de context in de Reply-handler te maken en aan
 de provider door te geven. Dat raakt `types.ts`, `index.ts`, de hook, `elevenlabs.ts` en drie
 controls-componenten.
+
+Tot versie 1.1 (11-12-2026) stond de lifecycle-helper hier als uitgesteld en nog niet gebouwd.
 
 ## Gevolgen
 
@@ -85,9 +94,28 @@ controls-componenten.
   tweede beurt na een AI-antwoord, herhaalde beurten, scherm vergrendelen en naar een andere app
   wisselen), zonder fouten; de iOS-versie en het aantal beurten zijn niet vastgelegd. De fatale
   berichttypes zijn nog nooit uitgelokt tegen de echte API.
+- **De lifecycle-helper op de iPhone (11-12-2026).** Na elke stap testte Jarón op een iPhone,
+  steeds na herladen. Microfoon geweigerd is overgeslagen (zijn keuze); dat pad loopt door
+  dezelfde `fail()` als een mislukt token.
+  - Deepgram: het microfoonstipje gaat uit na Send, een mislukt token geeft één melding, en de
+    timeout ook (op desktop Chrome met een throttling-profiel van 15000 ms latency: één melding,
+    geen tweede met `AbortError`). Een bedrade koptelefoon lostrekken: de opname loopt door op de
+    ingebouwde microfoon.
+  - ElevenLabs: stipje, tweede beurt met de AI tot het einde, mislukt token, timeout en scherm
+    vergrendelen zoals verwacht. Een bedrade koptelefoon lostrekken eindigt de beurt met "The
+    microphone stopped.": de track eindigt en `track.onended` meldt dat, anders dan bij Deepgram.
+    Of de track eindigt, bepaalt iOS, niet de helper; met de code van vóór de helper is het niet
+    geprobeerd.
+  - Native: stipje uit na Send. Beurt 1 lukte 3 van 6 keer met de helper en 2 van 5 keer zonder
+    (de wijziging tijdelijk opzij gezet), dus even slecht. De reviewer haalde de oude en nieuwe
+    `native.ts` door 15 nagebootste scenario's, zonder verschil.
+  - De tweede beurt met de AI tot het einde mislukte met Deepgram en native, ook zonder de
+    helper. Dat staat in JNL-004 (Openstaande kwesties), K9.
 - **Waar het staat.** `src/lib/stt/elevenlabs.ts` (de engine, `ERROR_MESSAGE_TYPES`,
-  `streamingAudioHasStarted`), `src/lib/stt/pcm-worklet.ts` (de worklet-bron) en
-  `src/app/api/stt/elevenlabs-token/route.ts` (de tokenroute).
-- **Nog open.** De gedeelde lifecycle-helper is nog niet gebouwd. Het wisselen en configureren
-  van de provider staat in ADR-009; de herstart en mitigaties van de native engine staan in
-  ADR-010 (Native engine op iPhone: herstart en twee mitigaties).
+  `streamingAudioHasStarted`), `src/lib/stt/pcm-worklet.ts` (de worklet-bron),
+  `src/app/api/stt/elevenlabs-token/route.ts` (de tokenroute) en `src/lib/stt/lifecycle.ts` (de
+  gedeelde lifecycle-helper).
+- **Nog open.** Van F2 zijn scope B (de connect-volgorde, het token en de timer) en R8 (berichten
+  interpreteren als pure functie) nog niet gedaan. Het wisselen en configureren van de provider
+  staat in ADR-009; de herstart en mitigaties van de native engine staan in ADR-010 (Native engine
+  op iPhone: herstart en twee mitigaties).

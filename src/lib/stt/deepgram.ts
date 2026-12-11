@@ -2,6 +2,7 @@ import { z } from "zod";
 
 import { LANGUAGES, type LanguageCode } from "@/lib/languages";
 
+import { createLifecycle } from "./lifecycle";
 import {
   CONNECTION_FAILED_MESSAGE,
   MIC_DENIED_MESSAGE,
@@ -58,7 +59,6 @@ export function startDeepgramTranscription(
   language: LanguageCode,
   callbacks: SttCallbacks,
 ): () => void {
-  let hasEnded = false;
   let stream: MediaStream | null = null;
   let socket: WebSocket | null = null;
   let recorder: MediaRecorder | null = null;
@@ -74,9 +74,9 @@ export function startDeepgramTranscription(
     }
   }
 
-  function stop() {
-    hasEnded = true;
-    // After hasEnded: the abort rejects the token fetch, and fail() ignores that once ended.
+  function teardown() {
+    // Runs after hasEnded is set: the abort rejects the token fetch, and fail() ignores
+    // that once ended.
     tokenRequest.abort();
     clearConnectTimer();
 
@@ -98,14 +98,8 @@ export function startDeepgramTranscription(
     }
   }
 
-  function fail(message: string, error: unknown) {
-    if (hasEnded) {
-      return;
-    }
-
-    stop();
-    callbacks.onFailed(message, error);
-  }
+  const lifecycle = createLifecycle(callbacks, teardown);
+  const { stop, fail } = lifecycle;
 
   async function connect() {
     try {
@@ -116,7 +110,7 @@ export function startDeepgramTranscription(
       fail(permissionWasDenied ? MIC_DENIED_MESSAGE : MIC_FAILED_MESSAGE, error);
       return;
     }
-    if (hasEnded) {
+    if (lifecycle.hasEnded) {
       // Left `listening` while the permission prompt was open; the stream arrived late.
       stop();
       return;
@@ -137,7 +131,7 @@ export function startDeepgramTranscription(
       fail(CONNECTION_FAILED_MESSAGE, error);
       return;
     }
-    if (hasEnded) {
+    if (lifecycle.hasEnded) {
       stop();
       return;
     }

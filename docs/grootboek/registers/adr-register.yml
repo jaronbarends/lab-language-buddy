@@ -133,13 +133,13 @@ adrs:
   - id: "ADR-012"
     titel: "ElevenLabs Scribe-provider"
     status: implemented
-    versie: "1.0"
+    versie: "1.1"
     implementatie: 100
     omgeving: geen
     datum: 2026-10-16
     implementatie-datum: 2026-10-16
     beslissing: "ElevenLabs Scribe is de derde STT-provider, met PCM uit een AudioWorklet via een Blob URL, een eigen tokenroute en een door de event reference van ElevenLabs bepaalde set fatale berichttypes"
-    notitie: "Overgezet uit plan.md (HDR-015): de AudioContext-plaatsing is op 19-10-2026 gecorrigeerd (in de effect, niet in de tap); de gedeelde lifecycle-helper (F2) is uitgesteld en nog niet gebouwd; bevat de testuitkomsten van Jarón op desktop Chrome en iPhone zoals vastgelegd, met de ontbrekende gegevens genoemd"
+    notitie: "Overgezet uit plan.md (HDR-015): de AudioContext-plaatsing is op 19-10-2026 gecorrigeerd (in de effect, niet in de tap); de gedeelde lifecycle-helper (F2, scope A: hasEnded/stop/fail) is op 11-12-2026 gebouwd in lifecycle.ts en wordt door alle drie de engines gebruikt (versie 1.1, met de iPhone-tests per engine); bevat de testuitkomsten van Jarón op desktop Chrome en iPhone zoals vastgelegd, met de ontbrekende gegevens genoemd"
     bestand: adr-012-elevenlabs-scribe-provider.md
   - id: "ADR-013"
     titel: "Next.js 16 met TypeScript strict"

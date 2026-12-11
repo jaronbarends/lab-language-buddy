@@ -89,7 +89,7 @@ De gap voorspelt het resultaat niet: mislukkingen kwamen bij 0.2 s en bij 23 s, 
 | 3 | ok (1.2) | fail (1.7) | gelijk |
 | 4 | ok (0.8) | fail (1.7) | gelijk |
 
-## Ronde 4 (11-12-2026, Deepgram en ElevenLabs, niet gelogd)
+## Ronde 4 (11-12-2026, Deepgram, ElevenLabs en native, niet gelogd)
 
 Gedaan bij het testen van de gedeelde lifecycle-helper (F2), op `main` en op de branch
 `stt-lifecycle`; die branch verandert alleen hoe een engine stopt en een fout meldt. EP stond aan;
@@ -101,6 +101,12 @@ schatting achteraf.
 | Deepgram | natural, EP | ongeveer 3–4 | ok | **fail**, elke keer: socket gesloten met code 1011, geen audio ontvangen |
 | Deepgram | cut | 3 | ok | ok |
 | ElevenLabs | natural, EP | 1–2 | ok | ok |
+| native, met de helper | natural, EP + HS | 6 | 3 van 6 ok | fail (1 geprobeerd): `audio-capture` |
+| native, zonder de helper | natural, EP + HS | 5 | 2 van 5 ok | fail (1 geprobeerd): `audio-capture` na lang wachten |
+
+Elke run begon met herladen, en iOS vroeg daarna elke keer om toegang tot de microfoon. Een
+mislukte beurt 1 met native gaf geen melding en geen tekst: het microfoonstipje kwam niet, of kwam
+en verdween snel.
 
 ## Wat de runs laten zien
 
@@ -112,6 +118,9 @@ schatting achteraf.
   herstelden beide.
 - Met Deepgram (ronde 4) mislukt beurt 2 met EP elke keer, en afkappen herstelt hem; ElevenLabs
   nam met EP wel op. EP is dus geen mitigatie voor elke engine. Kleine aantallen, niet gelogd.
+- Native deed het in ronde 4 slechter dan in ronde 1 tot 3: beurt 1 in 5 van 11 tegenover 14 van
+  15 eerder, en beurt 2 mislukte ondanks EP. Met en zonder de lifecycle-helper even slecht. Wat
+  er sinds oktober veranderde, is niet bekend.
 - Geen experiment in strikte zin: de runs waren niet gerandomiseerd, de EP-runs kwamen eerst in
   ronde 2, en de telefoon werd vóór ronde 2 opnieuw opgestart.
 - Niet begrepen: waarom beide maatregelen werken, de mislukte eerste beurten (14, 18, 19, 21,

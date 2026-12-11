@@ -320,6 +320,32 @@ Vermoedelijk is dat de eigen teardown van de engine nadat Deepgram de socket slo
 microfoon gestopt, dan was naar verwachting de recorder gestopt en had de app "The microphone
 stopped." gemeld, niet de socketfout. Niet nagegaan.
 
+**Aangevuld op 11-12-2026, later die dag: native mislukt nu ook vaak in beurt 1.** Bij stap 3 van
+F2 (native) op dezelfde iPhone, steeds na herladen. De runs staan in ronde 4 van
+`docs/ios-stt-runs.md`.
+
+- Beurt 1 lukte in 5 van de 11 runs: 3 van 6 met de helper, 2 van 5 met de oude `native.ts` (de
+  wijziging tijdelijk opzij gezet). De helper is dus niet de oorzaak. In oktober lukte beurt 1 in
+  14 van 15. Een mislukte beurt 1 gaf geen melding en geen tekst; het microfoonstipje kwam niet,
+  of kwam en verdween snel.
+- Beurt 2, met de AI tot het einde, mislukte in beide runs waarin hij werd geprobeerd (één per
+  versie): na lang wachten `audio-capture`. In oktober nam beurt 2 met de vroege pauze 4 van 4
+  keer op.
+- iOS vroeg na elk herladen opnieuw om toegang tot de microfoon. Dat is het standaardgedrag van
+  Safari zolang de microfoon voor een site op "Vraag" staat; op "Sta toe" onthoudt Safari de
+  toestemming (WebKit bug 215884). Of de vraag in oktober ook kwam, is niet vastgelegd.
+
+Wat dit verandert:
+
+- Sinds oktober is er iets veranderd waardoor native en Deepgram op deze iPhone slechter opnemen.
+  Een iOS-update is een vermoeden: de iOS-versie van toen is niet vastgelegd. De vroege pauze
+  lijkt voor geen van beide meer genoeg. ElevenLabs haalde vandaag als enige ook beurt 2.
+- Native is de standaard-STT-engine (ADR-009, STT: providerkeuze en configuratie). Of dat zo
+  blijft, ligt bij Jarón en hoort niet bij F2.
+- Richting (onbevestigd idee, geen besluit): zet de microfoon voor de site in Safari op "Sta toe"
+  en herhaal beurt 1 een paar keer. Verdwijnen de mislukte eerste beurten, dan speelt de
+  toestemmingsvraag mee.
+
 Verwant: ADR-010 (Native engine op iPhone: herstart en twee mitigaties). De runs: `docs/ios-stt-runs.md`.
 
 ### K10 — Meelezen: de highlight start pas als de tekst volledig zichtbaar is

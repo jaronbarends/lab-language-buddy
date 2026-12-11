@@ -89,6 +89,19 @@ De gap voorspelt het resultaat niet: mislukkingen kwamen bij 0.2 s en bij 23 s, 
 | 3 | ok (1.2) | fail (1.7) | gelijk |
 | 4 | ok (0.8) | fail (1.7) | gelijk |
 
+## Ronde 4 (11-12-2026, Deepgram en ElevenLabs, niet gelogd)
+
+Gedaan bij het testen van de gedeelde lifecycle-helper (F2), op `main` en op de branch
+`stt-lifecycle`; die branch verandert alleen hoe een engine stopt en een fout meldt. EP stond aan;
+HS bestaat alleen in de native engine. Er zijn geen consolelogs, en de aantallen zijn Jaróns
+schatting achteraf.
+
+| Engine | Setup | Runs | T1 | T2 |
+|---|---|---|---|---|
+| Deepgram | natural, EP | ongeveer 3–4 | ok | **fail**, elke keer: socket gesloten met code 1011, geen audio ontvangen |
+| Deepgram | cut | 3 | ok | ok |
+| ElevenLabs | natural, EP | 1–2 | ok | ok |
+
 ## Wat de runs laten zien
 
 - De tweede beurt mislukt wanneer de spraak van de AI uit zichzelf eindigde, en ook voor de eigen
@@ -97,6 +110,8 @@ De gap voorspelt het resultaat niet: mislukkingen kwamen bij 0.2 s en bij 23 s, 
 - EP herstelt de opname (4 van 4 tegenover 2 van 13, p ongeveer 0.006 als het geen verschil
   maakte) maar niet het volume; HS herstelt het volume maar niet de opname; beide samen
   herstelden beide.
+- Met Deepgram (ronde 4) mislukt beurt 2 met EP elke keer, en afkappen herstelt hem; ElevenLabs
+  nam met EP wel op. EP is dus geen mitigatie voor elke engine. Kleine aantallen, niet gelogd.
 - Geen experiment in strikte zin: de runs waren niet gerandomiseerd, de EP-runs kwamen eerst in
   ronde 2, en de telefoon werd vóór ronde 2 opnieuw opgestart.
 - Niet begrepen: waarom beide maatregelen werken, de mislukte eerste beurten (14, 18, 19, 21,

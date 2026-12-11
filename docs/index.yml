@@ -18,6 +18,9 @@ documents:
   - path: docs/code-architectuur-register.json
     what: Machineleesbaar contract (REQ-AH-11) — waarschuwings- en harde drempels en de besluiten per bestand over plafond en uitsluiting. Regelaantallen zijn een momentopname; REQ-AH-12 maakt ze live gemeten.
     read_when: een bestand over de waarschuwingsdrempel gaat; je een plafondbesluit vastlegt of herziet.
+  - path: docs/huisstijl.md
+    what: Leidend document over hoe de app eruitziet en praat — karakter, betekenis van de kleuren, typografie, vorm, beweging, componenten, iconen, schrijfstijl van UI-tekst en een lijst afwijkingen; tokens bij naam, het waarom via de records (HDR-039).
+    read_when: je een scherm, component, kleur, animatie of UI-tekst toevoegt of wijzigt; je twijfelt welke kleur of welk component iets krijgt.
   - path: docs/grootboek/CLAUDE.md
     what: Regels voor de grootboekmap — documenttypes, conventies, communicatieplicht.
     read_when: laadt vanzelf bij werk in docs/grootboek.
@@ -192,6 +195,9 @@ documents:
   - path: docs/grootboek/hdr/hdr-038-stop-hook-houdt-kaal-record-id-tegen.md
     what: Waarom een Stop-hook na elke beurt een ADR-, HDR-, PDR-, DFT- of JNL-id zonder omschrijving tegenhoudt (per sessie, en per codeblok zonder taal), welke vormen als omschrijving tellen, waarom het slotbericht uit last_assistant_message komt, wat is afgewogen (alleen tekst, herinnering, prompt-hook, per bericht, exacte titel) en wat de hook mist of vals meldt.
     read_when: de hook guard-id-with-title blokkeert en je wilt weten waarom; je wijzigt de hook of de werkafspraak Ids met titel; een incident in id-with-title vraagt een oordeel.
+  - path: docs/grootboek/hdr/hdr-039-huisstijl-leidend-met-regels-die-vanzelf-laden.md
+    what: Waarom de huisstijl een leidend document is (docs/huisstijl.md) met korte regels die vanzelf laden (.claude/rules/huisstijl.md); de code wint, afwijkingen apart herstellen; afgewogen (sectie in src/components/CLAUDE.md, gewoon document, waarden in het document, src/lib in het werkgebied) en de gevolgen voor de reconciliatie.
+    read_when: je de huisstijl of zijn rules-bestand wijzigt; je wilt weten waarom src/lib buiten het werkgebied valt; je overweegt een visuele weergave van de huisstijl.
   - path: docs/grootboek/pdr/pdr-007-persona-van-de-ai.md
     what: De AI is een algemene vriendelijke kennis met vrij onderwerp, 2 tot 4 zinnen en hooguit één vraag per beurt; overgezet uit plan.md.
     read_when: je de persona, de toon of de prompt-opbouw uit benoemde secties wijzigt of een nieuwe persona toevoegt.
@@ -372,6 +378,9 @@ documents:
   - path: .claude/rules/safari-ios.md
     what: De Safari/iPhone-regels in korte vorm.
     read_when: laadt vanzelf voor components, hooks, STT-code en CSS.
+  - path: .claude/rules/huisstijl.md
+    what: De huisstijl in korte regels voor builders (kleur, typografie, diepte, beweging, componenten, iconen, UI-tekst); verwijst naar docs/huisstijl.md.
+    read_when: laadt vanzelf bij werk in src/components, src/app, src/lib of src/hooks.
   - path: .claude/agents/builder.md
     what: Agent die één afgebakende taak binnen een bestandsgrens uitvoert; rapporteert in zeven velden.
     read_when: je een bouwtaak delegeert, alleen of parallel aan andere builders.

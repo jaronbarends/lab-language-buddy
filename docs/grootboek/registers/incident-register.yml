@@ -216,6 +216,13 @@ patronen:
       - datum: 2026-11-13
         wat: "Jarón gaf akkoord om de checker op het transcript van één sessie te draaien; de opdracht aan de reviewer van de id-with-title-hook zei alleen 'lees de transcripten niet in je context, replay mag', zonder die grens. De reviewer draaide scripts over alle 45 transcripten van het project (alleen tellingen en geanonimiseerde vormen)"
         bron: "rapport van de reviewer van de id-with-title-hook, gemeld door de lead"
+  - patroon: chrome-page-timeout
+    titel: "Claude in Chrome laadt een pagina, maar screenshot en paginatekst lopen vast op een timeout"
+    maatregel:
+    incidenten:
+      - datum: 2026-11-17
+        wat: "Het Claude Design-canvas op claude.ai laadde (titel zichtbaar), maar screenshot en get_page_text liepen drie keer vast op 'script injection timed out'. Eerder gebeurde dit op localhost en lag het aan de site-toegang van de extensie ('on click'); of dat hier ook de oorzaak is, is niet vastgesteld"
+        bron: "de agent zelf, bij het openen van het design voor een huisstijl"
   - patroon: date-month-first
     titel: "Een datum in lopende tekst staat als maand-dag, de Amerikaanse volgorde"
     maatregel: HDR-014
@@ -224,3 +231,10 @@ patronen:
       - datum: 2026-12-11
         wat: "In 25 documenten onder docs/ stonden datums zonder jaar als maand-dag, zoals 10-13 voor 13 oktober 2026. Jarón las dat als Amerikaanse notatie en zei dat datums die nooit mogen hebben; rechtgezet naar 13-10-2026"
         bron: "correctie van Jarón bij docs/ios-stt-runs.md"
+  - patroon: harness-over-project-rule
+    titel: "Een instructie van het harnas wint van een projectregel die haar uitdrukkelijk opheft"
+    maatregel:
+    incidenten:
+      - datum: 2026-12-11
+        wat: "Bij de merge van main in huisstijl kreeg de commit een Co-Authored-By-trailer, omdat de attributie-reminder van het harnas dat vroeg; de root-CLAUDE.md zegt 'Geen Co-Authored-By-trailer', en de reminder zegt zelf dat een CLAUDE.md-regel voorgaat. Vóór de push rechtgezet met een amend"
+        bron: "de agent zelf, direct na de commit"

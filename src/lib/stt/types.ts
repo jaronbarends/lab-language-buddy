@@ -11,6 +11,10 @@ import type { LiveTranscript } from "@/lib/session-reducer";
  * - `onFailed` comes at most once, and only after the provider's engine has stopped itself.
  * - `onMicrophoneStarted` is reported once per start (the native engine reports only
  *   its first session).
+ *
+ * The bookkeeping for the first two rules (`hasEnded`, `stop`, `fail`) lives in
+ * `createLifecycle` (`lifecycle.ts`), which every provider uses; each provider passes it the
+ * teardown that detaches its own handlers.
  */
 export type SttCallbacks = {
   /** Audio is being captured from here on; words said before this are not heard. */

@@ -231,3 +231,10 @@ patronen:
       - datum: 2026-12-11
         wat: "In 25 documenten onder docs/ stonden datums zonder jaar als maand-dag, zoals 10-13 voor 13 oktober 2026. Jarón las dat als Amerikaanse notatie en zei dat datums die nooit mogen hebben; rechtgezet naar 13-10-2026"
         bron: "correctie van Jarón bij docs/ios-stt-runs.md"
+  - patroon: harness-over-project-rule
+    titel: "Een instructie van het harnas wint van een projectregel die haar uitdrukkelijk opheft"
+    maatregel:
+    incidenten:
+      - datum: 2026-12-11
+        wat: "Bij de merge van main in huisstijl kreeg de commit een Co-Authored-By-trailer, omdat de attributie-reminder van het harnas dat vroeg; de root-CLAUDE.md zegt 'Geen Co-Authored-By-trailer', en de reminder zegt zelf dat een CLAUDE.md-regel voorgaat. Vóór de push rechtgezet met een amend"
+        bron: "de agent zelf, direct na de commit"

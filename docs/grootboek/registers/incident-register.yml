@@ -238,3 +238,10 @@ patronen:
       - datum: 2026-12-11
         wat: "Bij de merge van main in huisstijl kreeg de commit een Co-Authored-By-trailer, omdat de attributie-reminder van het harnas dat vroeg; de root-CLAUDE.md zegt 'Geen Co-Authored-By-trailer', en de reminder zegt zelf dat een CLAUDE.md-regel voorgaat. Vóór de push rechtgezet met een amend"
         bron: "de agent zelf, direct na de commit"
+  - patroon: reconcile-before-last-commit
+    titel: "Na de reconciliatie komt er in dezelfde pull request nog een commit in een werkgebied, en de reconciliatie wordt niet herhaald"
+    maatregel:
+    incidenten:
+      - datum: 2026-12-14
+        wat: "Op PR #71 kwam reviewfix 4d137e3 (commentaar in idle-controls.tsx) na de reconciliatie in DFT-010. docs:check draaide vóór de commit, zag de wijziging daardoor niet, en de pull request werd gemerged; na de merge gaf docs:check op main drie driftwaarschuwingen, afgesloten met DFT-011"
+        bron: "docs:check op main, na de merge"

@@ -142,3 +142,18 @@ dfts:
       - src/components/CLAUDE.md
     getoetst-tegen: a8bf29a
     bestand: dft-010-reconciliatie-na-adr-032.md
+  - id: "DFT-011"
+    titel: "Reconciliatie na de reviewfix op PR #71 — de reconciliatie kwam te vroeg"
+    status: resolved
+    datum: 2026-12-14
+    aanleiding: "docs:check op main gaf na de merge van PR #71 drie driftwaarschuwingen: reviewfix 4d137e3 raakte idle-controls.tsx (alleen commentaar) na de reconciliatie van DFT-010 op a8bf29a. docs:check draaide vóór de commit en zag de wijziging daardoor niet. Op main geboekt met akkoord van Jarón; geen kostenregel, het tijdelijke kostenblok liep tot en met DFT-010"
+    bevindingen: 0
+    hoog: 0
+    midden: 0
+    laag: 0
+    documenten:
+      - docs/grootboek/software-architectuur.md
+      - docs/huisstijl.md
+      - src/components/CLAUDE.md
+    getoetst-tegen: 4d137e3
+    bestand: dft-011-reconciliatie-na-de-reviewfix-op-pr-71.md

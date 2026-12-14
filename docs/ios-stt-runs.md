@@ -1,7 +1,7 @@
 # iPhone: native spraakherkenning, tweede beurt en volume — samenvatting van de runs
 
 De runs achter kwestie K9 in JNL-004 (Openstaande kwesties; gevonden 13-10-2026, onderzocht 14-10-2026).
-Eén iPhone (iOS-versie niet vastgelegd), Safari, `NEXT_PUBLIC_STT_PROVIDER=native` tenzij een
+Eén iPhone (iOS-versie tot en met ronde 4 niet vastgelegd; ronde 5 op iOS 27.2.1), Safari, `NEXT_PUBLIC_STT_PROVIDER=native` tenzij een
 rij Deepgram zegt, Nederlands tenzij anders vermeld, de AI opent het gesprek, twee beurten van
 de gebruiker per run.
 
@@ -108,6 +108,79 @@ Elke run begon met herladen, en iOS vroeg daarna elke keer om toegang tot de mic
 mislukte beurt 1 met native gaf geen melding en geen tekst: het microfoonstipje kwam niet, of kwam
 en verdween snel.
 
+## Ronde 5 (12-12-2026, native en Deepgram, iOS 27.2.1, niet gelogd)
+
+Gedaan voor K9 op de branch `ios-stt-second-turn`. De microfoon stond in Safari voor het adres
+van de app op "Sta toe", en iOS vroeg niet meer om toegang. EP stond aan; HS alleen in de
+native engine. Er zijn geen consolelogs; de aantallen zijn Jaróns notities per run.
+
+| Engine | Setup | Runs | T1 | T2 |
+|---|---|---|---|---|
+| native | natural, EP + HS, de AI begint | 5 | 2 van 5 ok | niet geprobeerd |
+| native | EP + HS, de gebruiker begint | 5 | 1 van 5 ok | niet geprobeerd |
+| native | cut in elke beurt, EP + HS | 5 | 1 van 5 ok | 0 van 1 ok |
+| Deepgram | natural, EP | 2 | 2 van 2 ok | 0 van 2 ok |
+
+- Een mislukte native beurt gaf geen tekst, geen melding en geen microfoonstipje, ook niet
+  even.
+- Deepgram in beurt 2: het stipje verscheen en verdween bijna meteen. Er kwam geen specifieke
+  melding op het scherm.
+- De rij met cut is een herhaling. Een eerste set van vijf telt niet mee: één uitkomst was niet
+  meer bekend, en er lag niet vast of een mislukking in beurt 1 of in beurt 2 zat. Tijdens de
+  herhaling stond de wijziging uit de volgende stap (Reply start het stille clipje van
+  `unlockAudio()` alleen nog bij afkappen) vermoedelijk al op de dev-server. Het afkappad
+  verandert daar niet door.
+
+## Ronde 6 (12-12-2026, met de wijziging aan Reply, iOS 27.2.1, niet gelogd)
+
+Op de branch `ios-stt-second-turn`, met één wijziging: Reply start het stille clipje van
+`unlockAudio()` alleen nog als hij de AI afkapt. Na een uitgesproken AI, en bij "Start
+conversation", speelt er bij het openen van de microfoon dus geen geluid meer. "Sta toe" en EP
+stonden aan, HS alleen in native. Een tijdelijk label in de app toonde de ingestelde engine.
+
+| Engine | Setup | Runs | T1 | T2 |
+|---|---|---|---|---|
+| Deepgram | natural, EP, wijziging aan Reply | 3 | 3 van 3 ok | **3 van 3 ok** |
+| native | natural, EP + HS, wijziging aan Reply | 3 | 1 van 3 ok | 0 van 1 ok |
+
+## Ronde 7 (12-12-2026, native zonder HS, iOS 27.2.1, niet gelogd)
+
+Als ronde 6, met een tweede wijziging in de native engine, via een tijdelijke schakelaar: geen
+vastgehouden stream meer, en daardoor start de eerste sessie meteen in de tik op Reply, in
+plaats van na het wachten op `getUserMedia`. Het zijn dus twee veranderingen tegelijk.
+
+| Engine | Setup | Runs | T1 | T2 |
+|---|---|---|---|---|
+| native | natural, EP, wijziging aan Reply, geen HS | 5 | **5 van 5 ok** | **0 van 5 ok** |
+
+- Beurt 1: het microfoonstipje kwam in elke run.
+- Beurt 2: geen stipje. Na ongeveer 60 s verscheen "The microphone couldn't be started." In
+  `native.ts` hoort die melding alleen bij de fout `audio-capture`.
+- Het volume van de AI is niet beoordeeld.
+
+## Ronde 8 (12-12-2026, native zonder HS, afkappen in beurt 2, iOS 27.2.1, niet gelogd)
+
+Dezelfde code als ronde 7. Beurt 1 zoals in ronde 7 (de AI praat uit, EP). In beurt 2 werd de AI
+afgekapt met Reply.
+
+| Engine | Setup | Runs | T1 | T2 |
+|---|---|---|---|---|
+| native | T1 natural, T2 cut; EP, wijziging aan Reply, geen HS | 5 | 3 van 5 ok | **0 van 3 ok** |
+
+- Een mislukte beurt 1 (runs 2 en 4) en elke beurt 2: geen microfoonstipje. Er is niet gewacht op
+  een foutmelding.
+
+## Ronde 9 (12-12-2026, native met `stop()`, iOS 27.2.1, niet gelogd)
+
+Als ronde 7 en 8, met één wijziging erbij: de native engine beëindigt een sessie aan het einde van
+een beurt met `stop()` in plaats van `abort()`.
+
+| Engine | Setup | Runs | T1 | T2 |
+|---|---|---|---|---|
+| native | T1 natural; T2 natural (run 1) of cut (run 3); EP, wijziging aan Reply, geen HS, `stop()` | 3 | 2 van 3 ok | **0 van 2 ok** |
+
+- Elke mislukte beurt: geen microfoonstipje.
+
 ## Wat de runs laten zien
 
 - De tweede beurt mislukt wanneer de spraak van de AI uit zichzelf eindigde, en ook voor de eigen
@@ -121,6 +194,32 @@ en verdween snel.
 - Native deed het in ronde 4 slechter dan in ronde 1 tot 3: beurt 1 in 5 van 11 tegenover 14 van
   15 eerder, en beurt 2 mislukte ondanks EP. Met en zonder de lifecycle-helper even slecht. Wat
   er sinds oktober veranderde, is niet bekend.
+- Ronde 5: de toestemmingsvraag verklaart de mislukte eerste beurten van native niet (3 van 10
+  zonder vraag, tegenover 5 van 11 mét in ronde 4). Afkappen helpt native ook niet meer: beurt 1
+  lukte 1 van 5 keer na afkappen, tegenover 7 van 8 in oktober. Native mislukt nu dus vrijwel los
+  van wat de audio van de AI doet, en zonder dat de microfoon zichtbaar start. Deepgram houdt het
+  patroon uit ronde 4: beurt 1 lukt, beurt 2 na een uitgesproken AI niet.
+- Ronde 6: zonder het uitspelende clipje bij Reply nam Deepgram in beurt 2 op in 3 van 3 runs,
+  tegenover 0 van 2 in ronde 5 en geen enkele keer in ronde 4. De aantallen zijn klein, maar
+  Deepgram mislukte daarvoor herhaalbaar. Dat spreekt de uitsluiting van het clipje in K9
+  tegen, die op test 12 van ronde 1 rust (native, zonder EP, één run). In elk geval voor
+  Deepgram op iOS 27.2.1 geldt die uitsluiting niet. Native herstelt er niet door.
+- Ronde 7: zonder HS lukte native beurt 1 in 5 van 5 runs, tegenover 5 van 18 in rondes 5 en 6.
+  Of dat komt door het wegvallen van de tweede opname of door de start in de tik zelf, is niet
+  bekend. Beurt 2 mislukt nu juist herhaalbaar, met `audio-capture` na ongeveer 60 s en zonder
+  dat de microfoon zichtbaar start.
+- Ronde 8: afkappen redt native beurt 2 niet meer (0 van 3; in oktober 8 van 8). Bij native hangt
+  de fout in beurt 2 dus niet af van hoe de AI-spraak eindigde. Beurt 1 zonder HS lukte over
+  rondes 7 en 8 in 8 van 10 runs: veel beter dan daarvoor, maar niet altijd.
+- Ronde 9: `stop()` in plaats van `abort()` helpt native beurt 2 niet (0 van 2).
+- Rondes 5 tot en met 9 passen bij WebKit-bug 321436 (gelezen op 12-12-2026, status NEW,
+  InRadar, geen reactie van Apple). Melders zien sinds iOS 27 dat elke herkenningssessie na de
+  eerste doof blijft, ook zonder audio op de pagina. Herladen helpt niet, Safari geforceerd
+  afsluiten wel, en na 45 tot 90 s zonder activiteit herstelt het vanzelf. `stop()` in plaats van
+  `abort()`, een instantie hergebruiken en `getUserMedia` vooraf helpen niet. `getUserMedia` en
+  de herkenning kunnen er niet naast elkaar bestaan. Dat laatste past bij de slechtere beurt 1 met
+  HS. Een eigen afleiding, niet getoetst: als de doofheid een herlaadbeurt overleeft, verklaart
+  dat de mislukte eerste beurten na een run die minder dan een minuut eerder eindigde.
 - Geen experiment in strikte zin: de runs waren niet gerandomiseerd, de EP-runs kwamen eerst in
   ronde 2, en de telefoon werd vóór ronde 2 opnieuw opgestart.
 - Niet begrepen: waarom beide maatregelen werken, de mislukte eerste beurten (14, 18, 19, 21,

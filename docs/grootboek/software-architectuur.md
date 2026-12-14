@@ -14,7 +14,7 @@ werkgebied:
   - next.config.ts
   - .env.example
   - .github/workflows
-notitie: Afgeleid uit de code en de git-geschiedenis (scope `src/lib`, `src/hooks`, `src/app/api`, de delivery chain), beoordeeld door een kritiekronde met verse context, en op 2026-10-20 door de mens geaccepteerd. Als geheel geaccepteerd, niet per sectie. Op 2026-10-21 uitgebreid met de frontend-componentlaag (`src/components`, de app shell), waarmee het scopegat van REQ-GG-01 is gedicht; het meeste wat de verkenner vond was al besloten, met vermelding waar. § 6 bijgewerkt op 2026-10-21 voor ADR-004 (Google TTS-key verhuisd naar een header). § 3 bijgewerkt op 2026-11-08 voor ADR-031 (de AI-bubbel als één element). Open vragen staan in JNL-004 (Openstaande kwesties), niet hier. Permanent aangehouden volgens HDR-027 (die HDR-002 vervangt). Op 2026-11-07 gereconcilieerd in DFT-004.
+notitie: Afgeleid uit de code en de git-geschiedenis (scope `src/lib`, `src/hooks`, `src/app/api`, de delivery chain), beoordeeld door een kritiekronde met verse context, en op 2026-10-20 door de mens geaccepteerd. Als geheel geaccepteerd, niet per sectie. Op 2026-10-21 uitgebreid met de frontend-componentlaag (`src/components`, de app shell), waarmee het scopegat van REQ-GG-01 is gedicht; het meeste wat de verkenner vond was al besloten, met vermelding waar. § 6 bijgewerkt op 2026-10-21 voor ADR-004 (Google TTS-key verhuisd naar een header). § 3 bijgewerkt op 2026-11-08 voor ADR-031 (de AI-bubbel als één element). § 4 bijgewerkt op 2026-12-14 voor ADR-032 (Reply ontgrendelt audio alleen bij afkappen). Open vragen staan in JNL-004 (Openstaande kwesties), niet hier. Permanent aangehouden volgens HDR-027 (die HDR-002 vervangt). Op 2026-11-07 gereconcilieerd in DFT-004.
 ---
 
 # Software-architectuur — language-buddy
@@ -147,7 +147,9 @@ sequenceDiagram
 10 s; de deadline van de evaluatie is dus het langst dat een antwoord kan worden vastgehouden. Het
 afspelen wordt iets vóór het einde van de audio afgekapt, vanwege een probleem dat op de iPhone
 is waargenomen (oorzaak onbekend; JNL-004 (Openstaande kwesties), K9; mitigatie in ADR-010 (Native
-engine op iPhone: herstart en twee mitigaties)).
+engine op iPhone: herstart en twee mitigaties)). Om dezelfde reden start Reply het stille
+ontgrendelclipje alleen als hij de AI afkapt: rond het openen van de microfoon mag geen audio
+vanzelf eindigen (ADR-032, Reply ontgrendelt audio alleen bij afkappen).
 
 **Huidig model, expliciet gemarkeerd:** de evaluatie is een aparte call die van het gesprek
 vertakt en niet in de keten terugkeert; het AI-antwoord wordt vastgehouden tot de evaluatie van

@@ -127,3 +127,18 @@ dfts:
       - src/lib/CLAUDE.md
     getoetst-tegen: 5a9e058
     bestand: dft-009-reconciliatie-na-de-lifecycle-helper.md
+  - id: "DFT-010"
+    titel: "Reconciliatie na ADR-032 — het besluit was nog niet geland"
+    status: resolved
+    datum: 2026-12-14
+    aanleiding: "Reconciliatie per pull request (HDR-026) voor de branch ios-stt-second-turn: commit a8bf29a (ADR-032) raakt src/components en src/hooks, het werkgebied van de balans, van docs/huisstijl.md en van src/components/CLAUDE.md. Kosten: niet gemeten, Jarón wilde zonder meting doorwerken"
+    bevindingen: 2
+    hoog: 0
+    midden: 0
+    laag: 2
+    documenten:
+      - docs/grootboek/software-architectuur.md
+      - docs/huisstijl.md
+      - src/components/CLAUDE.md
+    getoetst-tegen: a8bf29a
+    bestand: dft-010-reconciliatie-na-adr-032.md

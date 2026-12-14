@@ -28,7 +28,8 @@ aangepast. K10 tot en met K13 zijn op 2026-11-08 overgenomen uit JNL-003, met de
 voorbehouden zoals ze daar stonden. K14 is op 2026-11-09 overgenomen uit JNL-001, K7. K1 kreeg op
 2026-11-10 een scherpere titel (eerst: "Er zijn geen tests; review is de enige kwaliteitspoort") en
 een gedateerde aanvulling; de tekst uit het plan staat er ongewijzigd boven. K9 kreeg op
-11-12-2026 een gedateerde aanvulling over Deepgram, onder de tekst uit het plan.
+11-12-2026 een gedateerde aanvulling over Deepgram, onder de tekst uit het plan, en op 14-12-2026
+een tweede, plus een verwijzing ernaar bij de uitgesloten stille clip.
 
 ## Kwesties
 
@@ -42,7 +43,7 @@ een gedateerde aanvulling; de tekst uit het plan staat er ongewijzigd boven. K9 
 | K6 | Audio bufferen terwijl de Deepgram-socket opent | geparkeerd (niet gebouwd, uitgesteld) |
 | K7 | De invariant van het vastgehouden antwoord heeft geen enkele eigenaar | geparkeerd (uitgesteld) |
 | K8 | De twee Gemini-wrappers en -routes zijn bijna-kopieën | geparkeerd (uitgesteld) |
-| K9 | Native engine op iPhone: zacht geluid en geen opname in de tweede beurt | open (gedeeltelijk gemitigeerd, niet begrepen) |
+| K9 | Native engine op iPhone: zacht geluid en geen opname in de tweede beurt | open (opname: Deepgram gerepareerd met ADR-032, native op iOS 27 wacht op WebKit-bug 321436; volume niet onderzocht op iOS 27) |
 | K10 | Meelezen: de highlight start pas als de tekst volledig zichtbaar is | besloten, niet gebouwd (JNL-003, K5) |
 | K11 | De spraak start pas als de bubbel zijn eindmaat heeft | geparkeerd (JNL-003, K12) |
 | K12 | De denkbubbel wacht ook na een Retry 800ms | geparkeerd (JNL-003, K15) |
@@ -235,7 +236,8 @@ Werkhypothese, niet aangetoond: het natuurlijke einde van de AI-audio *nadat de 
 keer is gebruikt* breekt de volgende opname, wat zou passen bij beurt 1 die goed gaat.
 
 Uitgesloten door runs:
-- de stille clip van `unlockAudio()` die nog speelt als de herkenning start;
+- de stille clip van `unlockAudio()` die nog speelt als de herkenning start (voor Deepgram op
+  iOS 27.2.1 weerlegd, zie de aanvulling van 14-12-2026);
 - een start te kort na het einde (mislukkingen kwamen bij 0,2 s en bij 23 s, successen bij 0,2 s
   en bij 27 s);
 - `audioSession.type = "play-and-record"` vóór `start()`;
@@ -346,7 +348,44 @@ Wat dit verandert:
   en herhaal beurt 1 een paar keer. Verdwijnen de mislukte eerste beurten, dan speelt de
   toestemmingsvraag mee.
 
-Verwant: ADR-010 (Native engine op iPhone: herstart en twee mitigaties). De runs: `docs/ios-stt-runs.md`.
+**Aangevuld op 14-12-2026: Deepgram gerepareerd, native wacht op Apple.** Getest op 12-12-2026 op
+dezelfde iPhone, nu met iOS 27.2.1 en de microfoon voor de site in Safari op "Sta toe". De runs
+staan als rondes 5 tot en met 9 in `docs/ios-stt-runs.md`.
+
+- **Deepgram is gerepareerd met ADR-032 (Reply ontgrendelt audio alleen bij afkappen).** Het
+  verschil tussen afkappen en de vroege pauze zat niet in de AI-spraak, maar in het stille clipje
+  dat Reply via `unlockAudio()` start. Na een uitgesproken AI speelde dat tot het einde terwijl de
+  microfoon openging; bij afkappen pauzeert de playback-hook het in dezelfde tik. Zonder het
+  clipje nam Deepgram beurt 2 op in 3 van 3 runs. Daarvoor mislukte hij elke keer, ook met "Sta
+  toe". De uitsluiting van het clipje hierboven geldt dus niet voor Deepgram op iOS 27.2.1.
+  Waarom een uitspelend clipje de opname breekt, is niet begrepen.
+- **De toestemmingsvraag speelt niet mee.** Met "Sta toe" lukte native beurt 1 in 3 van 10 runs,
+  tegenover 5 van 11 met de vraag.
+- **Native loopt tegen een WebKit-bug aan.** Bug 321436 (gelezen op 12-12-2026: status NEW,
+  InRadar, geen reactie van Apple) beschrijft wat we zien. Sinds iOS 27 blijft elke
+  herkenningssessie na de eerste doof, ook zonder audio op de pagina. Herladen helpt niet,
+  Safari geforceerd afsluiten wel, en na 45 tot 90 s zonder activiteit herstelt het vanzelf.
+  `getUserMedia` en de herkenning kunnen er niet naast elkaar bestaan, wat verklaart waarom de
+  vastgehouden stream beurt 1 slechter maakte. Daarmee is ook duidelijk wat er sinds oktober
+  veranderde: iOS 27.
+- **Geprobeerd en niet gebouwd.** Zonder vastgehouden stream lukte native beurt 1 in 8 van 10
+  runs, maar beurt 2 mislukte steeds (0 van 8, ook na afkappen). `stop()` in plaats van `abort()`
+  hielp beurt 2 niet (0 van 2), net als bij de melders van de bug. Beide zijn teruggedraaid. De
+  stream blijft, omdat hij op desktop het volume beschermt en native op iOS 27 in beurt 2 met of
+  zonder stream niet werkt.
+- **De enige gemelde workaround** (twee melders): laat de browser vóór elke sessie iets
+  uitspreken met `speechSynthesis`, start de herkenning direct daarna met korte sessies
+  (`continuous = false`), en breek een sessie nooit af met `stop()` of `abort()`. Voor deze app
+  betekent dat een hoorbare uiting per sessie, en dat Send, Edit en Cancel de herkenning niet meer
+  mogen beëindigen. Of een stille uiting ook werkt, heeft niemand geprobeerd. Niet gebouwd.
+- **Besluit van Jarón (14-12-2026): wachten op Apple.** Er wordt niet om de bug heen gebouwd.
+  Heroverwegen na een iOS-update: lees de status van bug 321436 na en probeer native beurt 2 een
+  paar keer. Welke engine de standaard is, staat hier los van (ADR-009, STT: providerkeuze en
+  configuratie) en ligt bij Jarón.
+- **Nog open.** Het zachte volume, de andere helft van deze kwestie, is op iOS 27 niet onderzocht.
+
+Verwant: ADR-010 (Native engine op iPhone: herstart en twee mitigaties), ADR-032 (Reply
+ontgrendelt audio alleen bij afkappen). De runs: `docs/ios-stt-runs.md`.
 
 ### K10 — Meelezen: de highlight start pas als de tekst volledig zichtbaar is
 

@@ -19,7 +19,7 @@ export function ErrorControls({ turnState }: ErrorControlsProps) {
 
   function handleTryAgain() {
     // Trying again after a failed AI call ends in the AI speaking, and this click is the
-    // gesture that has to unlock the audio, as in Start chat, Send and Reply.
+    // gesture that has to unlock the audio, as in Start chat and Send.
     unlockAudio();
     dispatch({ type: "ERROR_DISMISSED" });
   }

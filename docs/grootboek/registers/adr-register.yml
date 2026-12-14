@@ -350,3 +350,14 @@ adrs:
     beslissing: "Eén AiBubble voor het wachten en het antwoord, met key ai-<aantal AI-beurten ervoor>, in dezelfde array als de beurten en gemount vanaf aiThinking; de layout staat meteen op de eindmaat en alleen scale animeert, zodat het scroll-effect ongewijzigd blijft"
     notitie: "Besloten 2026-10-23 in JNL-003 K2 (optie a) en K4 (optie A), geboekt 2026-11-08 nadat K3 besloten was en K6 buiten scope viel (PDR-019). Gebouwd in 750dc49, in main sinds PR #33 (2026-10-30). Heropent bij een actie die een AI-beurt verwijdert, tussenvoegt of verplaatst (op 2026-11-08 aangescherpt van 'elke beurt', na review op PR #40). De positiekey is geen uitzondering op de UUID-regel van ADR-018: die gaat over wat naar een beurt wijst"
     bestand: adr-031-ai-bubbel-blijft-een-element.md
+  - id: "ADR-032"
+    titel: "Reply ontgrendelt audio alleen bij afkappen"
+    status: implemented
+    versie: "1.0"
+    implementatie: 100
+    omgeving: prod
+    datum: 2026-12-14
+    implementatie-datum: 2026-12-14
+    beslissing: "Reply roept unlockAudio() alleen aan als het de AI afkapt; vanuit awaitingUser (ook Start conversation) speelt bij het openen van de microfoon geen stil clipje meer, omdat een clipje dat dan vanzelf eindigt op iOS 27 de opname van Deepgram in de tweede beurt brak"
+    notitie: "Uit JNL-004 K9, getest op een iPhone met iOS 27.2.1 op 12-12-2026: Deepgram mislukte in beurt 2 met het clipje elke keer en lukte zonder 3 van 3 (docs/ios-stt-runs.md, rondes 4 tot 6; klein, niet gelogd). Oorzaak niet begrepen. Herstelt native niet (WebKit-bug 321436, zie K9). Het afkappad blijft ongewijzigd"
+    bestand: adr-032-reply-ontgrendelt-audio-alleen-bij-afkappen.md

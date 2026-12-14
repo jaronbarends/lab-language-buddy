@@ -38,8 +38,9 @@ const EARLY_END_CHECK_MS = 50;
 
 /**
  * Must be called synchronously from a click handler, before anything awaits: in every
- * click that can lead to the AI speaking (Start chat, Send, Reply). Best-effort; a real
- * playback failure shows up in `useAudioPlayback`.
+ * click that can lead to the AI speaking (Start chat, Send, Try again). Reply calls it
+ * only when it cuts the AI off; `handleReply` in `IdleControls` says why. Best-effort; a
+ * real playback failure shows up in `useAudioPlayback`.
  *
  * Start chat is a form's submit button, so the call belongs in that button's `onClick`,
  * not in the form's `onSubmit`: the click always fires first, and pressing Enter makes

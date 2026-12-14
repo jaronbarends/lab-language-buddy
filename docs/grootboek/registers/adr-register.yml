@@ -359,5 +359,5 @@ adrs:
     datum: 2026-12-14
     implementatie-datum: 2026-12-14
     beslissing: "Reply roept unlockAudio() alleen aan als het de AI afkapt; vanuit awaitingUser (ook Start conversation) speelt bij het openen van de microfoon geen stil clipje meer, omdat een clipje dat dan vanzelf eindigt op iOS 27 de opname van Deepgram in de tweede beurt brak"
-    notitie: "Uit JNL-004 K9, getest op een iPhone met iOS 27.2.1 op 12-12-2026: Deepgram mislukte in beurt 2 met het clipje elke keer en lukte zonder 3 van 3 (docs/ios-stt-runs.md, rondes 4 tot 6; klein, niet gelogd). Oorzaak niet begrepen. Herstelt native niet (WebKit-bug 321436, zie K9). Het afkappad blijft ongewijzigd"
+    notitie: "Uit JNL-004 K9, getest op een iPhone met iOS 27.2.1 op 12-12-2026: Deepgram mislukte in beurt 2 met het clipje in 2 van 2 runs en lukte zonder in 3 van 3 (docs/ios-stt-runs.md, rondes 5 en 6; klein, niet gelogd). Ook in ronde 4, waarvan de iOS-versie niet is vastgelegd, mislukte beurt 2 met het clipje elke keer. Oorzaak niet begrepen. Herstelt native niet (WebKit-bug 321436, zie K9). Het afkappad blijft ongewijzigd"
     bestand: adr-032-reply-ontgrendelt-audio-alleen-bij-afkappen.md

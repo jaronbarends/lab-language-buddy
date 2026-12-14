@@ -355,7 +355,8 @@ staan als rondes 5 tot en met 9 in `docs/ios-stt-runs.md`.
 - **Deepgram is gerepareerd met ADR-032 (Reply ontgrendelt audio alleen bij afkappen).** Het
   verschil tussen afkappen en de vroege pauze zat niet in de AI-spraak, maar in het stille clipje
   dat Reply via `unlockAudio()` start. Na een uitgesproken AI speelde dat tot het einde terwijl de
-  microfoon openging; bij afkappen pauzeert de playback-hook het in dezelfde tik. Zonder het
+  microfoon openging; bij afkappen pauzeert de playback-hook het volgens de code in dezelfde tik
+  (uit de code gelezen, niet op de telefoon waargenomen). Zonder het
   clipje nam Deepgram beurt 2 op in 3 van 3 runs. Daarvoor mislukte hij elke keer, ook met "Sta
   toe". De uitsluiting van het clipje hierboven geldt dus niet voor Deepgram op iOS 27.2.1.
   Waarom een uitspelend clipje de opname breekt, is niet begrepen.

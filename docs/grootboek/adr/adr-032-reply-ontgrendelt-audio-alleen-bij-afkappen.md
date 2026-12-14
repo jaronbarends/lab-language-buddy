@@ -26,8 +26,9 @@ Deepgram sloot de socket omdat er geen audio binnenkwam.
 
 **De toets.** Met het clipje mislukte Deepgram in beurt 2 bij elke run: rondes 4 en 5 in
 `docs/ios-stt-runs.md`, ook met de microfoon in Safari op "Sta toe". Zonder het clipje lukte het 3
-van 3 keer (ronde 6). Afkappen nam al op (3 van 3): daar pauzeert de cleanup van
-`useAudioPlayback` het clipje in dezelfde task als de tik, zodat het nooit speelt. Waarom een
+van 3 keer (ronde 6). Afkappen nam al op (3 van 3). Volgens de code pauzeert de cleanup van
+`useAudioPlayback` het clipje daar in dezelfde task als de tik, zodat het niet uitspeelt; dat is
+uit de code gelezen, niet op de telefoon waargenomen. Waarom een
 natuurlijk einde de opname breekt, is niet bekend. De aantallen zijn klein en de runs niet
 gelogd, maar Deepgram mislukte daarvoor zonder uitzondering.
 

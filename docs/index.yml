@@ -360,6 +360,9 @@ documents:
   - path: docs/grootboek/dft/dft-009-reconciliatie-na-de-lifecycle-helper.md
     what: Driftrapport; reconciliatie van de balans en src/lib/CLAUDE.md na de gedeelde STT-lifecycle-helper (F2, ADR-012 versie 1.1) — geen drift. Overwogen en afgewezen dat src/lib/CLAUDE.md een regel krijgt dat nieuwe STT-providers de helper gebruiken; kosten niet gemeten.
     read_when: je een voorbeeld zoekt van een reconciliatie na een interne refactor van de providers, of de kostenmeting van HDR-026 naloopt.
+  - path: docs/grootboek/dft/dft-010-reconciliatie-na-adr-032.md
+    what: Driftrapport; reconciliatie van de balans, docs/huisstijl.md en src/components/CLAUDE.md na ADR-032 (Reply ontgrendelt audio alleen bij afkappen) — niets onwaar, maar het nieuwe ADR was nog niet geland in de balans en de lijst met bewuste keuzes; ook een uitzondering in de Safari-regel voor builders. Laatste DFT onder het tijdelijke kostenblok; kosten niet gemeten.
+    read_when: je een voorbeeld zoekt van een reconciliatie die een niet-geland ADR vangt, of de heroverweging van HDR-026 voorbereidt.
   - path: docs/grootboek/registers
     what: YAML-registers (adr, hdr, pdr, dft, jnl) — de goedkope index van het grootboek; lees ze voordat je een record opent.
     read_when: je een beslissing, de status ervan of een open driftrapport in het grootboek zoekt.

@@ -16,7 +16,8 @@ De korte vorm:
 2. Ontgrendel audio binnen elke gesture: speel de stille WAV af op het ene hergebruikte
    `HTMLAudioElement`, synchroon, vóór elke `await`, in elke handler van een gesture (klik of
    toets) die tot afspelen kan leiden. In een formulier is dat de `onClick` van de submit-knop,
-   niet `onSubmit`.
+   niet `onSubmit`. Uitzondering: Reply vanuit `awaitingUser` speelt hem niet af, want een clipje
+   dat vanzelf eindigt terwijl de microfoon opengaat, brak op iOS 27 de opname (ADR-032).
 3. De layout is een flex column op `100dvh`, met `viewport-fit=cover` en de safe-area insets.
    Geen `position: fixed` balk.
 4. Elk focusbaar element is minstens 16px, anders zoomt iOS in bij focus.

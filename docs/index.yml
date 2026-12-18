@@ -366,6 +366,9 @@ documents:
   - path: docs/grootboek/dft/dft-011-reconciliatie-na-de-reviewfix-op-pr-71.md
     what: Driftrapport; reconciliatie van de balans, docs/huisstijl.md en src/components/CLAUDE.md na de reviewfix 4d137e3 op PR #71 (alleen commentaar in idle-controls.tsx) — geen drift, maar de reconciliatie van DFT-010 kwam te vroeg omdat docs:check vóór de commit draaide; na de merge op main geboekt.
     read_when: je een reviewfix commit na de reconciliatie van een pull request; je de heroverweging van HDR-026 of de hook guard-reconciliatie-pr voorbereidt.
+  - path: docs/grootboek/dft/dft-012-reconciliatie-na-ngrok-free-dev.md
+    what: Driftrapport; reconciliatie van de balans na het toestaan van *.ngrok-free.dev in allowedDevOrigins (next.config.ts) — één lage drift, § 5 noemde alleen *.ngrok-free.app; bijgewerkt met akkoord van Jarón.
+    read_when: je allowedDevOrigins of de ngrok-opzet voor iPhone-tests verandert.
   - path: docs/grootboek/registers
     what: YAML-registers (adr, hdr, pdr, dft, jnl) — de goedkope index van het grootboek; lees ze voordat je een record opent.
     read_when: je een beslissing, de status ervan of een open driftrapport in het grootboek zoekt.

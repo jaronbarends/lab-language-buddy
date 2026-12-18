@@ -29,7 +29,8 @@ voorbehouden zoals ze daar stonden. K14 is op 2026-11-09 overgenomen uit JNL-001
 2026-11-10 een scherpere titel (eerst: "Er zijn geen tests; review is de enige kwaliteitspoort") en
 een gedateerde aanvulling; de tekst uit het plan staat er ongewijzigd boven. K9 kreeg op
 11-12-2026 een gedateerde aanvulling over Deepgram, onder de tekst uit het plan, en op 14-12-2026
-een tweede, plus een verwijzing ernaar bij de uitgesloten stille clip.
+een tweede, plus een verwijzing ernaar bij de uitgesloten stille clip. K14 kreeg op 18-12-2026 een
+gedateerde aanvulling met de discovery en de spike van 17 en 18-12-2026.
 
 ## Kwesties
 
@@ -48,7 +49,7 @@ een tweede, plus een verwijzing ernaar bij de uitgesloten stille clip.
 | K11 | De spraak start pas als de bubbel zijn eindmaat heeft | geparkeerd (JNL-003, K12) |
 | K12 | De denkbubbel wacht ook na een Retry 800ms | geparkeerd (JNL-003, K15) |
 | K13 | De AI-tak in `TurnBubble` is dode code | open (JNL-003, opruiming die bleef liggen) |
-| K14 | Hoe de serverroutes te beschermen (vervolg op ADR-002) | geparkeerd 2026-11-09, heroverwegen rond 2026-12-09 (JNL-001, K7) |
+| K14 | Hoe de serverroutes te beschermen (vervolg op ADR-002) | open (discovery sinds 17-12-2026; latency-spike gedaan, geen besluit) |
 
 Open betekent dat er niets over is besloten of gedaan; geparkeerd dat het bewust is uitgesteld of
 geaccepteerd; besloten, niet gebouwd dat het besluit er is en de code nog niet. Tussen haakjes
@@ -493,5 +494,65 @@ JNL-001 K3) en een controle binnen de routes. Voor beide geldt wat K7 vroeg: wat
 complexiteit en in de iPhone-flow. Dat is niet uitgezocht, en of Vercel Deployment Protection op
 het productiedomein werkt voor aanroepen vanuit de app is evenmin nagegaan.
 
+**Aangevuld op 18-12-2026: discovery gestart, geen besluit.** Uit het gesprek van 17 en 18-12-2026
+in de lead-sessie. Hoofdboodschap: een toegangscheck via uitnodigingslinks en Convex is haalbaar en
+kost per call 55 tot 135 ms als de route erop wacht; wat er gebouwd wordt, is nog niet besloten.
+
+- **De wens verandert de doelgroep.** Jarón wil dat anderen de app kunnen gebruiken zonder account:
+  bezoekers van zijn portfoliosite en mogelijke opdrachtgevers. Gebruikers met eigen instellingen
+  (bijvoorbeeld de laatst gebruikte taal) kan hij zich later voorstellen. Dat botst met "one user,
+  no accounts" in de README en met PDR-002 (Geen persistentie): een productbesluit dat eerst een
+  PDR vraagt. Nog niet genomen.
+- **Het misbruik.** Iedereen kan de routes aanroepen, ook met curl; er is geen app voor nodig. CORS
+  helpt niet: de browser handhaaft het, niet de server, en een POST met `Content-Type: text/plain`
+  slaat de preflight over terwijl `readRequestBody` (`chat-request.ts`) het content-type niet
+  controleert. De tokenroutes geven direct toegang tot Deepgram en ElevenLabs. Een cookie is een
+  bearer token: wie de waarde heeft, kan hem ook in curl meesturen. `SameSite=Lax` voorkomt alleen
+  dat een andere site het cookie van een bezoeker gebruikt. Zonder frictie én zonder misbruik kan
+  niet helemaal; de ontwerpvraag wordt hoeveel één anonieme bezoeker en alle bezoekers samen
+  maximaal mogen kosten.
+- **Richting in bespreking (geen besluit).** Een uitnodigingslink (`/i/<code>`) laat de server een
+  `HttpOnly`-cookie zetten; bij elke call controleert de server de code (actief, vervaldatum,
+  daglimiet) en telt hij het gebruik. Een openbare portfoliolink is met intrekken niet te beschermen,
+  alleen met limieten (een daglimiet voor de code en een limiet per IP; een IP-adres is een
+  persoonsgegeven, dus gehasht en kort bewaren). Persoonlijke links hebben een onraadbaar deel
+  nodig. De proxy doet alleen een optimistische check (is er een cookie); de opzoeking in de
+  database hoort in de route handlers (Next 16-docs, `authentication.md`). Opslag: Convex, omdat
+  latere gebruikers denkbaar zijn; Upstash Redis was het kleinere alternatief voor alleen codes en
+  tellers.
+- **Cookies in de web-app op het beginscherm: uit bronnen, geen spike nodig.** De web-app heeft
+  eigen opslag, los van Safari; sinds iOS 17.2 kopieert "Zet op beginscherm" de cookies één keer
+  (release notes Safari 17.2). Door de server gezette first-party cookies vallen niet onder de
+  7-dagenlimiet van ITP (webkit.org/tracking-prevention; WebKit-bug 237350). Gevolg: ontgrendelen in
+  Safari en daarna de app toevoegen werkt; een al geïnstalleerde app moet dan opnieuw worden
+  toegevoegd, of krijgt een ontgrendelpagina in de app.
+- **De spike (18-12-2026).** Branch `spike-guest-access` (commit d157896, wordt niet gemerged), een
+  Convex-dev-deployment in `eu-west-1` en een preview op Vercel in `fra1`. Eén run:
+
+  | Meting | Mediaan | Spreiding |
+  |---|---|---|
+  | ping, warm (alleen netwerk) | 40 ms | 37–55 ms |
+  | check, warm (20 calls na elkaar) | 55 ms | 51–65 ms |
+  | check, nieuwe verbinding (5 calls, 6 s ertussen) | 116 ms | 70–135 ms |
+
+  Convex stuurt geen `Keep-Alive: timeout`, dus Node sluit een verbinding na 4 s; tussen twee
+  beurten is een nieuwe verbinding het normale geval. Per beurt liggen twee calls op het kritieke
+  pad (chat, daarna TTS): ongeveer 0,1 tot 0,25 s extra. De orde van grootte staat vast, het exacte
+  getal niet (één run, 5 samples in de gepaste meting).
+- **Opties voor de check (geen besluit).** (1) Op de check wachten bij elke call. (2) Eén keer
+  controleren, daarna een ondertekend cookie vertrouwen en het gebruik na de response tellen
+  (`after()` van Next, nog na te gaan in de Next 16-docs); een budget kan dan een paar calls worden
+  overschreden. (3) De check parallel aan de vendor-call draaien; een geweigerde call kost dan toch
+  een vendor-call.
+- **Omgeving.** Jarón zette op 17-12-2026 de function-regio van Vercel van `iad1` (Washington, nooit
+  bewust gekozen) op `fra1` (Frankfurt). Elke vendor-call vertrekt nu vanuit Frankfurt; voor Azure
+  TTS hangt het effect af van `AZURE_SPEECH_REGION`, waarvan de waarde hier niet bekend is. Convex
+  maakt functies standaard publiek aanroepbaar; een echte check moet worden afgeschermd.
+- **Nog open.** Het productbesluit over gasten; wat er als gebruik telt; welke van de drie opties;
+  de daglimiet en de limiet per IP; ontgrendelen in de app of via Safari; hoe de Convex-functies
+  worden afgeschermd; en de voorwaarde hierboven, het overzicht van de bestedingslimieten per
+  leverancier. Op te ruimen na het besluit: de tabellen `invites` en `usage` in de Convex-dev-deployment,
+  de Preview-variabele `NEXT_PUBLIC_CONVEX_URL` in Vercel en de branch `spike-guest-access`.
+
 Verwant: ADR-002 (De serverroutes hebben geen authenticatie van de aanroeper, voorlopig
-geaccepteerd). Overgenomen uit JNL-001, K7, op 2026-11-09.
+geaccepteerd), PDR-002 (Geen persistentie). Overgenomen uit JNL-001, K7, op 2026-11-09.

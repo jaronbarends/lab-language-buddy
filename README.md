@@ -119,8 +119,9 @@ NEXT_PUBLIC_USE_MOCK_TTS=false   # true: the AI turn is "spoken" by a timer, no 
 npx ngrok http 3000
 ```
 
-Open the HTTPS URL on the phone. `next.config.ts` already allows `*.ngrok-free.app` as a
-dev origin; without that, Next blocks the request.
+Open the HTTPS URL on the phone. `next.config.ts` already allows `*.ngrok-free.app` and
+`*.ngrok-free.dev` (ngrok's fixed free domains) as dev origins; without that, Next blocks the
+request.
 
 ### Checks
 

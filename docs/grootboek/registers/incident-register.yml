@@ -245,3 +245,10 @@ patronen:
       - datum: 2026-12-14
         wat: "Op PR #71 kwam reviewfix 4d137e3 (commentaar in idle-controls.tsx) na de reconciliatie in DFT-010. docs:check draaide vóór de commit, zag de wijziging daardoor niet, en de pull request werd gemerged; na de merge gaf docs:check op main drie driftwaarschuwingen, afgesloten met DFT-011"
         bron: "docs:check op main, na de merge"
+  - patroon: spike-before-search
+    titel: "Een spike of test wordt voorgesteld voor een vraag die openbare documentatie al beantwoordt"
+    maatregel:
+    incidenten:
+      - datum: 2026-12-17
+        wat: "Of een door de server gezet cookie blijft bestaan in een iOS-web-app op het beginscherm, noemde de lead vier beurten lang een vermoeden dat op de iPhone getest moest worden, en hij liet er een builder een cookiespike voor bouwen; WebKit documenteert het (de pagina tracking-prevention, bug 237350, de release notes van Safari 17.2). Er werd pas gezocht na Jaróns 'zoek nog een keer goed'; de spike en de begonnen review vervielen"
+        bron: "correctie van Jarón in de sessie over de bescherming van de serverroutes (branch spike-guest-access)"

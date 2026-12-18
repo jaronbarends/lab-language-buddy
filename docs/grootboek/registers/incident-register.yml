@@ -199,6 +199,9 @@ patronen:
       - datum: 2026-11-10
         wat: "De instructie om de run af te maken gaf zes stappen met vertakkingen (meetblok, kostenregel, prompt 3, stopzin) zonder te zeggen dat de bestaande sessie doorliep; Jarón wist niet of hij opnieuw moest beginnen en of er een reconciliatie kwam"
         bron: "correctie van Jarón tijdens koude start ronde 3"
+      - datum: 2026-12-18
+        wat: "In de sessie over de bescherming van de serverroutes stapelden de berichten van de lead open punten (waar de bevindingen komen, een check op de balans, of de checkout terug mocht naar 'de ngrok-branch', en eerdere vragen die bleven terugkomen); Jarón wist niet meer waarop hij had gereageerd, en de ngrok-branch kende hij niet, omdat die in een bericht met veel andere punten was aangekondigd. Hij vroeg om één keuze tegelijk"
+        bron: "correctie van Jarón in de sessie over de bescherming van de serverroutes"
   - patroon: reply-language
     titel: "Een antwoord in de chat komt in een andere taal dan waarin Jarón schrijft"
     maatregel:
@@ -252,3 +255,10 @@ patronen:
       - datum: 2026-12-17
         wat: "Of een door de server gezet cookie blijft bestaan in een iOS-web-app op het beginscherm, noemde de lead vier beurten lang een vermoeden dat op de iPhone getest moest worden, en hij liet er een builder een cookiespike voor bouwen; WebKit documenteert het (de pagina tracking-prevention, bug 237350, de release notes van Safari 17.2). Er werd pas gezocht na Jaróns 'zoek nog een keer goed'; de spike en de begonnen review vervielen"
         bron: "correctie van Jarón in de sessie over de bescherming van de serverroutes (branch spike-guest-access)"
+  - patroon: checkout-switched-under-user
+    titel: "De lead wisselt de gedeelde checkout van branch terwijl Jarón daar nog stappen op de vorige branch moet doen"
+    maatregel:
+    incidenten:
+      - datum: 2026-12-18
+        wat: "Jarón moest op spike-guest-access nog npx convex run latency:seed draaien; de lead zette de checkout intussen op main en daarna op allow-ngrok-free-dev, zonder het te zeggen. De seed faalde met 'add convex to your package.json dependencies', omdat convex alleen op de spike-branch in package.json stond. De dev server liet ook een verouderd .next/dev/types/validator.ts achter dat typecheck en build op de nieuwe branch brak"
+        bron: "de foutmelding die Jarón plakte, in de sessie over de bescherming van de serverroutes"

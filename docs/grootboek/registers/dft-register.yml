@@ -157,3 +157,16 @@ dfts:
       - src/components/CLAUDE.md
     getoetst-tegen: 4d137e3
     bestand: dft-011-reconciliatie-na-de-reviewfix-op-pr-71.md
+  - id: "DFT-012"
+    titel: "Reconciliatie na het toestaan van ngrok-free.dev — de balans noemde de oude waarde letterlijk"
+    status: resolved
+    datum: 2026-12-18
+    aanleiding: "Reconciliatie per pull request (HDR-026) voor de branch allow-ngrok-free-dev: f8e8a2f zet *.ngrok-free.dev naast *.ngrok-free.app in allowedDevOrigins en de94f88 zet het commentaar recht; next.config.ts staat in het werkgebied van de balans. § 5 noemde alleen *.ngrok-free.app en is met akkoord van Jarón bijgewerkt; geen kostenregel"
+    bevindingen: 1
+    hoog: 0
+    midden: 0
+    laag: 1
+    documenten:
+      - docs/grootboek/software-architectuur.md
+    getoetst-tegen: de94f88
+    bestand: dft-012-reconciliatie-na-ngrok-free-dev.md

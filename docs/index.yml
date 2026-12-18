@@ -198,6 +198,9 @@ documents:
   - path: docs/grootboek/hdr/hdr-039-huisstijl-leidend-met-regels-die-vanzelf-laden.md
     what: Waarom de huisstijl een leidend document is (docs/huisstijl.md) met korte regels die vanzelf laden (.claude/rules/huisstijl.md); de code wint, afwijkingen apart herstellen; afgewogen (sectie in src/components/CLAUDE.md, gewoon document, waarden in het document, src/lib in het werkgebied) en de gevolgen voor de reconciliatie.
     read_when: je de huisstijl of zijn rules-bestand wijzigt; je wilt weten waarom src/lib buiten het werkgebied valt; je overweegt een visuele weergave van de huisstijl.
+  - path: docs/grootboek/hdr/hdr-040-een-beslissing-of-stap-tegelijk.md
+    what: Waarom een bericht dat Jarón iets laat beslissen of uitvoeren één beslissing of stap tegelijk voorlegt, met eerst waar we staan, en waarom losse korte vragen wel samen mogen; de drie incidenten van instructions-overloaded, wat is afgewogen (Stop-hook die telt, vaste slotregel) en hoe een volgend incident gelezen wordt.
+    read_when: je Jarón iets laat beslissen of uitvoeren en twijfelt hoeveel er in één bericht past; een incident in instructions-overloaded wordt gelogd; je de werkafspraak wijzigt.
   - path: docs/grootboek/pdr/pdr-007-persona-van-de-ai.md
     what: De AI is een algemene vriendelijke kennis met vrij onderwerp, 2 tot 4 zinnen en hooguit één vraag per beurt; overgezet uit plan.md.
     read_when: je de persona, de toon of de prompt-opbouw uit benoemde secties wijzigt of een nieuwe persona toevoegt.

@@ -191,7 +191,8 @@ patronen:
         bron: "correctie van Jarón na het opruimen van de worktree animation"
   - patroon: instructions-overloaded
     titel: "Een voorstel of instructie aan Jarón geeft zoveel tekst en varianten tegelijk dat niet duidelijk is wat er gebeurt of wat hij nu moet doen"
-    maatregel:
+    maatregel: HDR-040
+    beoordeeld-tot: 3
     incidenten:
       - datum: 2026-11-10
         wat: "Het voorstel voor koude start ronde 3 besloeg zes onderdelen met tabellen en vijf open vragen; Jarón kon er niet uit halen wat we gingen doen en dacht aan een vergelijking van twee builds"

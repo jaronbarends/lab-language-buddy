@@ -90,6 +90,12 @@ dan in plaats van een van beide blind te volgen.
   concreet voorbeeld, waarom het ertoe doet. Daarna de opties, het advies als laatste. Een directe
   vraag krijgt juist eerst het antwoord, met de redenering eronder. Een geplakte startprompt is
   geen bewijs dat Jarón de inhoud kent, ook niet als hij in zijn stem is geschreven.
+- **Eén beslissing of stap tegelijk** (HDR-040). Vraag je Jarón iets te beslissen of uit te
+  voeren, begin dan met waar we staan en wat er nu van hem gevraagd wordt, en leg één beslissing
+  of één stap voor. Andere open punten wachten tot ze aan de beurt zijn; noem ze hooguit in één
+  regel ("daarna nog: X en Y"). Een feit dat hij moet weten, zoals een nieuwe branch of een sessie
+  die doorloopt, krijgt een eigen zin. Losse vragen die elk in een paar woorden te beantwoorden
+  zijn, mogen samen.
 - **Codestijl** in één regel: TypeScript strict, function declarations, `if`s met accolades en
   early returns, booleans die als zin lezen (`microphoneIsLive`), bestandsnamen in kleine letters
   met streepjes. De volledige lijst laadt zodra je `src/` aanraakt (`.claude/rules/code-style.md`).

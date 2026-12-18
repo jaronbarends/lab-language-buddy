@@ -433,3 +433,14 @@ hdrs:
     beslissing: "docs/huisstijl.md beschrijft karakter, kleur, typografie, vorm, beweging, componenten, iconen, schrijfstijl en afwijkingen, met tokens bij naam en zonder waarden; de code wint; afwijkingen van de code met zichzelf staan in § 9 en worden apart hersteld. Het document is leidend (root-CLAUDE.md, leading-documents.json) met werkgebied src/app/tokens, src/app/elements.css en src/components. .claude/rules/huisstijl.md draagt de korte regels en laadt bij src/components, src/app, src/lib en src/hooks"
     notitie: "Jarón koos op 2026-11-17: merk en ontwerpregels, voor mens en builder, met schrijfstijl; code wint; een rules-bestand (1b); leidend (2a); afwijkingen apart (3a). Geen incident. Afgewogen: een sectie in src/components/CLAUDE.md (laadt niet bij src/lib en src/app), een gewoon document, meteen herstellen; door de lead: geen waarden in het document, src/lib niet in het werkgebied. Gevolg: één document meer in elke reconciliatie van src/components. Het karakter is afgeleid, niet door Jarón geformuleerd; Jarón accepteerde het document op 2026-12-11 (concept naar v1), waarna de root-CLAUDE.md en src/components/CLAUDE.md volgden. De visuele weergave (stijlgids in de app, daarna een Figma-spike) valt erbuiten. Na de review van de pull request (11-12-2026) laadt het rules-bestand ook bij src/hooks, waar de chat-driver UI-tekst maakt"
     bestand: hdr-039-huisstijl-leidend-met-regels-die-vanzelf-laden.md
+  - id: "HDR-040"
+    titel: "Een bericht aan Jarón legt één beslissing of één stap tegelijk voor"
+    status: implemented
+    versie: "1.0"
+    implementatie: 100
+    omgeving: geen
+    datum: 2026-12-18
+    implementatie-datum: 2026-12-18
+    beslissing: "Werkafspraak in de root-CLAUDE.md, na die van HDR-034: een bericht dat Jarón iets laat beslissen of uitvoeren, begint met waar we staan en wat er nu van hem gevraagd wordt, en legt één beslissing of één stap voor; andere open punten wachten, hooguit in één regel genoemd; een feit dat hij moet weten krijgt een eigen zin; losse vragen die elk in een paar woorden te beantwoorden zijn, mogen samen"
+    notitie: "Maatregel voor het incidentpatroon instructions-overloaded (drie: twee op 2026-11-10 rond koude start ronde 3, één op 2026-12-18 in de sessie over de bescherming van de serverroutes), besloten door Jarón op 2026-12-18. Alle drie gingen over beslissingen of uit te voeren stappen; Jarón legde de grens daar, omdat meerdere losse vragen vaak geen probleem zijn. Afgewogen: een Stop-hook die het slotbericht telt (correctie komt als extra tekst, mist opstapeling over berichten), een vaste slotregel 'Nu aan jou' (lost de hoeveelheid niet op, ceremonie per bericht). Niet mechanisch te controleren; bij een incident na de maatregel is de slotregel de eerste kandidaat, niet besloten. Eigen record naast HDR-034, dat de volgorde binnen één keuze regelt"
+    bestand: hdr-040-een-beslissing-of-stap-tegelijk.md

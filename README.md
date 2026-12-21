@@ -27,9 +27,10 @@ over, and that app is no longer a source for this one (see PDR-001).
 - **For whom:** for its builder. It is a personal learning project and a tool to use daily
   for practising a language. It is deployed to Vercel for that use, not for a public.
 - **Ambition:** a working app reliable enough for daily use, on an iPhone first, and an
-  experiment in having an AI agent write the code. Opening it up to other users is not
-  planned; if that ever changes, that is the moment to decide whether this codebase is the
-  base or gets refactored, and to raise the bar (environment separation, CI) accordingly.
+  experiment in having an AI agent write the code. Letting guests in without an account,
+  through invite links, is decided but not built yet (PDR-022). That is the moment to decide
+  whether this codebase is the base or gets refactored, and to raise the bar (environment
+  separation, CI) accordingly.
 
 ## Stack and fixed constraints
 

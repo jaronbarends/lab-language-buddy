@@ -30,7 +30,8 @@ voorbehouden zoals ze daar stonden. K14 is op 2026-11-09 overgenomen uit JNL-001
 een gedateerde aanvulling; de tekst uit het plan staat er ongewijzigd boven. K9 kreeg op
 11-12-2026 een gedateerde aanvulling over Deepgram, onder de tekst uit het plan, en op 14-12-2026
 een tweede, plus een verwijzing ernaar bij de uitgesloten stille clip. K14 kreeg op 18-12-2026 een
-gedateerde aanvulling met de discovery en de spike van 17 en 18-12-2026.
+gedateerde aanvulling met de discovery en de spike van 17 en 18-12-2026, en dezelfde dag een eerste
+besluit (PDR-022, Gasten gebruiken de app zonder account, via uitnodigingslinks).
 
 ## Kwesties
 
@@ -49,7 +50,7 @@ gedateerde aanvulling met de discovery en de spike van 17 en 18-12-2026.
 | K11 | De spraak start pas als de bubbel zijn eindmaat heeft | geparkeerd (JNL-003, K12) |
 | K12 | De denkbubbel wacht ook na een Retry 800ms | geparkeerd (JNL-003, K15) |
 | K13 | De AI-tak in `TurnBubble` is dode code | open (JNL-003, opruiming die bleef liggen) |
-| K14 | Hoe de serverroutes te beschermen (vervolg op ADR-002) | open (discovery sinds 17-12-2026; latency-spike gedaan, geen besluit) |
+| K14 | Hoe de serverroutes te beschermen (vervolg op ADR-002) | open (gasten via uitnodigingslinks besloten in PDR-022; het mechanisme is nog open) |
 
 Open betekent dat er niets over is besloten of gedaan; geparkeerd dat het bewust is uitgesteld of
 geaccepteerd; besloten, niet gebouwd dat het besluit er is en de code nog niet. Tussen haakjes
@@ -548,11 +549,19 @@ kost per call 55 tot 135 ms als de route erop wacht; wat er gebouwd wordt, is no
   bewust gekozen) op `fra1` (Frankfurt). Elke vendor-call vertrekt nu vanuit Frankfurt; voor Azure
   TTS hangt het effect af van `AZURE_SPEECH_REGION`, waarvan de waarde hier niet bekend is. Convex
   maakt functies standaard publiek aanroepbaar; een echte check moet worden afgeschermd.
-- **Nog open.** Het productbesluit over gasten; wat er als gebruik telt; welke van de drie opties;
-  de daglimiet en de limiet per IP; ontgrendelen in de app of via Safari; hoe de Convex-functies
-  worden afgeschermd; en de voorwaarde hierboven, het overzicht van de bestedingslimieten per
-  leverancier. Op te ruimen na het besluit: de tabellen `invites` en `usage` in de Convex-dev-deployment,
-  de Preview-variabele `NEXT_PUBLIC_CONVEX_URL` in Vercel en de branch `spike-guest-access`.
+- **Besluit: gasten, via uitnodigingslinks (18-12-2026, Jarón).** Een openbare link voor de
+  portfoliosite en persoonlijke links, met limieten en een telling per link; geen accounts. Gekozen
+  uit drie opties (ook: alleen persoonlijke links, of nog niet openstellen). Vastgelegd in PDR-022
+  (Gasten gebruiken de app zonder account, via uitnodigingslinks), dat PDR-001 en PDR-002 gedeeltelijk
+  vervangt.
+- **Nog open.** Wat er als gebruik telt; welke van de drie opties voor de check; de daglimiet en de
+  limiet per IP; wat een gast ziet zonder geldige link of boven de limiet; hoe Jarón zelf toegang
+  houdt; ontgrendelen in de app of via Safari; hoe de Convex-functies worden afgeschermd; de
+  voorwaarde hierboven, het overzicht van de bestedingslimieten per leverancier; en wat de README
+  bij openstellen vraagt: beslissen of deze codebase de basis blijft, en de lat hoger leggen
+  (gescheiden omgevingen, CI). Op te ruimen na het besluit over het mechanisme: de tabellen
+  `invites` en `usage` in de Convex-dev-deployment, de Preview-variabele `NEXT_PUBLIC_CONVEX_URL`
+  in Vercel en de branch `spike-guest-access`.
 
 Verwant: ADR-002 (De serverroutes hebben geen authenticatie van de aanroeper, voorlopig
 geaccepteerd), PDR-002 (Geen persistentie). Overgenomen uit JNL-001, K7, op 2026-11-09.

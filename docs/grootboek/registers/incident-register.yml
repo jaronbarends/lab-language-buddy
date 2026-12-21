@@ -68,7 +68,7 @@ patronen:
   - patroon: id-with-title
     titel: "Een genummerd record wordt alleen met zijn id aangehaald"
     maatregel: HDR-038
-    beoordeeld-tot: 12
+    beoordeeld-tot: 13
     incidenten:
       - datum: 2026-10-21
         wat: "Een kaal requirement-id in een statusupdate, waardoor de lezer het zelf moet opzoeken"
@@ -101,6 +101,9 @@ patronen:
       - datum: 2026-11-15
         wat: "In dezelfde sessie zette de lead een voorgesteld commitbericht met HDR-016, HDR-017 en HDR-018 zonder omschrijving in een codeblok zonder taal, terwijl een commitbericht buiten de sessie wordt gelezen; de hook guard-id-with-title blokkeerde de beurt en de lead stuurde het codeblok opnieuw met omschrijvingen. Oordeel (Jarón, 2026-11-15): de maatregel hield; de hook ving het en het codeblok werd vóór de commit hersteld"
         bron: "de Stop-hook guard-id-with-title, in de sessie van de tweede ronde besluiten toetsen"
+      - datum: 2026-12-21
+        wat: "In het statusbericht over de bescherming van de serverroutes noemde de lead JNL-004 bij de eerste vermelding alleen met id en kwestienummer ('JNL-004, K14 (Hoe de serverroutes te beschermen)'): de titel van de kwestie stond erbij, die van het journaal niet. De hook guard-id-with-title blokkeerde de beurt en de lead stuurde een aanvulling met de titel. Oordeel (Jarón, 2026-12-21): de maatregel hield; de hook ving het en de aanvulling volgde"
+        bron: "de Stop-hook guard-id-with-title, in de sessie die het werk aan de bescherming van de serverroutes hervatte (branch guest-access-decision)"
   - patroon: branch-before-edit
     titel: "Er wordt gewerkt op de integratiebranch voordat er een branch bestaat"
     maatregel: HDR-011
@@ -263,3 +266,10 @@ patronen:
       - datum: 2026-12-18
         wat: "Jarón moest op spike-guest-access nog npx convex run latency:seed draaien; de lead zette de checkout intussen op main en daarna op allow-ngrok-free-dev, zonder het te zeggen. De seed faalde met 'add convex to your package.json dependencies', omdat convex alleen op de spike-branch in package.json stond. De dev server liet ook een verouderd .next/dev/types/validator.ts achter dat typecheck en build op de nieuwe branch brak"
         bron: "de foutmelding die Jarón plakte, in de sessie over de bescherming van de serverroutes"
+  - patroon: message-buried-by-continuation
+    titel: "Een hook laat de beurt doorlopen, en het hoofdbericht verdwijnt boven de tool-regels van de aanvulling"
+    maatregel:
+    incidenten:
+      - datum: 2026-12-21
+        wat: "Het statusbericht over de bescherming van de serverroutes stond er als slotbericht; de Stop-hook guard-id-with-title liet de beurt doorlopen, en de lead deed eerst vier tool-aanroepen (incidentregister, docs:check, register) voordat hij de aanvulling stuurde. Tussen de twee berichten stonden zo logregels, en Jarón had het statusbericht gemist als de aanvulling niet naar 'mijn vorige bericht' had verwezen"
+        bron: "vraag van Jarón in de sessie die het werk aan de bescherming van de serverroutes hervatte (branch guest-access-decision)"

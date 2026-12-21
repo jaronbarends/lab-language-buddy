@@ -15,7 +15,7 @@ pdrs:
     datum: 2026-11-01
     implementatie-datum: 2026-11-01
     beslissing: "Het project is een app die Jarón dagelijks gebruikt en een experiment in werkwijze (AI schrijft het grootste deel van de code); de bestaande Language Buddy-app is geen bron meer (de agent gebruikt de repo niet, tenzij Jarón een specifiek bestand aanwijst); er is geen vergelijking of synchronisatie meer"
-    notitie: "README (Why this repo exists) is op 2026-11-01 door Jarón aangepast; CLAUDE.md liep al gelijk. De regel Keeping the experiment honest uit plan.md staat in kortere vorm als HDR-016"
+    notitie: "README (Why this repo exists) is op 2026-11-01 door Jarón aangepast; CLAUDE.md liep al gelijk. De regel Keeping the experiment honest uit plan.md staat in kortere vorm als HDR-016. Gedeeltelijk vervangen door PDR-022 op 2026-12-18: 'één gebruiker' en 'openstellen is niet gepland' gelden niet meer; dagelijks gebruik en het experiment in werkwijze blijven"
     bestand: pdr-001-app-in-gebruik-en-werkwijze-experiment.md
   - id: "PDR-002"
     titel: "Geen persistentie"
@@ -26,7 +26,7 @@ pdrs:
     datum: 2026-09-23
     implementatie-datum: 2026-09-23
     beslissing: "De app bewaart niets: sessiestate in het geheugen, gespreksgeschiedenis bij Google via previous_interaction_id; het sluiten van de tab beëindigt de sessie"
-    notitie: "Overgezet uit plan.md (HDR-015): Decisions-tabel, rij Persistence"
+    notitie: "Overgezet uit plan.md (HDR-015): Decisions-tabel, rij Persistence. Gedeeltelijk vervangen door PDR-022 op 2026-12-18: gesprekken worden nog steeds niet bewaard, uitnodigingslinks en de tellingen van hun gebruik wel"
     bestand: pdr-002-geen-persistentie.md
   - id: "PDR-003"
     titel: "Eén set bediening zonder Stop, het live transcript in de control bar"
@@ -237,3 +237,13 @@ pdrs:
     beslissing: "In de edit-modus verstuurt Enter op een apparaat met (pointer: fine) en geeft Shift+Enter daar een nieuwe regel; zonder fijne pointer (iPhone) blijft Enter een nieuwe regel; Escape is overal Cancel edit en zet de focus op Edit; Enter in een leeg vak doet niets, IME-compositie gaat voor; in reviewing verstuurt Enter niet"
     notitie: "Besluit van Jarón op 2026-11-15 in het spec-gesprek (specs/enter-verstuurt-in-het-bewerkvak.md). Waarom: op de laptop is Edit de manier om te typen en het scherm ziet eruit als een chatvenster. Afgevallen: Enter overal versturen met enterKeyHint=send; voor de focus na Escape afgewogen: nergens en Send. Escape kwam van Jarón; leeg vak en IME door de agent ingevuld en aanvaard. Uit de review kwamen twee reparaties die Jarón koos: een herhaalde Enter verstuurt niet, en keyCode 229 voor IME in Safari. Op 2026-11-15 door Jarón getest: laptop (Enter, Shift+Enter, leeg vak, Escape met focus op Edit, ingedrukt gehouden Enter, klik op Cancel edit) en iPhone (return geeft een nieuwe regel)"
     bestand: pdr-021-enter-verstuurt-escape-annuleert.md
+  - id: "PDR-022"
+    titel: "Gasten gebruiken de app zonder account, via uitnodigingslinks"
+    status: accepted
+    versie: "1.0"
+    implementatie: 0
+    omgeving: prod
+    datum: 2026-12-18
+    beslissing: "Gasten gebruiken de app zonder account via een uitnodigingslink: één openbare link voor de portfoliosite (/i/portfolio) en persoonlijke links per persoon; elke link heeft een daglimiet, de openbare daarnaast een limiet per bezoeker; elke link is uit te zetten; het gebruik wordt per link geteld; geen accounts, geen eigen instellingen, geen opgeslagen gesprekken"
+    notitie: "Besluit van Jarón op 2026-12-18 (JNL-004 K14). Afgevallen: alleen persoonlijke links (een recruiter vraagt geen link aan) en de app voorlopig alleen voor Jarón houden (de wens speelt nu). Vervangt PDR-001 en PDR-002 gedeeltelijk; ADR-002 wordt vervangen door een ADR over het mechanisme. Nog open in K14: wat als gebruik telt, de hoogte van de limieten, wat een gast zonder geldige link ziet, hoe Jarón zelf toegang houdt, ontgrendelen in de web-app of via Safari"
+    bestand: pdr-022-gasten-via-uitnodigingslinks.md

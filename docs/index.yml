@@ -255,6 +255,9 @@ documents:
   - path: docs/grootboek/pdr/pdr-021-enter-verstuurt-escape-annuleert.md
     what: Waarom Enter in de edit-modus verstuurt op een apparaat met (pointer: fine) en de iPhone return als nieuwe regel houdt, waarom Escape Cancel edit is en de focus daarna op Edit zet; afgevallen enterKeyHint=send overal, geen Enter in reviewing.
     read_when: je het toetsenbordgedrag van het bewerkvak, DraftEditor of de focus na het afbreken van een bewerking wijzigt.
+  - path: docs/grootboek/pdr/pdr-022-gasten-via-uitnodigingslinks.md
+    what: Waarom gasten de app zonder account gebruiken via uitnodigingslinks (een openbare portfoliolink en persoonlijke links), met een daglimiet per link, een limiet per bezoeker voor de openbare link en een telling per link; afgevallen alleen persoonlijke links en nog niet openstellen.
+    read_when: je aan toegang, uitnodigingslinks, limieten of de bescherming van de serverroutes werkt; je overweegt accounts of opslag toe te voegen.
   - path: docs/grootboek/adr/adr-023-safari-safe-area-en-beperkingen.md
     what: De bovenste safe-area-inset en de geaccepteerde Safari/iPhone-beperkingen (landscape, bediening onder het toetsenbord); overgezet uit plan.md.
     read_when: je aan de layout van het setup- of gesprekscherm op iPhone, aan safe-area-insets of aan het toetsenbordgedrag in editing werkt.

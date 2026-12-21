@@ -5,6 +5,10 @@
 - **Implementation:** 100
 - **Type:** Product Decision Record (WHY this way)
 
+> Gedeeltelijk vervangen door PDR-022 (Gasten gebruiken de app zonder account, via
+> uitnodigingslinks) op 2026-12-18: gesprekken worden nog steeds niet bewaard, uitnodigingslinks
+> en de tellingen van hun gebruik wel.
+
 ## Besluit
 
 De app bewaart niets. De sessiestate leeft in het geheugen van de browser; de gespreksgeschiedenis

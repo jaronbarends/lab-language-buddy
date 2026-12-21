@@ -5,6 +5,10 @@
 - **Implementation:** 100
 - **Type:** Product Decision Record (WHY this way)
 
+> Gedeeltelijk vervangen door PDR-022 (Gasten gebruiken de app zonder account, via
+> uitnodigingslinks) op 2026-12-18: "één gebruiker" en "openstellen voor anderen is niet gepland"
+> gelden niet meer. De app voor dagelijks gebruik en het experiment in werkwijze blijven.
+
 ## Besluit
 
 Dit project is twee dingen tegelijk, en het ene dient het andere:

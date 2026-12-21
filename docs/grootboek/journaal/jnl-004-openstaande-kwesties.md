@@ -31,7 +31,10 @@ een gedateerde aanvulling; de tekst uit het plan staat er ongewijzigd boven. K9 
 11-12-2026 een gedateerde aanvulling over Deepgram, onder de tekst uit het plan, en op 14-12-2026
 een tweede, plus een verwijzing ernaar bij de uitgesloten stille clip. K14 kreeg op 18-12-2026 een
 gedateerde aanvulling met de discovery en de spike van 17 en 18-12-2026, en dezelfde dag een eerste
-besluit (PDR-022, Gasten gebruiken de app zonder account, via uitnodigingslinks).
+besluit (PDR-022, Gasten gebruiken de app zonder account, via uitnodigingslinks). Op 21-12-2026
+kwam er een tweede aanvulling bij, met de besluiten over de eenheid van gebruik, een maximale
+gesprekslengte, de STT-provider en de check, en wat één call kan kosten; de lijst "Nog open" verhuisde daarbij van de eerste
+aanvulling naar de tweede.
 
 ## Kwesties
 
@@ -50,7 +53,7 @@ besluit (PDR-022, Gasten gebruiken de app zonder account, via uitnodigingslinks)
 | K11 | De spraak start pas als de bubbel zijn eindmaat heeft | geparkeerd (JNL-003, K12) |
 | K12 | De denkbubbel wacht ook na een Retry 800ms | geparkeerd (JNL-003, K15) |
 | K13 | De AI-tak in `TurnBubble` is dode code | open (JNL-003, opruiming die bleef liggen) |
-| K14 | Hoe de serverroutes te beschermen (vervolg op ADR-002) | open (gasten via uitnodigingslinks besloten in PDR-022; het mechanisme is nog open) |
+| K14 | Hoe de serverroutes te beschermen (vervolg op ADR-002) | open (gasten via uitnodigingslinks besloten in PDR-022; de eenheid van gebruik, een maximale gesprekslengte, de STT-provider en de check besloten op 21-12-2026; de rest van het mechanisme is open) |
 
 Open betekent dat er niets over is besloten of gedaan; geparkeerd dat het bewust is uitgesteld of
 geaccepteerd; besloten, niet gebouwd dat het besluit er is en de code nog niet. Tussen haakjes
@@ -554,14 +557,107 @@ kost per call 55 tot 135 ms als de route erop wacht; wat er gebouwd wordt, is no
   uit drie opties (ook: alleen persoonlijke links, of nog niet openstellen). Vastgelegd in PDR-022
   (Gasten gebruiken de app zonder account, via uitnodigingslinks), dat PDR-001 en PDR-002 gedeeltelijk
   vervangt.
-- **Nog open.** Wat er als gebruik telt; welke van de drie opties voor de check; de daglimiet en de
-  limiet per IP; wat een gast ziet zonder geldige link of boven de limiet; hoe Jarón zelf toegang
-  houdt; ontgrendelen in de app of via Safari; hoe de Convex-functies worden afgeschermd; de
-  voorwaarde hierboven, het overzicht van de bestedingslimieten per leverancier; en wat de README
-  bij openstellen vraagt: beslissen of deze codebase de basis blijft, en de lat hoger leggen
-  (gescheiden omgevingen, CI). Op te ruimen na het besluit over het mechanisme: de tabellen
-  `invites` en `usage` in de Convex-dev-deployment, de Preview-variabele `NEXT_PUBLIC_CONVEX_URL`
-  in Vercel en de branch `spike-guest-access`.
+
+**Aangevuld op 21-12-2026: wat als gebruik telt, en wat één call kan kosten.** Uit het gesprek van
+21-12-2026 in de lead-sessie. Hoofdboodschap: de telling is besloten (één getal N per link, geteld
+per route), maar een telling begrenst het aantal calls, niet hun grootte. Daarom is ook besloten
+over de grootte: een maximale gesprekslengte voor de Gemini-routes, en ElevenLabs voor STT, omdat
+dat token per sessie te begrenzen is en dat van Deepgram niet. De check wacht bij elke call, zodat
+de limieten hard zijn.
+
+- **Drie lagen.** De bescherming bestaat uit drie lagen: wie een route mag aanroepen (de check op de
+  link), hoe vaak (de telling), en hoe groot één call mag worden. Elke optie die calls telt, laat de
+  derde laag open.
+- **Besluit: de eenheid van gebruik (21-12-2026, Jarón).** Eén getal N "beurten per dag" per link:
+  elke betaalde route mag per link per dag N keer worden aangeroepen. Een normale beurt roept elke
+  route één keer aan: het STT-token, `/api/chat`, `/api/evaluation` en `/api/tts` (nagelezen in de
+  code). De limiet per bezoeker op de openbare link telt op dezelfde manier, met een eigen getal.
+  Afgevallen: elke call telt 1 in één teller (een abstract getal, en een misbruiker kan de hele
+  limiet op één route opmaken); alleen `/api/chat` telt (de andere routes zijn dan onbegrensd, en de
+  openbare link is per definitie bekend); geschatte kosten in euro's (vraagt de prijzen per
+  leverancier, en dat overzicht ontbreekt). De prijs: een Retry kost een extra chat-call, dus wie
+  vaak een fout krijgt, haalt iets minder dan N beurten. Landt in de ADR over het mechanisme.
+- **Gemini: de geschiedenis groeit.** De invoer is begrensd: 5.000 tekens voor chat en evaluatie
+  (`chat-schema.ts`), 1.500 voor TTS (`tts/types.ts`). De geschiedenis niet: elke chat-call stuurt
+  `previousInteractionId` mee, en Google zet het gesprek tot dan toe als context vóór de invoer. Wie
+  met curl calls aan elkaar rijgt met telkens 5.000 tekens, maakt elke volgende call groter: na 50
+  calls draagt de 51e zo'n 250.000 tekens mee, grofweg 60.000 tokens. De evaluatie-call hangt aan
+  dezelfde keten. Google bewaart een keten (hoe lang is niet nagezocht), dus hij kan over dagen
+  doorgroeien tot het contextvenster van het model. Dat de context meetelt in de prijs is
+  aangenomen, niet nagekeken. Ook de lengte van het antwoord is niet begrensd: `gemini-chat.ts` en
+  `gemini-evaluation.ts` zetten geen `max_output_tokens`. Wat helpt:
+  `generation_config.max_output_tokens` (staat in de types van de SDK), en een grens aan de
+  geschiedenis, door voor de Gemini-routes tokens te tellen (de response heeft
+  `usage.total_input_tokens`) of door een maximale gesprekslengte die de server bewaakt.
+- **Besluit: een maximale gesprekslengte voor Gemini (21-12-2026, Jarón).** De server accepteert een
+  `previousInteractionId` alleen als hij het id zelf heeft uitgegeven, voor dezelfde link, en hij
+  weigert als het gesprek K beurten lang is of ouder dan een maximale leeftijd. Zo heeft elke chat-
+  en evaluatie-call een bekende maximale grootte, is het slechtste geval per dag uit te rekenen in
+  tokens (N calls maal de grootste call) zonder prijzen, en groeit een keten niet over dagen door.
+  Het kan zonder database, met een ondertekend kenmerk naast het id; dat is een richting, nog geen
+  ontwerp. Afgevallen: tokens tellen voor chat en evaluatie (een tweede, abstract getal, en de
+  kosten zijn pas na de call bekend, zodat één call de limiet ruim kan overschrijden); alleen de
+  invoer verkleinen (remt de groei, begrenst niets). De prijs: na K beurten moet een gast een nieuw
+  gesprek beginnen. K wordt ruim gekozen. Landt in de ADR over het mechanisme.
+- **STT: een token is een kaartje.** Wie het heeft, kan het buiten de app gebruiken. Uit de docs
+  van beide leveranciers, gelezen op 21-12-2026 via een samenvatting met citaten:
+  - ElevenLabs (`realtime_scribe`): voor één keer, verloopt na 15 minuten, opent één realtime
+    transcriptiesessie. `max_session_duration_seconds` begrenst die sessie; wij zetten hem niet, en
+    de docs noemen geen standaard.
+  - Deepgram (`/v1/auth/grant`): een JWT, standaard 30 seconden geldig (`ttl_seconds`, hooguit
+    3600; wij sturen `{}`), met `usage::write` voor `/listen` (opgenomen en streaming), `/speak`
+    (TTS), `/read` en `/agent`. Een WebSocket die binnen die tijd opengaat, blijft open tot hij
+    wordt gesloten. Of één token meerdere calls toestaat, zeggen de docs niet met zoveel woorden; ze
+    suggereren van wel. Een manier om het token tot live STT te beperken staat er niet in.
+  - Beide tokenroutes zijn bereikbaar, ook die van de STT-provider die de app niet gebruikt.
+- **Besluit: ElevenLabs voor STT in productie (21-12-2026, Jarón).** Elk ElevenLabs-token krijgt een
+  maximale sessieduur (`max_session_duration_seconds`), zodat STT per link hooguit N sessies van die
+  duur kost. Deepgram blijft in de code als alternatief; de tokenroute van de provider die de app niet
+  gebruikt, staat dicht. Waarom: Jarón vindt de herkenning van ElevenLabs vooralsnog beter, en het is
+  de enige optie waarin onze eigen code begrenst wat één token kost. Afgevallen: Deepgram voor Jarón
+  en ElevenLabs voor gasten (de provider wordt dan per gebruiker gekozen terwijl de app draait, wat
+  botst met ADR-009, STT: providerkeuze en configuratie, en het hangt af van hoe Jarón zelf toegang
+  houdt); Deepgram houden en de rest van het risico accepteren. Landt in de ADR over het mechanisme.
+- **Het vangnet bij de STT-leveranciers (21-12-2026).** Volgens Jarón:
+  - Deepgram: Pay As You Go met $200 aan credits, automatisch bijladen uit, geen creditcard
+    gekoppeld.
+  - ElevenLabs: de workspace staat op het gratis plan, met 10.000 credits per periode (reset op
+    19-01-2027) en automatisch bijladen uit.
+
+  Uit de bronnen, gelezen via een samenvatting met citaten:
+  - De terms van Deepgram beloven geen harde stop: *"If you do not have sufficient Credits for a
+    request, we may decline to process your request."* Verwerkt Deepgram hem toch, dan betaal je de
+    overschrijding (5.5). Het tegoed in de console loopt achter. In de praktijk antwoordt Deepgram
+    met `402` en `ASR_PAYMENT_REQUIRED` (één voorbeeld, een GitHub-issue van een andere app). Of een
+    al geopende WebSocket wordt afgekapt als het tegoed op is, is niet gevonden.
+  - Het gratis plan van ElevenLabs omvat volgens de FAQ van de API-prijspagina 2,5 uur realtime
+    STT; de tabel op dezelfde pagina noemt 4,5 uur voor het laagste niveau.
+
+  Gevolg: met het gratis plan kost misbruik bij ElevenLabs geen geld. Wel kan het tegoed op raken,
+  en dan stopt STT voor iedereen, ook voor Jarón, tot de reset. Deepgram raakt dit pas als Jarón
+  terugschakelt; dan is het tegoed van $200 een zacht plafond.
+- **Besluit: de check wacht bij elke call (21-12-2026, Jarón).** Optie (1) van de drie hierboven:
+  vóór er iets naar een leverancier gaat, controleert de server in één stap de link en de limieten
+  en telt hij de call. Na N calls wordt elke volgende geweigerd, en een link die Jarón uitzet, werkt
+  meteen niet meer; zo maakt het de belofte van PDR-022 waar dat misbruik per dag hooguit kost wat de
+  daglimieten toestaan. De prijs: 0,1 tot 0,25 s extra per beurt (uit de spike), omdat chat en TTS
+  elk op de check wachten. Afgevallen: één keer controleren en daarna een ondertekend cookie
+  vertrouwen (zolang het cookie geldig is, kijkt niemand naar de teller, dus een misbruiker met curl
+  komt met snelheid ver boven de limiet, en een uitgezette link werkt door tot het cookie verloopt);
+  de check parallel aan de vendor-call (een call boven de limiet heeft de leverancier dan al bereikt;
+  of een afgebroken call wordt gerekend, is niet nagezocht). Landt in de ADR over het mechanisme.
+- **Nog open.** De getallen (N per link, de limiet per bezoeker, K en de maximale leeftijd van een
+  gesprek, de maximale sessieduur bij ElevenLabs); voor
+  Gemini de lengte van het antwoord (vraagt eerst een meting van normale antwoorden, want een te
+  krappe grens kapt de JSON af); of het gratis STT-tegoed van ElevenLabs genoeg is voor gasten plus
+  Jaróns eigen gebruik; wat een gast ziet zonder geldige link, boven de limiet of na K beurten; hoe
+  Jarón zelf toegang houdt; ontgrendelen in de app of via Safari; hoe de Convex-functies worden
+  afgeschermd; de voorwaarde hierboven, het overzicht van de bestedingslimieten per leverancier
+  (Deepgram en ElevenLabs staan hierboven, Gemini en de TTS-provider ontbreken nog); en wat de
+  README bij openstellen vraagt: beslissen of deze codebase de basis blijft, en de lat hoger leggen
+  (gescheiden omgevingen, CI). Op te ruimen na het
+  besluit over het mechanisme: de tabellen `invites` en `usage` in de Convex-dev-deployment, de
+  Preview-variabele `NEXT_PUBLIC_CONVEX_URL` in Vercel en de branch `spike-guest-access`.
 
 Verwant: ADR-002 (De serverroutes hebben geen authenticatie van de aanroeper, voorlopig
 geaccepteerd), PDR-002 (Geen persistentie). Overgenomen uit JNL-001, K7, op 2026-11-09.

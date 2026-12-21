@@ -33,8 +33,9 @@ een tweede, plus een verwijzing ernaar bij de uitgesloten stille clip. K14 kreeg
 gedateerde aanvulling met de discovery en de spike van 17 en 18-12-2026, en dezelfde dag een eerste
 besluit (PDR-022, Gasten gebruiken de app zonder account, via uitnodigingslinks). Op 21-12-2026
 kwam er een tweede aanvulling bij, met de besluiten over de eenheid van gebruik, een maximale
-gesprekslengte, de STT-provider en de check, en wat één call kan kosten; de lijst "Nog open" verhuisde daarbij van de eerste
-aanvulling naar de tweede.
+gesprekslengte, de STT-provider, de check, Jaróns eigen toegang, het ontgrendelen via Safari en de
+afscherming van Convex, en wat één call kan kosten; de lijst "Nog open" verhuisde daarbij van de
+eerste aanvulling naar de tweede.
 
 ## Kwesties
 
@@ -53,7 +54,7 @@ aanvulling naar de tweede.
 | K11 | De spraak start pas als de bubbel zijn eindmaat heeft | geparkeerd (JNL-003, K12) |
 | K12 | De denkbubbel wacht ook na een Retry 800ms | geparkeerd (JNL-003, K15) |
 | K13 | De AI-tak in `TurnBubble` is dode code | open (JNL-003, opruiming die bleef liggen) |
-| K14 | Hoe de serverroutes te beschermen (vervolg op ADR-002) | open (gasten via uitnodigingslinks besloten in PDR-022; de eenheid van gebruik, een maximale gesprekslengte, de STT-provider en de check besloten op 21-12-2026; de rest van het mechanisme is open) |
+| K14 | Hoe de serverroutes te beschermen (vervolg op ADR-002) | open (gasten via uitnodigingslinks besloten in PDR-022; zeven onderdelen van het mechanisme besloten op 21-12-2026, zie de tweede aanvulling; de rest is open) |
 
 Open betekent dat er niets over is besloten of gedaan; geparkeerd dat het bewust is uitgesteld of
 geaccepteerd; besloten, niet gebouwd dat het besluit er is en de code nog niet. Tussen haakjes
@@ -646,17 +647,53 @@ de limieten hard zijn.
   komt met snelheid ver boven de limiet, en een uitgezette link werkt door tot het cookie verloopt);
   de check parallel aan de vendor-call (een call boven de limiet heeft de leverancier dan al bereikt;
   of een afgebroken call wordt gerekend, is niet nagezocht). Landt in de ADR over het mechanisme.
+- **Besluit: Jarón komt binnen met een eigen persoonlijke link (21-12-2026, Jarón).** Hij gebruikt
+  hetzelfde mechanisme als een gast: een eigen `/i/<code>` met ruime limieten (een hoge N en K), één
+  keer te openen per browser of apparaat. Zijn gebruik wordt ook geteld. Waarom: één weg naar binnen
+  is makkelijker veilig te houden dan twee; een gelekt cookie kost hooguit zijn eigen limiet en de
+  link is uit te zetten. En Jarón merkt het zelf, in dagelijks gebruik, als het beveiligingssysteem
+  een fout heeft of Convex eruit ligt. Afgevallen: een eigen geheim in een env var dat de check
+  overslaat (geen vertraging en niet afhankelijk van Convex, maar een tweede pad door de beveiliging;
+  lekt het, dan is de toegang onbegrensd en ongeteld, en intrekken vraagt een nieuwe deploy). De
+  prijs: Jarón krijgt dezelfde 0,1 tot 0,25 s per beurt, en ligt Convex eruit, dan werkt de app ook
+  voor hem niet. Landt in de ADR over het mechanisme.
+- **Besluit: ontgrendelen gaat via Safari (21-12-2026, Jarón).** Wie de app op het beginscherm wil,
+  opent eerst zijn link in Safari en voegt de app daarna toe; iOS kopieert het cookie dan één keer
+  mee (zie hierboven, cookies in de web-app). In de app komt geen ontgrendelpagina: zonder cookie
+  zegt de app alleen dat de link in Safari geopend moet worden. Het cookie krijgt daarom een lange
+  geldigheid (richting: een jaar; het getal is nog open). Waarom: Jarón is nu de enige die de app op
+  het beginscherm gebruikt, en een gast zoals een recruiter gebruikt hem in de browser; één keer per
+  geldigheidsduur opnieuw toevoegen weegt niet op tegen een extra scherm, invoerveld en route.
+  Afgevallen: een ontgrendelpagina in de app, waarin je de code of link plakt (werkt ook voor een al
+  geïnstalleerde app en na een verlopen cookie, maar is een extra scherm en route); die kan er later
+  alsnog bij als gasten met een app op het beginscherm echt voorkomen. De prijs: Jarón verwijdert
+  zijn app bij de livegang één keer en voegt hem opnieuw toe, en daarna telkens als het cookie
+  verloopt. Landt in de ADR over het mechanisme.
+- **Besluit: Convex afschermen met een geheim argument (21-12-2026, Jarón).** Alleen de check-functie
+  is openbaar, en die weigert zonder een geheim dat alleen onze server kent (een env var in Vercel en
+  in Convex, nooit in een `NEXT_PUBLIC_`-variabele). Al het andere, zoals links aanmaken, uitzetten
+  en het gebruik bekijken, is een internal function en gaat via het Convex-dashboard; een
+  beheerscherm in de app komt er niet (Jarón: beheer binnen de app is overkill, en PDR-022 vraagt er
+  niet om). Waarom: de docs van Convex noemen deze vorm van toegangscontrole zelf (*"a function
+  argument that is unguessable … provided that this ID is never exposed to any client"*, uit
+  `best-practices.mdx`; internal functions zijn alleen aan te roepen door andere Convex-functies,
+  het dashboard en de CLI, uit `internal-functions.mdx`; beide in `node_modules/convex/docs`,
+  versie 1.52.0, overgebleven van de spike). Het is de kleinste oplossing, en het is dezelfde route
+  als in de spike, dus de gemeten vertraging geldt. Afgevallen: een openbare HTTP-action met het
+  geheim in een header die een internal check aanroept (nettere scheiding, maar een extra stap in
+  Convex die de spike niet heeft gemeten); Convex-auth met een JWT van onze server (veel opzet voor
+  één server die met zijn eigen database praat). Volgens Jarón later aan te passen als het niet
+  bevalt. Landt in de ADR over het mechanisme.
 - **Nog open.** De getallen (N per link, de limiet per bezoeker, K en de maximale leeftijd van een
-  gesprek, de maximale sessieduur bij ElevenLabs); voor
-  Gemini de lengte van het antwoord (vraagt eerst een meting van normale antwoorden, want een te
-  krappe grens kapt de JSON af); of het gratis STT-tegoed van ElevenLabs genoeg is voor gasten plus
-  Jaróns eigen gebruik; wat een gast ziet zonder geldige link, boven de limiet of na K beurten; hoe
-  Jarón zelf toegang houdt; ontgrendelen in de app of via Safari; hoe de Convex-functies worden
-  afgeschermd; de voorwaarde hierboven, het overzicht van de bestedingslimieten per leverancier
-  (Deepgram en ElevenLabs staan hierboven, Gemini en de TTS-provider ontbreken nog); en wat de
-  README bij openstellen vraagt: beslissen of deze codebase de basis blijft, en de lat hoger leggen
-  (gescheiden omgevingen, CI). Op te ruimen na het
-  besluit over het mechanisme: de tabellen `invites` en `usage` in de Convex-dev-deployment, de
+  gesprek, de maximale sessieduur bij ElevenLabs, de geldigheidsduur van het cookie); voor Gemini de
+  lengte van het antwoord (vraagt eerst een meting van normale antwoorden, want een te krappe grens
+  kapt de JSON af); of het gratis STT-tegoed van ElevenLabs genoeg is voor gasten plus Jaróns eigen
+  gebruik; wat een gast ziet zonder geldige link, boven de limiet of na K beurten; de voorwaarde
+  hierboven, het
+  overzicht van de bestedingslimieten per leverancier (Deepgram en ElevenLabs staan hierboven,
+  Gemini en de TTS-provider ontbreken nog); en wat de README bij openstellen vraagt: beslissen of
+  deze codebase de basis blijft, en de lat hoger leggen (gescheiden omgevingen, CI). Op te ruimen na
+  het besluit over het mechanisme: de tabellen `invites` en `usage` in de Convex-dev-deployment, de
   Preview-variabele `NEXT_PUBLIC_CONVEX_URL` in Vercel en de branch `spike-guest-access`.
 
 Verwant: ADR-002 (De serverroutes hebben geen authenticatie van de aanroeper, voorlopig

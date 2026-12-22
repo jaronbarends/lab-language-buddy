@@ -47,17 +47,18 @@ niet) is daar voorgelegd.
   app voor dagelijks gebruik en het experiment in werkwijze blijven.
 - **PDR-002 (Geen persistentie) is gedeeltelijk vervangen.** Gesprekken worden nog steeds niet
   bewaard; de links en de tellingen van het gebruik wel.
-- **ADR-002 wordt vervangen** door een ADR over het mechanisme: hoe een link wordt gecontroleerd en
-  waar de tellingen staan. De richting tot nu toe en de latency-spike staan in JNL-004, K14.
+- **ADR-002 is vervangen** door ADR-033 (Elke betaalde route controleert en telt de link vóór de
+  leverancier), op 21-12-2026: hoe een link wordt gecontroleerd en waar de tellingen staan. De
+  afwegingen en de latency-spike staan in JNL-004, K14.
 - **De prijs.** Misbruik van de openbare link kost tot aan de daglimieten. Hoe hoog die mogen zijn,
   hangt af van de bestedingslimieten per leverancier, en daar heeft Jarón nog geen overzicht van
   (JNL-004, K14).
 - **De lat hoger.** De README zegt dat openstellen het moment is om te beslissen of deze codebase de
   basis blijft of wordt gerefactord, en om de lat hoger te leggen (gescheiden omgevingen, CI). Dat is
   een eigen punt en is nog niet besproken.
-- **Nog open, in JNL-004, K14:** wat als gebruik telt, de hoogte van de limieten, wat een gast ziet
-  zonder geldige link of boven de limiet, hoe Jarón zelf toegang houdt, en of ontgrendelen in de
-  web-app gebeurt of via Safari.
+- **Op 21-12-2026 besloten, in ADR-033:** wat als gebruik telt, hoe Jarón zelf toegang houdt, en
+  dat ontgrendelen via Safari gaat. **Nog open, in JNL-004, K14:** de hoogte van de limieten en wat
+  een gast ziet zonder geldige link of boven de limiet.
 - **Landing.** Nog niet geland. Het besluit landt als de route `/i/<code>` met een controle in de
   serverroutes, in `docs/grootboek/software-architectuur.md` (§ 1 noemt nu "één persoon", § 9 "geen
   authenticatie of rate limit") en in "Who it is for" van de README. De README-zin over openstellen

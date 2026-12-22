@@ -1,8 +1,11 @@
 # ADR-002: De serverroutes hebben geen authenticatie van de aanroeper, voorlopig geaccepteerd
 
-- **Status:** accepted
+- **Status:** superseded
 - **Date:** 2026-10-20
 - **Type:** Architecture Decision Record (WHAT do we build)
+
+> Vervangen door ADR-033 (Elke betaalde route controleert en telt de link vóór de leverancier) op
+> 2026-12-21. De toestand die dit record beschrijft, geldt tot ADR-033 geland is.
 
 ## Besluit
 

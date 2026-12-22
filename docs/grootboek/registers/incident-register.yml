@@ -68,7 +68,7 @@ patronen:
   - patroon: id-with-title
     titel: "Een genummerd record wordt alleen met zijn id aangehaald"
     maatregel: HDR-038
-    beoordeeld-tot: 13
+    beoordeeld-tot: 14
     incidenten:
       - datum: 2026-10-21
         wat: "Een kaal requirement-id in een statusupdate, waardoor de lezer het zelf moet opzoeken"
@@ -104,6 +104,9 @@ patronen:
       - datum: 2026-12-21
         wat: "In het statusbericht over de bescherming van de serverroutes noemde de lead JNL-004 bij de eerste vermelding alleen met id en kwestienummer ('JNL-004, K14 (Hoe de serverroutes te beschermen)'): de titel van de kwestie stond erbij, die van het journaal niet. De hook guard-id-with-title blokkeerde de beurt en de lead stuurde een aanvulling met de titel. Oordeel (Jarón, 2026-12-21): de maatregel hield; de hook ving het en de aanvulling volgde"
         bron: "de Stop-hook guard-id-with-title, in de sessie die het werk aan de bescherming van de serverroutes hervatte (branch guest-access-decision)"
+      - datum: 2026-12-21
+        wat: "Bij het schrijven van de ADR over het mechanisme noemde de lead ADR-033 voor het eerst kaal in een tussenbericht ('Het wordt ADR-033'), vóór het record bestond; de titel kwam pas in het slotbericht. De hook guard-id-with-title blokkeerde de beurt en de lead stuurde een aanvulling met de titel, dit keer vóór de tool-aanroepen. Oordeel (Jarón, 2026-12-22): de maatregel hield; de hook ving het en de aanvulling volgde"
+        bron: "de Stop-hook guard-id-with-title, in de sessie die ADR-033 boekte (branch guest-access-adr)"
   - patroon: branch-before-edit
     titel: "Er wordt gewerkt op de integratiebranch voordat er een branch bestaat"
     maatregel: HDR-011

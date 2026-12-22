@@ -288,6 +288,9 @@ documents:
   - path: docs/grootboek/adr/adr-029-geen-mock-stt.md
     what: Besluit dat er geen mock voor speech-to-text komt, omdat de Edit-bediening getypte invoer dekt; overgezet uit plan.md.
     read_when: je een mock-STT-schakelaar of -route wilt toevoegen naast de mocks voor chat en TTS.
+  - path: docs/grootboek/adr/adr-033-betaalde-routes-controleren-en-tellen-de-link.md
+    what: Hoe de serverroutes beschermd worden — uitnodigingslink en cookie, een wachtende check in Convex met telling per route, een maximale gesprekslengte voor Gemini, ElevenLabs met een maximale sessieduur, Jaróns eigen link, ontgrendelen via Safari en een geheim argument in Convex; vervangt ADR-002; uit JNL-004 K14.
+    read_when: je een serverroute toevoegt of wijzigt die een leverancier aanroept, de route /i/<code>, de check of de limieten bouwt, of de STT-provider voor productie wilt wisselen.
   - path: docs/grootboek/pdr/pdr-012-setup-formulier.md
     what: Hoe het setup-scherm is opgebouwd: één form, fieldset en legend per veld, aria-labelledby op de select, native radio's met anchor-indicator, mask-pijl, breedte van Start chat; overgezet uit plan.md.
     read_when: je het setup-scherm, de starter-toggle, de niveau-select of de breedte van de Start chat-knop wijzigt.
@@ -301,8 +304,8 @@ documents:
     what: main is production, andere branches krijgen standaard een preview, geheime env vars gelden alleen voor Production; ingesteld in Vercel, niet in de repo.
     read_when: je de branch- of env-var-instellingen in Vercel wijzigt.
   - path: docs/grootboek/adr/adr-002-routes-zonder-authenticatie-voorlopig-geaccepteerd.md
-    what: Geen authenticatie van de aanroeper of rate limit op de serverroutes; voorlopig geaccepteerd en vervangen zodra JNL-004 K14 (eerder JNL-001 K7, geparkeerd) een oplossing oplevert.
-    read_when: je de blootstelling van de serverroutes aanraakt; je JNL-004 K14 oppakt.
+    what: Geen authenticatie van de aanroeper of rate limit op de serverroutes; was voorlopig geaccepteerd, op 2026-12-21 vervangen door ADR-033. Beschrijft de toestand tot ADR-033 geland is.
+    read_when: je wilt weten waarom de routes tot de landing van ADR-033 onbeschermd zijn.
   - path: docs/grootboek/adr/adr-003-gemini-flash-lite-op-prijs.md
     what: Waarom gemini-3.1-flash-lite, en dat het op prijs is gekozen zonder uitgebreide modelvergelijking.
     read_when: je een ander model voor chat of evaluatie overweegt.

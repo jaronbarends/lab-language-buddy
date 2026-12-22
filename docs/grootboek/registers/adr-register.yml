@@ -25,13 +25,13 @@ adrs:
     bestand: adr-001-omgeving-en-deployment-topologie.md
   - id: "ADR-002"
     titel: "De serverroutes hebben geen authenticatie van de aanroeper, voorlopig geaccepteerd"
-    status: accepted
+    status: superseded
     versie: "1.0"
     implementatie: 0
     omgeving: prod
     datum: 2026-10-20
     beslissing: "Geen authenticatie van de aanroeper en geen rate limit op een serverroute; risico voorlopig geaccepteerd, een oplossing is snel gewenst"
-    notitie: "Voorlopig; wordt vervangen door een nieuw ADR zodra JNL-004 K14 (eerder JNL-001 K7, geparkeerd 2026-11-09, heroverwegen rond 2026-12-09) een beschermingsmechanisme oplevert"
+    notitie: "Voorlopig; vervangen door ADR-033 op 2026-12-21, na JNL-004 K14 (eerder JNL-001 K7). De toestand die het beschrijft, geldt tot ADR-033 geland is"
     bestand: adr-002-routes-zonder-authenticatie-voorlopig-geaccepteerd.md
   - id: "ADR-003"
     titel: "Gemini `flash-lite` als model, gekozen op prijs"
@@ -361,3 +361,13 @@ adrs:
     beslissing: "Reply roept unlockAudio() alleen aan als het de AI afkapt; vanuit awaitingUser (ook Start conversation) speelt bij het openen van de microfoon geen stil clipje meer, omdat een clipje dat dan vanzelf eindigt op iOS 27 de opname van Deepgram in de tweede beurt brak"
     notitie: "Uit JNL-004 K9, getest op een iPhone met iOS 27.2.1 op 12-12-2026: Deepgram mislukte in beurt 2 met het clipje in 2 van 2 runs en lukte zonder in 3 van 3 (docs/ios-stt-runs.md, rondes 5 en 6; klein, niet gelogd). Ook in ronde 4, waarvan de iOS-versie niet is vastgelegd, mislukte beurt 2 met het clipje elke keer. Oorzaak niet begrepen. Herstelt native niet (WebKit-bug 321436, zie K9). Het afkappad blijft ongewijzigd"
     bestand: adr-032-reply-ontgrendelt-audio-alleen-bij-afkappen.md
+  - id: "ADR-033"
+    titel: "Elke betaalde route controleert en telt de link vóór de leverancier"
+    status: accepted
+    versie: "1.0"
+    implementatie: 0
+    omgeving: prod
+    datum: 2026-12-21
+    beslissing: "Uitnodigingslinks zetten een HttpOnly-cookie; elke betaalde route (STT-token, chat, evaluatie, TTS) wacht vóór de leverancier op één Convex-mutation die de link en de limieten controleert en de call telt (N per route, per link, per dag); Gemini krijgt een maximale gesprekslengte (K beurten, maximale leeftijd), STT gaat in productie via ElevenLabs met een maximale sessieduur per token; Jarón heeft een eigen link; ontgrendelen via Safari; alleen de check is openbaar in Convex, met een geheim argument"
+    notitie: "Uit JNL-004 K14: zeven onderdelen, door Jarón besloten op 2026-12-21; Convex als opslag, daar alleen een richting, bevestigd op 2026-12-22. Vervangt ADR-002. Nog open: de getallen, hoe een bezoeker van de openbare link wordt herkend, het ontwerp van de grens aan de gesprekslengte, de lengte van het Gemini-antwoord, de schermen voor gasten, of het ElevenLabs-tegoed volstaat, de bestedingslimieten voor Gemini en TTS"
+    bestand: adr-033-betaalde-routes-controleren-en-tellen-de-link.md

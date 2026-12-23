@@ -145,9 +145,7 @@ dan in plaats van een van beide blind te volgen.
   hij de push en noemt ze; de lead thread start de agent `refactor-werkplaats` voor die bestanden
   en probeert het dan opnieuw. Een pending-marker (`docs/.refactor-pending.json`, 24 uur TTL)
   voorkomt dat de volgende push een bestand opnieuw markeert waarvoor al een voorstel op review
-  wacht. Een hook op git-niveau die dit onbewaakt start, naar ARC's eigen conventie, werd geweigerd
-  door de eigen veiligheidsclassifier van het harnas ("Create Unsafe Agents") — wat echt is gebouwd
-  is deze sessiegebonden versie; zie de REQ-AH-13-notitie in `docs/code-architectuur.md`.
+  wacht. Waarom dit sessiegebonden is: de REQ-AH-13-notitie in `docs/code-architectuur.md`.
 - **Controles voordat je iets af noemt.** Eerst `npm install` (zonder `node_modules` haalt `npx`
   stilletjes andere versies op en wijzigt `package.json`; de scripts hieronder falen dan
   zichtbaar), dan `npm run lint`, dan `npm run typegen && npm run typecheck`,

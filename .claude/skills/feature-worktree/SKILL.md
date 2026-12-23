@@ -1,6 +1,6 @@
 ---
 name: feature-worktree
-description: Zet een worktree klaar om parallel aan een feature of fix te werken terwijl de hoofdcheckout (`repo`) bezig blijft met ander werk, en ruimt hem daarna op. Gebruik dit wanneer Jarón vraagt om "een worktree voor X", "tegelijk aan iets anders werken", "een aparte checkout voor een feature" of een worktree wil opruimen. NIET voor de koude review van een stage: daarvoor is `/stage-review`.
+description: 'Zet een worktree klaar om parallel aan een feature of fix te werken terwijl de hoofdcheckout (`repo`) bezig blijft met ander werk, en ruimt hem daarna op. Gebruik dit wanneer Jarón vraagt om "een worktree voor X", "tegelijk aan iets anders werken", "een aparte checkout voor een feature" of een worktree wil opruimen. NIET voor de koude review van een stage: daarvoor is `/stage-review`.'
 ---
 
 # feature-worktree

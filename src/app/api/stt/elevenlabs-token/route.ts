@@ -1,12 +1,31 @@
+import type { NextRequest } from "next/server";
 import { z } from "zod";
 
+import { checkAccess } from "@/lib/access/check-access";
 import { errorResponse } from "@/lib/chat-request";
 
-const TOKEN_URL = "https://api.elevenlabs.io/v1/single-use-token/realtime_scribe";
+/**
+ * The longest one recording may last, in seconds (ADR-033), so one token has a known
+ * cost. ElevenLabs then closes the session with `session_time_limit_exceeded`, which
+ * `src/lib/stt/elevenlabs.ts` treats as a fatal error.
+ */
+const MAX_SESSION_DURATION_SECONDS = 120;
+
+const TOKEN_URL = `https://api.elevenlabs.io/v1/single-use-token/realtime_scribe?max_session_duration_seconds=${MAX_SESSION_DURATION_SECONDS}`;
 
 const TokenResponseSchema = z.object({ token: z.string().min(1) });
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
+  // Closed unless ElevenLabs is the provider the app uses (ADR-033).
+  if (process.env.NEXT_PUBLIC_STT_PROVIDER !== "elevenlabs") {
+    return errorResponse("ElevenLabs is not the active speech recognition provider", 404);
+  }
+
+  const access = await checkAccess(request, "sttToken");
+  if (!access.ok) {
+    return access.response;
+  }
+
   try {
     return Response.json({ accessToken: await mintLiveToken(request.signal) });
   } catch (error) {

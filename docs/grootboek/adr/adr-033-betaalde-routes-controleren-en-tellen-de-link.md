@@ -36,10 +36,18 @@ geen plafond.
 - **De eenheid: N per route per dag.** Elke link heeft één getal N "beurten per dag". Een normale
   beurt roept elke route één keer aan. De limiet per bezoeker op de openbare link telt op dezelfde
   manier, met een eigen getal.
+- **Een bezoeker is een gehasht IP-adres.** Op de openbare link telt de limiet per bezoeker per
+  HMAC van het IP-adres (bij IPv6 van het /64-prefix), gemaakt in Vercel met een geheime sleutel.
+  Het IP-adres zelf gaat nooit naar Convex. Een cron job in Convex verwijdert elke nacht de
+  tellingen van eerdere dagen. Bij een link zonder limiet per bezoeker bewaart Convex de hash
+  niet. Hij gaat wel bij elke call mee, omdat de server pas na de check weet wat voor link het
+  is; een tweede call naar Convex of een extra kenmerk in het cookie was dat niet waard.
 - **Gemini: een maximale gesprekslengte.** De server accepteert een `previousInteractionId` alleen
   als hij dat id zelf heeft uitgegeven, voor dezelfde link. Hij weigert als het gesprek K beurten
-  lang is of ouder dan een maximale leeftijd. Richting: een ondertekend kenmerk naast het id, zodat
-  er geen database voor nodig is; nog geen ontwerp.
+  lang is of ouder dan een maximale leeftijd. Het id dat de client krijgt, is daarom een
+  ondertekend token: het Gemini-id met de beurt, de begintijd en de link, en een HMAC daarover. De
+  client bewaart het en stuurt het ongezien terug. K staat per link in Convex, en de check
+  controleert hem vóór het tellen, zodat een geweigerde beurt niet meetelt.
 - **STT: ElevenLabs, met een maximale sessieduur.** Productie gebruikt ElevenLabs, en elk token
   krijgt `max_session_duration_seconds`. Deepgram blijft in de code als alternatief; de tokenroute
   van de provider die de app niet gebruikt, staat dicht.
@@ -92,7 +100,9 @@ calls aan elkaar rijgt met telkens 5.000 tekens, stuurt bij de 51e zo'n 250.000 
 keten kan over dagen doorgroeien. Met K en een maximale leeftijd is het slechtste geval per dag uit
 te rekenen in tokens (N calls maal de grootste call), zonder prijzen. Afgevallen: tokens tellen
 (een tweede abstract getal, en de kosten zijn pas na de call bekend, zodat één call de limiet ruim
-kan overschrijden); alleen de invoer verkleinen (remt de groei, begrenst niets).
+kan overschrijden); alleen de invoer verkleinen (remt de groei, begrenst niets). Voor het
+ondertekende token, en niet een rij per gesprek in Convex die de check zou tellen: er komen geen
+gegevens of opruimwerk bij, en alles wat het gesprek betreft blijft in de chatroute.
 
 Voor STT speelt hetzelfde. Een Deepgram-token (`/v1/auth/grant`) is een JWT met `usage::write`
 voor `/listen`, `/speak`, `/read` en `/agent`, en een socket die opengaat terwijl het token geldig
@@ -102,6 +112,17 @@ die. Alleen bij ElevenLabs begrenst onze eigen code dus wat één token kost, en
 herkenning ervan vooralsnog beter. Afgevallen: Deepgram voor Jarón en ElevenLabs voor gasten (de
 provider wordt dan per gebruiker gekozen terwijl de app draait, wat botst met ADR-009, STT:
 providerkeuze en configuratie); Deepgram houden en de rest van het risico accepteren.
+
+**Waarom een gehasht IP-adres.** De kosten begrenst de daglimiet van de link al. De limiet per
+bezoeker gaat over beschikbaarheid: of de recruiter die vanmiddag komt, nog iets kan. Alleen een
+IP-adres remt iemand die de routes bewust leegtrekt. Afgevallen: een willekeurig bezoekers-id in
+het cookie (wie het cookie weggooit of `/i/portfolio` opnieuw opent, is een nieuwe bezoeker, dus
+het houdt alleen eerlijke bezoekers tegen); allebei (meer werk, en niet sterker). De prijs: wie
+achter hetzelfde adres zit, zoals collega's op één kantoornetwerk, deelt één limiet. En een
+IP-adres is een persoonsgegeven. Daarom wordt alleen een HMAC bewaard, en alleen voor de dag van de
+telling; ook gehasht blijft het juridisch een persoonsgegeven. Vercel overschrijft
+`x-forwarded-for` en laat een adres van de client niet door, dus het adres is niet te vervalsen
+(Vercel-docs, Request headers, gelezen op 22-12-2026).
 
 **Waarom één weg naar binnen.** Afgevallen: een geheim voor Jarón in een env var dat de check
 overslaat. Dat scheelt hem de vertraging en de afhankelijkheid van Convex, maar het is een tweede
@@ -131,7 +152,8 @@ praat); een beheerscherm in de app (overkill, en PDR-022 vraagt er niet om).
 
 Besloten door Jarón op 21-12-2026, onderdeel voor onderdeel, in de lead-sessie over de bescherming
 van de serverroutes. Convex als opslag stond in K14 alleen als richting; Jarón bevestigde het op
-22-12-2026, bij het nalezen van dit record. De afwegingen en de bronnen staan in JNL-004
+22-12-2026, bij het nalezen van dit record. De herkenning van een bezoeker en het ontwerp van de
+grens aan de gesprekslengte besloot hij op 22-12-2026, in het spec-gesprek (versie 1.1). De afwegingen en de bronnen staan in JNL-004
 (Openstaande kwesties), K14.
 
 ## Gevolgen
@@ -145,20 +167,19 @@ van de serverroutes. Convex als opslag stond in K14 alleen als richting; Jarón 
   - Jarón verwijdert zijn app bij de livegang één keer van het beginscherm en voegt hem via Safari
     opnieuw toe, en daarna telkens als het cookie verloopt.
   - Misbruik van de openbare link kost per dag tot aan de daglimieten.
+  - Wie op de openbare link achter hetzelfde IP-adres zit, deelt één limiet per bezoeker.
 - **Het vangnet bij de STT-leveranciers.** ElevenLabs staat op het gratis plan, met automatisch
   bijladen uit: misbruik kost geen geld, maar kan het tegoed opmaken, en dan stopt STT voor iedereen
   tot de reset. Deepgram (Pay As You Go, $200 tegoed, bijladen uit, geen creditcard) raakt dit pas
   als Jarón terugschakelt. De terms van Deepgram beloven geen harde stop (*"we may decline"*), dus
   dat tegoed is een zacht plafond.
+- **Versie 1.1 (2026-12-22).** De herkenning van een bezoeker en het ontwerp van de grens aan de
+  gesprekslengte zijn besloten. Wat een gast ziet bij een weigering staat in PDR-023 (Wat een gast
+  ziet zonder toegang, boven de limiet of na K beurten). De voorlopige getallen en de technische
+  keuzes staan in het bouwplan, `docs/grootboek/specs/uitnodigingslinks-en-limieten.md`.
 - **Nog open, in JNL-004, K14.**
-  - De getallen: N per link, de limiet per bezoeker, K en de maximale leeftijd van een gesprek, de
-    maximale sessieduur bij ElevenLabs en de geldigheidsduur van het cookie.
-  - Hoe een bezoeker van de openbare link wordt herkend voor zijn limiet. De discovery noemde een
-    IP-adres, gehasht en kort bewaard, omdat het een persoonsgegeven is; dat is niet besloten.
-  - Het ontwerp van de grens aan de gesprekslengte.
-  - Een grens aan de lengte van het Gemini-antwoord (`max_output_tokens`). Die vraagt eerst een
-    meting van normale antwoorden, want een te krappe grens kapt de JSON af.
-  - Wat een gast ziet zonder geldige link, boven de limiet of na K beurten.
+  - Een grens aan de lengte van het Gemini-antwoord (`max_output_tokens`). De builder meet eerst
+    normale antwoorden, want een te krappe grens kapt de JSON af.
   - Of het gratis STT-tegoed van ElevenLabs genoeg is voor gasten plus Jaróns eigen gebruik.
   - Het overzicht van de bestedingslimieten voor Gemini en de TTS-provider.
 - **Landing.** Nog niet geland. Het besluit landt als de route `/i/<code>`, de check in de vier

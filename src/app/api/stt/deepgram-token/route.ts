@@ -1,12 +1,25 @@
+import type { NextRequest } from "next/server";
 import { z } from "zod";
 
+import { checkAccess } from "@/lib/access/check-access";
 import { errorResponse } from "@/lib/chat-request";
 
 const TOKEN_URL = "https://api.deepgram.com/v1/auth/grant";
 
 const TokenResponseSchema = z.object({ access_token: z.string().min(1) });
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
+  // Closed unless Deepgram is the provider the app uses: a Deepgram token cannot be
+  // limited to live STT, so it is not handed out for nothing (ADR-033).
+  if (process.env.NEXT_PUBLIC_STT_PROVIDER !== "deepgram") {
+    return errorResponse("Deepgram is not the active speech recognition provider", 404);
+  }
+
+  const access = await checkAccess(request, "sttToken");
+  if (!access.ok) {
+    return access.response;
+  }
+
   try {
     return Response.json({ accessToken: await mintLiveToken(request.signal) });
   } catch (error) {

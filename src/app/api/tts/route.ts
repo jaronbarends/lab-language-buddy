@@ -1,10 +1,12 @@
+import type { NextRequest } from "next/server";
 import { z } from "zod";
 
+import { checkAccess } from "@/lib/access/check-access";
 import { errorResponse } from "@/lib/chat-request";
 import { getTtsProvider, VOICE_GENDER } from "@/lib/tts";
 import { TTS_CONTENT_TYPE, TtsRequestBodySchema } from "@/lib/tts/types";
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
   let body: unknown;
   try {
     body = await request.json();
@@ -15,6 +17,11 @@ export async function POST(request: Request) {
   const bodyParseResult = TtsRequestBodySchema.safeParse(body);
   if (!bodyParseResult.success) {
     return errorResponse(z.prettifyError(bodyParseResult.error), 400);
+  }
+
+  const access = await checkAccess(request, "tts");
+  if (!access.ok) {
+    return access.response;
   }
 
   try {

@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { LANGUAGES, type LanguageCode } from "@/lib/languages";
+import { createRouteError, RefusalError } from "@/lib/post-json";
 
 import { createLifecycle } from "./lifecycle";
 import {
@@ -256,6 +257,13 @@ export function startDeepgramTranscription(
 async function fetchAccessToken(signal: AbortSignal): Promise<string> {
   const response = await fetch("/api/stt/deepgram-token", { method: "POST", signal });
   if (!response.ok) {
+    // A refusal (ADR-033) comes out as a `RefusalError`, which `connect` hands to `fail`
+    // like any other error; it reaches `onFailed` unchanged. Any other failure keeps the
+    // message it had before refusals existed, naming only the status.
+    const routeError = await createRouteError(response);
+    if (routeError instanceof RefusalError) {
+      throw routeError;
+    }
     throw new Error(`Token request failed with status ${response.status}`);
   }
 

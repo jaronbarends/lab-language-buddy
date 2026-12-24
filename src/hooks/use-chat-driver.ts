@@ -3,7 +3,7 @@
 import { useEffect, type Dispatch } from "react";
 
 import { ChatResponseSchema, type ChatRequestBody } from "@/lib/chat-schema";
-import { postJsonWithDeadline } from "@/lib/post-json";
+import { postJsonWithDeadline, RefusalError } from "@/lib/post-json";
 import {
   getPreviousInteractionId,
   turnStateIs,
@@ -82,6 +82,9 @@ export function useChatDriver(
             : error instanceof Error
               ? error.message
               : String(error),
+          // Set when the route turned the call away (ADR-033); the error state then
+          // shows why instead of the message above (PDR-023).
+          refusal: error instanceof RefusalError ? error.refusal : undefined,
         });
       },
     });

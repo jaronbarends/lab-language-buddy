@@ -1,0 +1,11 @@
+/* No margin here: the space below the header is the screen's own. */
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--size-12);
+}
+
+.tagline {
+  font-size: var(--font-size-minor);
+  color: var(--color-text-neutral-subtle);
+}

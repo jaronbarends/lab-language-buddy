@@ -8,16 +8,9 @@
     calc(var(--size-32) + var(--safe-bottom));
 }
 
+/* The header's look is BrandHeader's; only the space below it is this screen's. */
 .header {
-  display: flex;
-  align-items: center;
-  gap: var(--size-12);
   margin-bottom: var(--size-32);
-}
-
-.tagline {
-  font-size: var(--font-size-minor);
-  color: var(--color-text-neutral-subtle);
 }
 
 .form {

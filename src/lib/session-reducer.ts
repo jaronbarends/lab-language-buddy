@@ -1,5 +1,5 @@
 import { DEFAULT_CEFR_LEVEL, type CefrLevel } from "@/lib/cefr";
-import type { EvaluationSegment } from "@/lib/chat-schema";
+import type { EvaluationSegment, Refusal } from "@/lib/chat-schema";
 import type { LanguageCode } from "@/lib/languages";
 
 export type Starter = "ai" | "user";
@@ -110,8 +110,18 @@ export type TurnState =
       name: "error";
       /** Fixed generic text, chosen by whoever dispatched `FAILED`. */
       message: string;
-      /** The raw error, truncated. Shown below the message when present. */
+      /**
+       * The raw error, truncated. Shown below the message when present, except for a
+       * refusal.
+       */
       detail?: string;
+      /**
+       * Present when a route turned the call away before it reached the provider
+       * (ADR-033), rather than the call failing. The screen then says why, with the text
+       * for this refusal in place of `message` and `detail`, and offers no "Try again":
+       * trying again cannot get past a limit or a link that is switched off (PDR-023).
+       */
+      refusal?: Refusal;
       /**
        * The turn state the failure came from. "Try again" needs it: a failed AI call
        * is retried by re-entering `aiThinking`, anything else falls back to the user.
@@ -180,7 +190,7 @@ export type SessionAction =
   | { type: "AI_SPEECH_PROGRESSED"; turnId: string; spokenWordCount: number }
   | { type: "AI_SPEECH_FINISHED"; turnId: string }
   | { type: "AI_SPEECH_FAILED"; turnId: string }
-  | { type: "FAILED"; message: string; detail?: string }
+  | { type: "FAILED"; message: string; detail?: string; refusal?: Refusal }
   | { type: "ERROR_DISMISSED" }
   | { type: "SESSION_ENDED" }
   /** For the development state stepper only. */
@@ -348,6 +358,7 @@ export function sessionReducer(
           name: "error",
           message: action.message,
           detail: action.detail?.slice(0, MAX_ERROR_DETAIL_LENGTH),
+          refusal: action.refusal,
           from: turnState.name,
         },
       };

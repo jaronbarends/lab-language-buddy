@@ -110,7 +110,14 @@ GOOGLE_CLOUD_API_KEY=
 ELEVENLABS_API_KEY=         # for TTS_PROVIDER=elevenlabs and for NEXT_PUBLIC_STT_PROVIDER=elevenlabs
 NEXT_PUBLIC_USE_MOCK_CHAT=false  # true: canned replies and corrections, no Gemini call (next dev only)
 NEXT_PUBLIC_USE_MOCK_TTS=false   # true: the AI turn is "spoken" by a timer, no TTS call
+CONVEX_URL=                 # the Convex deployment with the invitation links and counts (server-only)
+CONVEX_CHECK_SECRET=        # the same value is set in that Convex deployment
+VISITOR_HASH_SECRET=        # HMAC key of the visitor key for the limit per visitor
+CONVERSATION_TOKEN_SECRET=  # HMAC key of the signed conversation token
 ```
+
+Every paid route needs the `link_code` cookie, also locally: open `/i/<code>` once with a link
+from the Convex dev deployment.
 
 ### Testing on an iPhone
 

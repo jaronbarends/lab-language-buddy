@@ -6,10 +6,39 @@ import {
   type ChatError,
   type ChatRequestBody,
   type EvaluationRequestBody,
+  type Refusal,
 } from "@/lib/chat-schema";
 
 export function errorResponse(message: string, status: number): Response {
   return Response.json({ error: message } satisfies ChatError, { status });
+}
+
+/** The status per reason (ADR-033): two reasons share 429 and two share 409. */
+const REFUSAL_STATUSES = {
+  noAccess: 401,
+  linkInactive: 403,
+  dailyLimit: 429,
+  sharedDailyLimit: 429,
+  conversationTurnLimit: 409,
+  conversationAgeLimit: 409,
+} satisfies Record<Refusal["reason"], number>;
+
+// For logs and curl. What the guest is shown comes from `refusal`, on the client.
+const REFUSAL_MESSAGES = {
+  noAccess: "No valid invitation link",
+  linkInactive: "The invitation link is inactive",
+  dailyLimit: "The daily limit is reached",
+  sharedDailyLimit: "The daily limit of this link is reached",
+  conversationTurnLimit: "The conversation has reached its turn limit",
+  conversationAgeLimit: "The conversation has reached its time limit",
+} satisfies Record<Refusal["reason"], string>;
+
+/** A paid route turning a call away before the provider: `{ error, refusal }`. */
+export function refusalResponse(refusal: Refusal): Response {
+  return Response.json(
+    { error: REFUSAL_MESSAGES[refusal.reason], refusal } satisfies ChatError,
+    { status: REFUSAL_STATUSES[refusal.reason] },
+  );
 }
 
 type ReadRequestBodyResult<T> =

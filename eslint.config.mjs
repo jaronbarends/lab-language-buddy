@@ -16,6 +16,9 @@ const eslintConfig = defineConfig([
     "spikes/**",
     // Node hook scripts for Claude Code (CommonJS by necessity), not app code.
     ".claude/hooks/**",
+    // Written by `npx convex dev`, with an eslint-disable of its own that ESLint reports
+    // as unused.
+    "convex/_generated/**",
   ]),
 ]);
 

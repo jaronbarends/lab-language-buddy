@@ -57,8 +57,10 @@ niet) is daar voorgelegd.
   basis blijft of wordt gerefactord, en om de lat hoger te leggen (gescheiden omgevingen, CI). Dat is
   een eigen punt en is nog niet besproken.
 - **Op 21-12-2026 besloten, in ADR-033:** wat als gebruik telt, hoe Jarón zelf toegang houdt, en
-  dat ontgrendelen via Safari gaat. **Nog open, in JNL-004, K14:** de hoogte van de limieten en wat
-  een gast ziet zonder geldige link of boven de limiet.
+  dat ontgrendelen via Safari gaat. **Op 23-12-2026 besloten:** wat een gast ziet zonder geldige
+  link of boven de limiet, in PDR-023 (Wat een gast ziet zonder toegang, boven de limiet of na K
+  beurten), en de voorlopige hoogte van de limieten, in het bouwplan
+  `docs/grootboek/specs/uitnodigingslinks-en-limieten.md`.
 - **Landing.** Nog niet geland. Het besluit landt als de route `/i/<code>` met een controle in de
   serverroutes, in `docs/grootboek/software-architectuur.md` (§ 1 noemt nu "één persoon", § 9 "geen
   authenticatie of rate limit") en in "Who it is for" van de README. De README-zin over openstellen

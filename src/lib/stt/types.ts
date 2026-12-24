@@ -20,7 +20,10 @@ export type SttCallbacks = {
   /** Audio is being captured from here on; words said before this are not heard. */
   onMicrophoneStarted(): void;
   onTranscript(transcript: LiveTranscript): void;
-  /** The provider's engine has already stopped itself when this is called. */
+  /**
+   * The provider's engine has already stopped itself when this is called. `error` is a
+   * `RefusalError` (`src/lib/post-json.ts`) when our token route turned the call away.
+   */
   onFailed(message: string, error: unknown): void;
 };
 

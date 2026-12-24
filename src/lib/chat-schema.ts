@@ -10,10 +10,12 @@ import { LANGUAGE_CODES } from "@/lib/languages";
 const MAX_INPUT_LENGTH = 5000;
 
 /**
- * Real Gemini interaction ids are 70 characters of base64url. The bound is deliberately
- * loose and is input hygiene, not abuse protection.
+ * The `interactionId` the client gets is a conversation token the server signs: the
+ * Gemini id (70 characters of base64url), the turn, the start time, the link id and an
+ * HMAC over those (ADR-033). The bound is deliberately loose and is input hygiene, not
+ * abuse protection.
  */
-const MAX_INTERACTION_ID_LENGTH = 200;
+const MAX_INTERACTION_ID_LENGTH = 400;
 
 /** The id of the last AI turn: where the request continues the conversation from. */
 const PreviousInteractionIdSchema = z
@@ -113,7 +115,44 @@ export const EvaluationResponseSchema = z.object({
 
 export type EvaluationResponse = z.infer<typeof EvaluationResponseSchema>;
 
-/** What a failing route answers and the client parses. Shared by all the routes above. */
-export const ChatErrorSchema = z.object({ error: z.string() });
+/**
+ * Why a paid route turned a call away before it reached the provider (ADR-033, PDR-023).
+ * The server picks the HTTP status per reason; two reasons share each of 429 and 409, so
+ * only the reason tells them apart.
+ *
+ * - `noAccess` (401): no link cookie, or a cookie whose code is not a known link.
+ * - `linkInactive` (403): the link exists but is switched off.
+ * - `dailyLimit` (429): the daily limit that applies to this person is reached: the limit
+ *   per visitor, or the link's own limit on a link without a limit per visitor. `limit` is
+ *   that number, the one the guest is shown.
+ * - `sharedDailyLimit` (429): the daily limit of a whole link that also has a limit per
+ *   visitor (the public link) is reached, by all its visitors together. It carries no
+ *   number: the guest is shown a text without one.
+ * - `conversationTurnLimit` (409): the conversation has reached its K turns; `limit` is K.
+ * - `conversationAgeLimit` (409): the conversation is older than its maximum age.
+ */
+export const RefusalSchema = z.discriminatedUnion("reason", [
+  z.object({ reason: z.literal("noAccess") }),
+  z.object({ reason: z.literal("linkInactive") }),
+  z.object({ reason: z.literal("dailyLimit"), limit: z.int().positive() }),
+  z.object({ reason: z.literal("sharedDailyLimit") }),
+  z.object({
+    reason: z.literal("conversationTurnLimit"),
+    limit: z.int().positive(),
+  }),
+  z.object({ reason: z.literal("conversationAgeLimit") }),
+]);
+
+export type Refusal = z.infer<typeof RefusalSchema>;
+
+/**
+ * What a failing route answers and the client parses; all our routes share this one
+ * shape. A plain failure is `{ error }`, a refusal is `{ error, refusal }`, so code that
+ * only reads `error` keeps working.
+ */
+export const ChatErrorSchema = z.object({
+  error: z.string(),
+  refusal: RefusalSchema.optional(),
+});
 
 export type ChatError = z.infer<typeof ChatErrorSchema>;

@@ -125,7 +125,7 @@ patronen:
   - patroon: document-not-fully-read
     titel: "Er wordt een bewering over een document gedaan zonder het volledig te lezen"
     maatregel: HDR-035
-    beoordeeld-tot: 6
+    beoordeeld-tot: 7
     incidenten:
       - datum: 2026-10-27
         wat: "Zei dat de README alleen lint en build noemt, op basis van een zoekopdracht naar npm run die regels mist die met npx beginnen; ook de typecheck stond erin"
@@ -142,6 +142,9 @@ patronen:
       - datum: 2026-11-13
         wat: "De lead trok uit een grep stilzwijgend de conclusie dat de index geen HDR's bevat; docs:check ving het op, niet een correctie. Zonder uitgesproken zin was er ook geen plek voor de basis die HDR-035 vraagt. Hoe het precies ontstond, is niet nagegaan: dit is Jaróns samenvatting, en welke index en welke melding van docs:check het waren, weet hij niet meer zeker. Oordeel (Jarón, 2026-11-13): de maatregel hield. Er was geen uitgesproken bewering, dus HDR-035 is hier niet getest; het incident viel in de sessie die de regel schreef, vermoedelijk voordat hij geladen was, en docs:check ving het gevolg op. Dit argument (buiten het bereik van de regel) geldt één keer: komt er een incident uit een lege zoekopdracht, dan is de spike op de hook bij een lege zoekopdracht (HDR-035, Afgewogen) de volgende stap"
         bron: "docs:check in de sessie die HDR-035 boekte, gemeld door Jarón in de startprompt over de escalatie van het incidentregister"
+      - datum: 2026-12-23
+        wat: "In het /doctor-rapport voorgesteld de bullet over Modern Web Guidance van CLAUDE.md naar de triage-skill te verhuizen en de plugin uit te zetten, met als grond alleen de registerregel van HDR-013 (titel en status) en de bullet zelf. Het record legt vast dat de werkregel in CLAUDE.md staat en dat de installatie bewust is gehouden; dat kwam pas boven bij het nalopen van verwijzingen voor de PR, nadat Jarón het voorstel al had goedgekeurd. Oordeel van Jarón op 23-12-2026: de maatregel hield; de regel Beweringen uit de bron dekte dit en is niet toegepast, een stevigere maatregel is niet nodig"
+        bron: "de agent zelf, bij het samenstellen van de PR met de /doctor-wijzigingen"
       - datum: 2026-12-28
         wat: "Liet Jarón vóór de reconciliatie van guest-access /usage noteren omdat 'de tijdelijke kostenmeting' gold, op basis van de samenvatting van het eerdere deel van de sessie; het blok in docs/grootboek/CLAUDE.md zegt 'tot en met DFT-010', en DFT-011 en DFT-012 hebben al geen kostenregel. Het blok zelf staat er nog, hoewel het na DFT-010 weg had gemoeten. Oordeel (Jarón, 2026-12-28): de maatregel hield. HDR-035 gaat over een afwezigheidsclaim en was hier niet in het spel; de oorzaak is het verlopen blok, dat apart, buiten de PR van guest-access, wordt weggehaald"
         bron: "de agent zelf, bij het lezen van DFT-010 tijdens de reconciliatie"
@@ -286,3 +289,10 @@ patronen:
       - datum: 2026-12-21
         wat: "Het statusbericht over de bescherming van de serverroutes stond er als slotbericht; de Stop-hook guard-id-with-title liet de beurt doorlopen, en de lead deed eerst vier tool-aanroepen (incidentregister, docs:check, register) voordat hij de aanvulling stuurde. Tussen de twee berichten stonden zo logregels, en Jarón had het statusbericht gemist als de aanvulling niet naar 'mijn vorige bericht' had verwezen"
         bron: "vraag van Jarón in de sessie die het werk aan de bescherming van de serverroutes hervatte (branch guest-access-decision)"
+  - patroon: helper-file-written-into-repo
+    titel: "Een hulpbestand (backup, tussenresultaat) wordt in de repo geschreven zonder te checken of git het negeert"
+    maatregel:
+    incidenten:
+      - datum: 2026-12-23
+        wat: "Bij het toepassen van /doctor schreef het script een backup als .claude/settings.local.json.doctor-backup naast het origineel; settings.local.json is gitignored, de backup niet, en die stond zo als untracked bestand klaar om mee te committen. De agent zag het zelf met git check-ignore en verplaatste de backup buiten de repo"
+        bron: "de agent zelf, tijdens /doctor op branch guest-access"

@@ -11,10 +11,11 @@ werkgebied:
   - src/hooks
   - src/app
   - src/components
+  - convex
   - next.config.ts
   - .env.example
   - .github/workflows
-notitie: Afgeleid uit de code en de git-geschiedenis (scope `src/lib`, `src/hooks`, `src/app/api`, de delivery chain), beoordeeld door een kritiekronde met verse context, en op 2026-10-20 door de mens geaccepteerd. Als geheel geaccepteerd, niet per sectie. Op 2026-10-21 uitgebreid met de frontend-componentlaag (`src/components`, de app shell), waarmee het scopegat van REQ-GG-01 is gedicht; het meeste wat de verkenner vond was al besloten, met vermelding waar. § 6 bijgewerkt op 2026-10-21 voor ADR-004 (Google TTS-key verhuisd naar een header). § 3 bijgewerkt op 2026-11-08 voor ADR-031 (de AI-bubbel als één element). § 4 bijgewerkt op 2026-12-14 voor ADR-032 (Reply ontgrendelt audio alleen bij afkappen). Open vragen staan in JNL-004 (Openstaande kwesties), niet hier. Permanent aangehouden volgens HDR-027 (die HDR-002 vervangt). Op 2026-11-07 gereconcilieerd in DFT-004.
+notitie: Afgeleid uit de code en de git-geschiedenis (scope `src/lib`, `src/hooks`, `src/app/api`, de delivery chain), beoordeeld door een kritiekronde met verse context, en op 2026-10-20 door de mens geaccepteerd. Als geheel geaccepteerd, niet per sectie. Op 2026-10-21 uitgebreid met de frontend-componentlaag (`src/components`, de app shell), waarmee het scopegat van REQ-GG-01 is gedicht; het meeste wat de verkenner vond was al besloten, met vermelding waar. § 6 bijgewerkt op 2026-10-21 voor ADR-004 (Google TTS-key verhuisd naar een header). § 3 bijgewerkt op 2026-11-08 voor ADR-031 (de AI-bubbel als één element). § 4 bijgewerkt op 2026-12-14 voor ADR-032 (Reply ontgrendelt audio alleen bij afkappen). § 1 tot en met § 9 bijgewerkt op 2026-12-28 voor ADR-033 (Elke betaalde route controleert en telt de link vóór de leverancier) en PDR-023 (Wat een gast ziet zonder toegang, boven de limiet of na K beurten), met `convex` in het werkgebied. Open vragen staan in JNL-004 (Openstaande kwesties), niet hier. Permanent aangehouden volgens HDR-027 (die HDR-002 vervangt). Op 2026-11-07 gereconcilieerd in DFT-004.
 ---
 
 # Software-architectuur — language-buddy
@@ -40,15 +41,18 @@ is gemarkeerd, zie je in de code maar heeft nergens een beslissingsrecord.
 
 ## 1. Het systeem en de keuzes die het mogelijk maken
 
-Een browserapp waarmee één persoon gesproken gesprekken in een vreemde taal oefent tegen een
-AI-persona: spraak erin, een antwoord van een taalmodel, spraak eruit, met een correctie per
-beurt.
+Een browserapp waarmee Jarón en gasten met een uitnodigingslink gesproken gesprekken in een
+vreemde taal oefenen tegen een AI-persona: spraak erin, een antwoord van een taalmodel, spraak
+eruit, met een correctie per beurt. Er zijn geen accounts (PDR-022, Gasten gebruiken de app zonder
+account, via uitnodigingslinks).
 
-1. **De server is stateless.** Elke route is een gewone request/response-handler; geen
-   langlevend proces en geen eigen WebSocket-server. De gespreksgeschiedenis leeft bij de
-   modelleverancier en wordt geketend met `previous_interaction_id`; de server bewaart niets.
-   *Beslissing:* ADR-014 (Hosting: Vercel), PDR-002 (Geen persistentie), ADR-019 (Chat-API en
-   gespreksgeschiedenis).
+1. **De routes zijn stateless; de enige opslag is die van de links en de tellingen.** Elke route
+   is een gewone request/response-handler; geen langlevend proces en geen eigen WebSocket-server.
+   De gespreksgeschiedenis leeft bij de modelleverancier en wordt geketend met
+   `previous_interaction_id`; de server bewaart geen gesprekken. Welke uitnodigingslinks er zijn en
+   hoe vaak ze vandaag zijn gebruikt, staat in Convex. *Beslissing:* ADR-014 (Hosting: Vercel),
+   PDR-002 (Geen persistentie), ADR-019 (Chat-API en gespreksgeschiedenis), ADR-033 (Elke betaalde
+   route controleert en telt de link vóór de leverancier).
 2. **Geen key van een leverancier bereikt de browser.** Keys zijn env vars aan de
    serverkant. Services waarmee de browser rechtstreeks moet praten (live spraakherkenning
    via WebSocket) krijgen een kortlevend token dat een van onze routes aanmaakt. *Beslissing:*
@@ -63,24 +67,34 @@ beurt.
    in plaats van stilletjes een andere provider te kiezen. *Beslissing:* ADR-020
    (TTS-providers en stemmen), ADR-009 (STT: providerkeuze en configuratie); de reden voor "geen
    fallback" staat in het commentaar van de registries.
+5. **Elke betaalde route controleert en telt de link vóór de leverancier.** Een call bereikt
+   Gemini, een TTS-leverancier of een tokenservice alleen met een geldig link-cookie en binnen de
+   limieten. Een weigering telt niet mee, en een check die niet lukt, laat nooit door.
+   *Beslissing:* ADR-033 (Elke betaalde route controleert en telt de link vóór de leverancier).
 
 ## 2. Componentenkaart
 
 ```mermaid
 flowchart LR
   subgraph Browser
+    NOACC["NoAccessScreen"]
     SCREENS["Schermen (SetupScreen, ConversationScreen)"]
     CTRL["Leaf controls (Composing/Idle/Error, dev StateStepper)"]
     RED["LanguageBuddy: reducer + effect hooks"]
     NATIVE["Native spraakherkenning"]
   end
   subgraph Server["Next.js-routes (stateless)"]
+    PAGE["/ (page.tsx): cookie aanwezig?"]
+    INV["/i/[code]"]
     CHAT["/api/chat"]
     EVAL["/api/evaluation"]
     TTS["/api/tts"]
     TOK["/api/stt/*-token"]
     MOCK["/api/mock/* (alleen development)"]
   end
+  CVX["Convex: links, tellingen, check"]
+  PAGE -- "nee" --> NOACC
+  PAGE -- "ja" --> RED
   RED -- "state als props" --> SCREENS --> CTRL
   CTRL -- "dispatch (context)" --> RED
   RED --> NATIVE
@@ -90,33 +104,44 @@ flowchart LR
   RED --> TOK --> SV["Deepgram / ElevenLabs tokenservices"]
   RED -. "WebSocket met token" .-> STT["Deepgram / ElevenLabs Scribe"]
   RED --> MOCK
+  INV -- "controleren" --> CVX
+  CHAT -- "controleren en tellen" --> CVX
+  EVAL -- "controleren en tellen" --> CVX
+  TTS -- "controleren en tellen" --> CVX
+  TOK -- "controleren en tellen" --> CVX
 ```
 
 Slechts vier componenten roepen `useSessionDispatch()` rechtstreeks aan: `ComposingControls`,
 `IdleControls`, `ErrorControls` en de dev-only `StateStepper`. Al het andere in
 `SCREENS` en de presentationele onderdelen tussen `SCREENS` en `CTRL` (de thread, de bubbels,
 de weergave van de evaluatie, de velden van het setupformulier) ontvangt alleen state en callbacks
-als props — ze raken de reducer nooit rechtstreeks aan.
+als props — ze raken de reducer nooit rechtstreeks aan. `NoAccessScreen` valt buiten
+`LanguageBuddy`: `page.tsx` kiest op de server tussen die twee, alleen op de aanwezigheid van het
+cookie, en dat scherm heeft geen state (PDR-023, Wat een gast ziet zonder toegang, boven de limiet of na K beurten).
 
 ## 3. Componenten: verantwoordelijkheden en beslissingen
 
 | Component | Verantwoordelijkheid | Beslissing erachter |
 |---|---|---|
-| Session reducer (`src/lib/session-reducer.ts`) | De state machine: setup versus gesprek, en de union van beurtstatussen. De enige schrijver van sessiestate. | ADR-018 (Sessiestate: één reducer, beurtstatus als discriminated union) |
+| Session reducer (`src/lib/session-reducer.ts`) | De state machine: setup versus gesprek, en de union van beurtstatussen. De enige schrijver van sessiestate. Een mislukte call kan de reden van een weigering meedragen naar de fouttoestand. | ADR-018 (Sessiestate: één reducer, beurtstatus als discriminated union), PDR-023 (Wat een gast ziet zonder toegang, boven de limiet of na K beurten) |
 | Effect hooks (`src/hooks/`) | Eén driver per aspect: chatcall, evaluatiecall, audio afspelen, live transcriptie, mock-TTS. Elk reageert op een beurtstatus en dispatcht resultaten. | ADR-018 (Sessiestate: één reducer, beurtstatus als discriminated union) |
 | TTS-registry en -providers (`src/lib/tts/`) | Kiezen één provider via `TTS_PROVIDER` (standaard Azure), zetten tekst om in MP3. Stemtabellen leven in elke provider zelf. | ADR-020 (TTS-providers en stemmen) |
 | STT-registry en -providers (`src/lib/stt/`) | Kiezen één engine via `NEXT_PUBLIC_STT_PROVIDER` (standaard native): native Web Speech, Deepgram, ElevenLabs Scribe. Eén contract voor de startfunctie. | ADR-009 (STT: providerkeuze en configuratie) |
-| Chat- en evaluatieroutes (`src/app/api/chat`, `evaluation`) | Roepen Gemini aan: de gespreksbeurt, en een aparte correctie van de beurt van de gebruiker. Foutdetails blijven in het serverlog. | ADR-007 (Evaluatie per beurt, in een eigen call), ADR-019 (Chat-API en gespreksgeschiedenis) |
-| TTS-route (`src/app/api/tts`) | Valideert de body, synthetiseert met de geconfigureerde provider, geeft audio terug. Het geslacht van de stem staat op de server vast. | ADR-020 (TTS-providers en stemmen) |
-| Tokenroutes (`src/app/api/stt/*-token`) | Wisselen de key aan de serverkant om voor een kortlevend token voor de browser. | ADR-011 (Deepgram-provider), ADR-012 (ElevenLabs Scribe-provider) |
+| Chat- en evaluatieroutes (`src/app/api/chat`, `evaluation`) | Controleren en tellen eerst de link, en roepen dan Gemini aan: de gespreksbeurt, en een aparte correctie van de beurt van de gebruiker. De chatroute geeft een ondertekend gesprekstoken uit als `interactionId`; de evaluatie controleert dat token maar geeft geen nieuw uit. Beide begrenzen het antwoord met `max_output_tokens`. Foutdetails blijven in het serverlog. | ADR-007 (Evaluatie per beurt, in een eigen call), ADR-019 (Chat-API en gespreksgeschiedenis), ADR-033 (Elke betaalde route controleert en telt de link vóór de leverancier) |
+| TTS-route (`src/app/api/tts`) | Controleert en telt eerst de link, valideert de body, synthetiseert met de geconfigureerde provider, geeft audio terug. Het geslacht van de stem staat op de server vast. | ADR-020 (TTS-providers en stemmen), ADR-033 |
+| Tokenroutes (`src/app/api/stt/*-token`) | Controleren en tellen eerst de link, en wisselen dan de key aan de serverkant om voor een kortlevend token voor de browser. De route van de provider die niet in `NEXT_PUBLIC_STT_PROVIDER` staat, geeft 404; het ElevenLabs-token heeft een maximale sessieduur. | ADR-011 (Deepgram-provider), ADR-012 (ElevenLabs Scribe-provider), ADR-033 |
 | Mockroutes (`src/app/api/mock/*`) | Vooraf vastgelegde chat- en evaluatieantwoorden; 404 buiten development. | ADR-025 (Mockmodus voor ontwikkeling) |
+| Uitnodigingslink (`src/app/i/[code]/route.ts`) | Controleert de code zonder te tellen. Is de link actief, dan zet hij het `link_code`-cookie en stuurt hij door naar `/`; anders stuurt hij door naar `/?invite=invalid`. | ADR-033, PDR-023 |
+| Toegangscheck (`src/lib/access/`) | `checkAccess` leest het cookie, maakt de bezoekerssleutel en vraagt Convex te controleren en te tellen; `checkConversationAccess` controleert daarbij het gesprekstoken (handtekening, link, beurt, leeftijd). Een check die niet lukt, wordt 500. | ADR-033 |
+| Convex (`convex/`) | De tabellen `links`, `usage` en `visitorUsage`. Eén openbare mutation, `check`, die een geheim argument eist; de beheerfuncties zijn internal. Een cron job verwijdert elke nacht de bezoekerstellingen van eerdere dagen. | ADR-033 |
 | Prompt builder (`src/lib/prompt.ts`) | Bouwt bij elke request de system instruction voor de chatcall en voor de correctiecall. | ADR-019 (Chat-API en gespreksgeschiedenis), ADR-008 (Prompts van de corrector) |
 | Contracten (`src/lib/chat-schema.ts`, `tts/types.ts`, `stt/types.ts`) | De vorm van request en response en de providerinterfaces, gedeeld door routes, hooks en providers. | ADR-020 (TTS-providers en stemmen), ADR-019 (Chat-API en gespreksgeschiedenis) |
-| App shell (`src/app/layout.tsx`, `page.tsx`, `manifest.ts`) | Lettertypen, PWA-manifest, globale CSS, mount `LanguageBuddy` als de ene pagina. | — |
+| App shell (`src/app/layout.tsx`, `page.tsx`, `manifest.ts`) | Lettertypen, PWA-manifest, globale CSS. `page.tsx` kiest op de server: met het `link_code`-cookie `LanguageBuddy`, zonder `NoAccessScreen`. | PDR-023 (Wat een gast ziet zonder toegang, boven de limiet of na K beurten) |
 | `LanguageBuddy` (`src/components/language-buddy.tsx`) | Bezit de reducer, koppelt elke effect hook, rendert precies één scherm voor de huidige `phase`, levert `dispatch` via context. | ADR-018 (Sessiestate: één reducer, beurtstatus als discriminated union) |
 | Schermen (`SetupScreen`, `ConversationScreen`) en de presentationele onderdelen eronder (thread, bubbels, weergave van de evaluatie, formuliervelden) | Ontvangen state en callbacks als props; renderen; roepen `dispatch` nooit rechtstreeks aan. | ADR-018 (Sessiestate: één reducer, beurtstatus als discriminated union) |
+| `NoAccessScreen` (`src/components/no-access-screen/`) | Het scherm zonder cookie, buiten `LanguageBuddy`, zonder state en zonder knop; met `?invite=invalid` de variant voor een link die niet werkte. | PDR-023 |
 | Thread en AI-bubbel (`src/components/conversation/conversation-thread.tsx`, `ai-bubble.tsx`) | Rendert de beurten en de wachtbubbel in één array. De AI-bubbel is één element van wachten tot antwoord (key op positie, `ai-<n>`); de layout staat meteen op de eindmaat en alleen `scale` animeert, zodat het scroll-effect ongewijzigd blijft. | ADR-031 (De AI-bubbel blijft één element, van wachten tot antwoord), PDR-013 (Animatie van bubbels) |
-| Leaf controls (`ComposingControls`, `IdleControls`, `ErrorControls`, dev-only `StateStepper`) | De enige componenten die `useSessionDispatch()` aanroepen. `ConversationControls` schakelt op `turnState.name` om precies één ervan te renderen. | De code (`src/components/conversation/conversation-controls.tsx`); geen record |
+| Leaf controls (`ComposingControls`, `IdleControls`, `ErrorControls`, dev-only `StateStepper`) | De enige componenten die `useSessionDispatch()` aanroepen. `ConversationControls` schakelt op `turnState.name` om precies één ervan te renderen. Bij een weigering toont `ErrorControls` de tekst uit `src/lib/refusal-notices.ts` en alleen End session. | De code (`src/components/conversation/conversation-controls.tsx`); voor de weigering PDR-023 |
 | Dev-previews (`src/components/dev/`: `UserBubblePreview`, `AiBubblePreview`) | Alleen in development: `ConversationThread` mount ze achter `NODE_ENV === "development"`. Elk leest een eigen kleine store (`useSyncExternalStore`) die `StateStepper` vult. Bewust buiten de reducer, want een echte beurt zou de chat- en evaluatiedrivers starten. Geen sessiestate. | JNL-003 (Animatie van chatbubbels), K11; nog geen record |
 
 ## 4. Kern van de datastroom: één gespreksbeurt
@@ -151,6 +176,12 @@ engine op iPhone: herstart en twee mitigaties)). Om dezelfde reden start Reply h
 ontgrendelclipje alleen als hij de AI afkapt: rond het openen van de microfoon mag geen audio
 vanzelf eindigen (ADR-032, Reply ontgrendelt audio alleen bij afkappen).
 
+**De check vóór elke call:** elke call naar `/api/chat`, `/api/evaluation`, `/api/tts` en de
+tokenroute gaat eerst langs de check in Convex; dat kost 0,1 tot 0,25 s per beurt (ADR-033).
+`previousInteractionId` en `interactionId` in het diagram zijn het ondertekende gesprekstoken, niet
+het id van Gemini. Een weigering komt terug als `{ error, refusal }` en eindigt in het foutpaneel,
+zonder Try again (PDR-023).
+
 **Huidig model, expliciet gemarkeerd:** de evaluatie is een aparte call die van het gesprek
 vertakt en niet in de keten terugkeert; het AI-antwoord wordt vastgehouden tot de evaluatie van
 de voorgaande beurt is afgehandeld, zodat een correctie nooit na het antwoord verschijnt. Het
@@ -166,17 +197,19 @@ die `USER_TURN_SENT` dispatcht. Beide zijn leaf controls (zie sectie 3); niets t
 | | Lokale development | Gedeployd |
 |---|---|---|
 | Draait als | `next dev`, eventueel achter een HTTPS-tunnel voor iPhone-tests (de dev-server staat `*.ngrok-free.app` en `*.ngrok-free.dev` toe) | Vercel (genoemd in de README en ADR-014, Hosting: Vercel; geen configuratiebestand in de repo) |
+| Links en tellingen | De Convex-dev-deployment (`CONVEX_URL` in `.env.local`); de betaalde routes vragen ook lokaal het cookie, dus open één keer `/i/<code>` met een link daaruit | De Convex-productiedeployment; de functies gaan mee met de productiebuild (`npx convex deploy` in het Build Command van Vercel) |
 | Mock chat / evaluatie | `NEXT_PUBLIC_USE_MOCK_CHAT` schakelt beide samen; de mockroutes antwoorden alleen in development | Mockroutes geven 404 |
 | Mock-TTS | `NEXT_PUBLIC_USE_MOCK_TTS` | Niet beperkt tot development: hij draait in de browser, dus er is geen servercontrole (ADR-025, Mockmodus voor ontwikkeling) |
-| Providerkeuze | `TTS_PROVIDER` (server), `NEXT_PUBLIC_STT_PROVIDER` (bij de build ingebakken) | dezelfde variabelen |
+| Providerkeuze | `TTS_PROVIDER` (server), `NEXT_PUBLIC_STT_PROVIDER` (bij de build ingebakken) | dezelfde variabelen; in productie is de STT `elevenlabs` (ADR-033) |
 
 `main` is de productiebranch; elke andere branch deployt als Vercel-preview met de
 standaardinstellingen van Vercel, dus niets behalve een merge in `main` bereikt productie
 (ADR-001; dit is geconfigureerd in het Vercel-dashboard, niet in de repo). De `NEXT_PUBLIC_*`-variabelen
-staan ook voor Preview aan; de API-keys staan alleen voor Production aan, dus een preview
-bouwt wel maar de routes die een leverancier aanroepen falen tijdens runtime en hij kan geen key
-uitgeven. Vercel Authentication is actief met Standard Protection: previews vragen om een
-Vercel-login; het productiedomein is publiek (ADR-002 behandelt wat dat openlaat).
+staan ook voor Preview aan; de API-keys en de variabelen van Convex staan alleen voor Production
+aan, dus een preview bouwt wel, maar elke betaalde route geeft daar 500 en er gaat geen call naar
+een leverancier. Vercel Authentication is actief met Standard Protection: previews vragen om een
+Vercel-login; het productiedomein is publiek, en de check in de betaalde routes sluit wat dat
+openliet (ADR-033, dat ADR-002 vervangt).
 De checks uit `CLAUDE.md` draaien ook in CI: `.github/workflows/checks.yml` draait lint,
 typecheck, `docs:check`, `test:scripts`, `register:check` en build op elke pull request naar
 `main` (HDR-003, De checks van de repo draaien op pull requests naar `main`; JNL-001, K8).
@@ -193,11 +226,15 @@ typecheck, `docs:check`, `test:scripts`, `register:check` en build op elke pull 
 | Browser → ElevenLabs Scribe | eenmalig token als queryparameter op de WebSocket-URL | token uit onze route | browser, kortlevend |
 | Server → Deepgram grant | `Authorization`-header (Token-schema); geeft een toegangstoken terug | `DEEPGRAM_API_KEY` | alleen server |
 | Browser → Deepgram | toegangstoken als WebSocket-subprotocol `Bearer` | token uit onze route | browser, kortlevend |
-| Browser → onze routes | geen gevonden | geen | — |
+| Browser → onze betaalde routes | `HttpOnly`-cookie `link_code`, gezet door `/i/<code>` en bij elke call in Convex gecontroleerd | de code van een uitnodigingslink | het cookie in de browser, een jaar geldig; de links in Convex |
+| Server → Convex | `ConvexHttpClient` naar de openbare mutation `check`, met het geheim als argument | `CONVEX_URL`, `CONVEX_CHECK_SECRET` | server, en het geheim ook in de Convex-deployment |
+| Gesprekstoken | HMAC-SHA256 over het Gemini-id, de beurt, de begintijd en de link | `CONVERSATION_TOKEN_SECRET` | alleen server; de client krijgt alleen het token |
+| Bezoekerssleutel | HMAC-SHA256 over het IP-adres (bij IPv6 het /64-prefix) | `VISITOR_HASH_SECRET` | alleen server; alleen de HMAC gaat naar Convex |
 
 Bewust publiek: `NEXT_PUBLIC_STT_PROVIDER`, `NEXT_PUBLIC_USE_MOCK_CHAT`,
 `NEXT_PUBLIC_USE_MOCK_TTS` (ze komen in de clientbundle terecht). Waar twee platforms over een
-geheim moeten overeenstemmen: geen gevonden.
+geheim moeten overeenstemmen: `CONVEX_CHECK_SECRET` staat in Vercel en in de Convex-deployment, en
+moet op beide gelijk zijn.
 
 ## 7. Gedeelde contracten
 
@@ -205,6 +242,7 @@ geheim moeten overeenstemmen: geen gevonden.
 |---|---|---|
 | Sessiestate, beurtstatus, acties | `src/lib/session-reducer.ts` | elke effect hook en de schermen |
 | Request/response van chat en evaluatie (zod; de chatrequest is een union met discriminator `kind`) | `src/lib/chat-schema.ts` | hooks en routes |
+| Een weigering, `{ error, refusal }` (`RefusalSchema`) | `src/lib/chat-schema.ts`; aan de kant van Convex dezelfde vorm in `convex/validators.ts`, op de leeftijd van een gesprek na, die Next zelf controleert | de betaalde routes, `createRouteError` in `src/lib/post-json.ts` en de STT-providers |
 | TTS-provider en request-body | `src/lib/tts/types.ts` | TTS-providers, registry, route, afspeelhook |
 | STT-startfunctie en callbacks | `src/lib/stt/types.ts` | de drie STT-engines en de hook voor live transcriptie |
 | Talen (taalcodes per leverancier) | `src/lib/languages.ts` | STT- en TTS-providers, prompt builder |
@@ -220,7 +258,8 @@ geheim moeten overeenstemmen: geen gevonden.
 | Gemini voor chat en correctie | De provider stond vooraf vast; het model (`flash-lite`) is op prijs gekozen, zonder uitgebreide vergelijking (ADR-003, Gemini `flash-lite` als model, gekozen op prijs) | andere modellen zijn niet vergeleken |
 | Azure TTS als standaard | ADR-020 (TTS-providers en stemmen) | — |
 | Native Web Speech als standaard-STT | ADR-009 (STT: providerkeuze en configuratie) | Google Cloud STT en Azure STT, uitgesloten in de spike (ADR-009, Voorgeschiedenis) |
-| Geen persistentie | PDR-002 (Geen persistentie) | gesprekken opslaan |
+| Geen persistentie van gesprekken | PDR-002 (Geen persistentie) | gesprekken opslaan |
+| Convex voor de links en de tellingen | ADR-033: gebruikers met eigen instellingen zijn later denkbaar (PDR-022) | Upstash Redis, kleiner, voor alleen codes en tellers |
 
 ## 9. Beveiligingsprincipes en waar ze leven
 
@@ -230,9 +269,12 @@ geheim moeten overeenstemmen: geen gevonden.
 | Foutdetails van providers blijven uit responses | de routes loggen het detail en geven een algemene melding terug |
 | De mock-chat- en -evaluatieroutes kunnen in productie niet antwoorden | ze geven 404 tenzij `NODE_ENV` `development` is. De TTS-mock is een vlag in de browser zonder zo'n poort (zie sectie 5) |
 | Waarden die in een system prompt terechtkomen zijn begrensd | `language` en `level` zijn zod-enums in het requestschema |
-| De omvang van invoer is begrensd | de chatinvoer en de tekst die naar TTS gaat hebben lengtelimieten in hun zod-schema's |
+| De omvang van invoer en uitvoer is begrensd | de chatinvoer en de tekst die naar TTS gaat hebben lengtelimieten in hun zod-schema's; het antwoord van Gemini heeft `max_output_tokens`, en een ElevenLabs-sessie duurt hooguit 120 s |
 | Een verlaten request stopt de call naar de leverancier | het requestsignaal van de route wordt doorgegeven aan de Gemini- en TTS-calls |
-| Aanroepers van onze eigen routes | geen principe gevonden; geen authenticatie of rate limit in de repo. Het risico is voorlopig geaccepteerd; de bescherming is geparkeerd en wordt rond 2026-12-09 heroverwogen (ADR-002, voorlopig; JNL-004, K14, eerder JNL-001, K7) |
+| Een betaalde call bereikt de leverancier alleen met een geldige link en binnen de limieten | de check in Convex vóór elke call: N calls per route per dag per link, op de openbare link ook per bezoeker, en per gesprek K beurten en een maximale leeftijd; een weigering telt niet mee (ADR-033) |
+| Een check die niet lukt, laat niet door | een ontbrekende env var of een onbereikbare Convex geeft 500, nooit een doorgelaten call (`src/lib/access/check-access.ts`) |
+| De check is niet zonder geheim aan te roepen | `check` eist `CONVEX_CHECK_SECRET` als argument en vergelijkt het in constante tijd; de beheerfuncties van Convex zijn internal (ADR-033) |
+| Een IP-adres verlaat onze server niet | alleen een HMAC ervan gaat naar Convex; die bewaart Convex alleen voor een link met een limiet per bezoeker, tot de cron job hem 's nachts verwijdert (ADR-033) |
 
 ## 10. Hoe dit document verandert
 

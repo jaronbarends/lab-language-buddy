@@ -1,8 +1,8 @@
 # PDR-023: Wat een gast ziet zonder toegang, boven de limiet of na K beurten
 
-- **Status:** accepted
+- **Status:** implemented
 - **Date:** 2026-12-23
-- **Implementation:** 0
+- **Implementation:** 100
 - **Type:** Product Decision Record (WHY this way)
 
 ## Besluit
@@ -81,10 +81,11 @@ van "for AI usage", en Jarón nam die over.
 
 - TTS en evaluatie houden hun huidige gedrag bij een weigering (alleen tekst, of "Evaluation
   failed"). Dat zie je hooguit als een link midden in een beurt wordt uitgezet.
-- **Landing.** Nog niet geland. Het besluit landt als een nieuw scherm voor `/` zonder cookie, als
+- **Landing.** Geland op de branch `guest-access` als `NoAccessScreen` voor `/` zonder cookie, als
   een reden van de weigering in de fouttoestand van de reducer en als een variant van
-  `ErrorControls` zonder Try again. Het bouwplan staat in
-  `docs/grootboek/specs/uitnodigingslinks-en-limieten.md`. Of `docs/huisstijl.md` een regel
-  bijkrijgt (§ 6 of § 8), blijkt bij de reconciliatie.
+  `ErrorControls` zonder Try again; de teksten staan in `src/lib/refusal-notices.ts`. Jarón testte
+  het op 24 en 28-12-2026, ook op de iPhone. `docs/huisstijl.md` kreeg `BrandHeader` en de titel van
+  een melding (§ 3, § 4, § 6 en § 8), in DFT-013 (Reconciliatie na de landing van ADR-033 en
+  PDR-023).
 - Bron: JNL-004 (Openstaande kwesties), K14, en PDR-022 (Gasten gebruiken de app zonder account,
   via uitnodigingslinks), dat dit als open punt had.

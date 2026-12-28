@@ -55,7 +55,7 @@ route controleert en telt de link vóór de leverancier), met een slotalinea ond
 | K11 | De spraak start pas als de bubbel zijn eindmaat heeft | geparkeerd (JNL-003, K12) |
 | K12 | De denkbubbel wacht ook na een Retry 800ms | geparkeerd (JNL-003, K15) |
 | K13 | De AI-tak in `TurnBubble` is dode code | open (JNL-003, opruiming die bleef liggen) |
-| K14 | Hoe de serverroutes te beschermen (vervolg op ADR-002) | open (gasten besloten in PDR-022, het mechanisme in ADR-033, de schermen voor gasten in PDR-023; in bouw volgens specs/uitnodigingslinks-en-limieten.md; nog open: de lengte van het Gemini-antwoord, het STT-tegoed, de bestedingslimieten, het README-punt) |
+| K14 | Hoe de serverroutes te beschermen (vervolg op ADR-002) | open (gasten besloten in PDR-022, het mechanisme in ADR-033, de schermen voor gasten in PDR-023; geland op 28-12-2026 op de branch guest-access, gereconcilieerd in DFT-013; nog open: het STT-tegoed, de bestedingslimieten, het README-punt) |
 
 Open betekent dat er niets over is besloten of gedaan; geparkeerd dat het bewust is uitgesteld of
 geaccepteerd; besloten, niet gebouwd dat het besluit er is en de code nog niet. Tussen haakjes

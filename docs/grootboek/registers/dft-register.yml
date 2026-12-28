@@ -170,3 +170,19 @@ dfts:
       - docs/grootboek/software-architectuur.md
     getoetst-tegen: de94f88
     bestand: dft-012-reconciliatie-na-ngrok-free-dev.md
+  - id: "DFT-013"
+    titel: "Reconciliatie na de landing van ADR-033 en PDR-023 — de balans beschreef een app voor één persoon"
+    status: resolved
+    datum: 2026-12-28
+    aanleiding: "Reconciliatie per pull request (HDR-026) voor de branch guest-access: 70ff636, bae15cf en eefb2fc landen ADR-033 en PDR-023 en raken src/lib, src/hooks, src/app, src/components en .env.example, met een nieuwe map convex/. Ook docs/code-architectuur.md getoetst, dat geen werkgebied heeft; geen kostenregel, het tijdelijke kostenblok liep tot en met DFT-010"
+    bevindingen: 5
+    hoog: 0
+    midden: 2
+    laag: 3
+    documenten:
+      - docs/grootboek/software-architectuur.md
+      - docs/huisstijl.md
+      - src/components/CLAUDE.md
+      - src/lib/CLAUDE.md
+    getoetst-tegen: eefb2fc
+    bestand: dft-013-reconciliatie-na-de-landing-van-adr-033.md

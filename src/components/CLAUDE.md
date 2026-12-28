@@ -12,7 +12,8 @@
   door. Alleen de leaf controls (`ComposingControls`, `IdleControls`, `ErrorControls`, de
   dev-only `StateStepper`) sturen acties via `useSessionDispatch()`; schermen en de
   onderdelen eronder krijgen state en callbacks als props en houden zelf geen sessiestate
-  bij (zie de balans, § 2 en § 3).
+  bij (zie de balans, § 2 en § 3). `NoAccessScreen` staat daarbuiten: zonder link-cookie
+  rendert `src/app/page.tsx` dat scherm in plaats van `LanguageBuddy`, en het heeft geen state.
 - De Safari/iPhone-regels in `.claude/rules/safari-ios.md` gelden voor alles hier.
 - Verschillende keuzes lijken willekeurig en zijn bewust (geen Stop-knop, `editing` als eigen
-  state, het live transcript buiten de thread, de key op positie van de AI-bubbel, Reply die alleen bij afkappen audio ontgrendelt). De redenering staat in het grootboek: PDR-003 (Een set bediening zonder stop), ADR-006 (`editing` is een eigen beurtstatus met `draftBeforeEdit`), ADR-031 (De AI-bubbel blijft één element, van wachten tot antwoord), ADR-032 (Reply ontgrendelt audio alleen bij afkappen) en, voor de rest, `docs/index.yml`.
+  state, het live transcript buiten de thread, de key op positie van de AI-bubbel, Reply die alleen bij afkappen audio ontgrendelt, geen Try again bij een weigering). De redenering staat in het grootboek: PDR-003 (Een set bediening zonder stop), ADR-006 (`editing` is een eigen beurtstatus met `draftBeforeEdit`), ADR-031 (De AI-bubbel blijft één element, van wachten tot antwoord), ADR-032 (Reply ontgrendelt audio alleen bij afkappen), PDR-023 (Wat een gast ziet zonder toegang, boven de limiet of na K beurten) en, voor de rest, `docs/index.yml`.

@@ -1,8 +1,8 @@
 # ADR-033: Elke betaalde route controleert en telt de link vóór de leverancier
 
-- **Status:** accepted
+- **Status:** implemented
 - **Date:** 2026-12-21
-- **Implementation:** 0
+- **Implementation:** 100
 - **Type:** Architecture Decision Record (WHAT do we build)
 
 > Vervangt ADR-002 (De serverroutes hebben geen authenticatie van de aanroeper, voorlopig
@@ -177,15 +177,16 @@ grens aan de gesprekslengte besloot hij op 22-12-2026, in het spec-gesprek (vers
   gesprekslengte zijn besloten. Wat een gast ziet bij een weigering staat in PDR-023 (Wat een gast
   ziet zonder toegang, boven de limiet of na K beurten). De voorlopige getallen en de technische
   keuzes staan in het bouwplan, `docs/grootboek/specs/uitnodigingslinks-en-limieten.md`.
+- **De lengte van het Gemini-antwoord, besloten in de bouw.** `max_output_tokens` is 1024 voor chat
+  en evaluatie. De builder mat eerst normale antwoorden: chat 50 tot 66 tokens, evaluatie 5 tot 157.
+  Denktokens tellen mee onder de grens, en een te krappe grens kapt de JSON af.
 - **Nog open, in JNL-004, K14.**
-  - Een grens aan de lengte van het Gemini-antwoord (`max_output_tokens`). De builder meet eerst
-    normale antwoorden, want een te krappe grens kapt de JSON af.
   - Of het gratis STT-tegoed van ElevenLabs genoeg is voor gasten plus Jaróns eigen gebruik.
   - Het overzicht van de bestedingslimieten voor Gemini en de TTS-provider.
-- **Landing.** Nog niet geland. Het besluit landt als de route `/i/<code>`, de check in de vier
-  betaalde routes, een Convex-deployment voor productie en ElevenLabs als STT-provider in productie
-  (`NEXT_PUBLIC_STT_PROVIDER`). In de documenten:
-  - `docs/grootboek/software-architectuur.md`: § 1 ("één persoon"), § 5 (het productiedomein is
-    publiek), § 6 (Browser → onze routes, Server → Convex, en het geheim dat Vercel en Convex
-    delen) en § 9 (aanroepers van onze eigen routes);
-  - "Who it is for" in de README, samen met PDR-022.
+- **Landing.** Geland op de branch `guest-access` (commits `70ff636`, `bae15cf` en `eefb2fc`): de
+  route `/i/<code>`, de check in de vier betaalde routes, Convex met de tabellen en de check, en het
+  ondertekende gesprekstoken. Jarón testte het op 24 en 28-12-2026, ook op de iPhone. De software-balans
+  (§ 1 tot en met § 9) en "Who it is for" in de README zijn bijgewerkt in DFT-013 (Reconciliatie na
+  de landing van ADR-033 en PDR-023). De Convex-productiedeployment, de env vars in Vercel en
+  ElevenLabs als STT in productie richt Jarón in vóór de merge: een merge in `main` gaat meteen naar
+  productie, en zonder Convex geeft daar elke betaalde route 500.

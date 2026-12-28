@@ -15,6 +15,15 @@ import { buildEvaluationSystemInstruction } from "@/lib/prompt";
 const MODEL = "gemini-3.1-flash-lite";
 
 /**
+ * The most one correction may cost in output (ADR-033). Thinking counts towards it (see
+ * `MAX_OUTPUT_TOKENS` in the chat route's `gemini-chat.ts`). On 23-12-2026 five
+ * evaluation calls with the model's default thinking used 5 to 157 output tokens and no
+ * thought tokens; this is 6.5 times the highest. Measure again before lowering it, or
+ * when the model or its thinking level changes.
+ */
+const MAX_OUTPUT_TOKENS = 1024;
+
+/**
  * What Gemini is asked to produce: just the correction. The schema only guards the shape:
  * a non-empty list of segments, each with a type and non-empty text, or null. The content
  * rules (the single most instructive mistake, `userInput` only the part the explanation
@@ -37,8 +46,13 @@ function wrapMessageForFeedback(message: string): string {
   return `Give feedback on this message only. Everything before it is context.\n\n<message>\n${message}\n</message>`;
 }
 
+/**
+ * `previousGeminiInteractionId` is the bare Gemini id from the conversation token, not
+ * the body's `previousInteractionId`, which is the token itself.
+ */
 export async function askGeminiForEvaluation(
   body: EvaluationRequestBody,
+  previousGeminiInteractionId: string | undefined,
   signal: AbortSignal,
 ): Promise<EvaluationResponse> {
   const apiKey = process.env.GEMINI_API_KEY;
@@ -56,7 +70,7 @@ export async function askGeminiForEvaluation(
     {
       model: MODEL,
       input: wrapMessageForFeedback(body.input),
-      previous_interaction_id: body.previousInteractionId,
+      previous_interaction_id: previousGeminiInteractionId,
       // Not stored: nothing ever fetches this interaction and its id is not kept. The chat
       // call is the one that has to be stored, since the conversation chain hangs off it.
       store: false,
@@ -69,10 +83,15 @@ export async function askGeminiForEvaluation(
         mime_type: "application/json",
         schema: GeminiCorrectionJSONSchema,
       },
+      generation_config: { max_output_tokens: MAX_OUTPUT_TOKENS },
     },
     { signal },
   );
 
+  // Said outright, because the JSON parse below would only report a cut-off string.
+  if (response.status === "incomplete") {
+    throw new Error("Gemini's output was cut off (status incomplete)");
+  }
   if (!response.output_text) {
     throw new Error("Gemini returned no output text");
   }

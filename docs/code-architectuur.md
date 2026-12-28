@@ -58,7 +58,7 @@ te openen en het verband daartussen te reconstrueren — meer context verbruikt,
 De vraag is nooit "is dit bestand te groot?" maar "hoort alles erin om dezelfde reden bij
 elkaar?" Zo ja, dan mag het groot zijn.
 
-*Praktijkvoorbeeld:* `session-reducer.ts` (577 regels, het grootste bestand in `src/`) is één
+*Praktijkvoorbeeld:* `session-reducer.ts` (588 regels, het grootste bestand in `src/`) is één
 state machine met één reducer. `src/lib/CLAUDE.md` zegt al waarom: een nieuwe state breidt de
 discriminated union uit en wordt niet als losse vlag ergens anders aangebouwd. De reducer splitsen
 per beurtstatus zou één beslissing verspreiden over bestanden die allemaal samen gelezen moeten
@@ -78,13 +78,16 @@ vorm.
 
 ### 2.4 Dunne route handlers, de logica leeft ernaast
 
-Een route handler (`src/app/api/**/route.ts`) is een dunne wrapper: de request parsen, de logica
+Een route handler (`src/app/**/route.ts`) is een dunne wrapper: de request parsen, de logica
 aanroepen, de response vormen. Hij blijft klein door constructie en niet door regel — zodra een
 handler vertakkende bedrijfslogica gaat opbouwen in plaats van te delegeren, is dat de naad (2.1)
 om op te splitsen.
 
-*Huidige stand:* elke route handler in `src/app/api/` is korter dan 35 regels. Houd het zo door
-logica eruit te halen, niet door de eigen duidelijkheid van de handler weg te knippen.
+*Huidige stand:* elke route handler in `src/app/` is hooguit 37 regels. De langste is die van
+`/api/chat`: hij leest de body, roept de toegangscheck aan, vraagt Gemini om een antwoord en maakt
+het volgende gesprekstoken, en vertakt zelf niet verder dan twee early returns en een `catch`.
+Houd het zo door logica eruit te halen, niet door de eigen duidelijkheid van de handler weg te
+knippen.
 
 ### 2.5 Regel van drie voor extractie
 
@@ -98,13 +101,24 @@ ervan afhangt — dat is de duurdere fout.
 
 **Uitzondering: een gedeeld visueel recept.** Moet een wijziging aan het uiterlijk van het ene
 onderdeel altijd ook in het andere gebeuren, dan beslist de toets van 2.1 en niet de telling: het
-gedeelde uiterlijk staat op één plek, ook bij twee aanroepers. Dit geldt voor uiterlijk, niet voor
-gedeelde logica; daarvoor blijft de telling. Het argument van deze regel, een koppeling die moeilijk
-ongedaan te maken is, weegt licht bij een presentatiecomponent zonder logica.
+gedeelde uiterlijk staat op één plek, ook bij twee aanroepers. Dit geldt voor uiterlijk; voor
+gedeelde logica blijft de telling, op de uitzondering hieronder na. Het argument van deze regel,
+een koppeling die moeilijk ongedaan te maken is, weegt licht bij een presentatiecomponent zonder
+logica.
 
 *Praktijkvoorbeeld:* `Feedback` in `src/components/ui/feedback.tsx`. De fout- en de infomelding
-delen hun hoeken, padding, borderdikte en de plek van icoon en tekst. Wat ze onderscheidt (kleur,
-icoon, role, tekst) zit in de varianten `ErrorFeedback` en `InfoFeedback` en in de children.
+delen hun hoeken, padding, borderdikte, de plek van icoon en tekst, en de plek en stijl van de
+titel. Wat ze onderscheidt (kleur, icoon, role, tekst) zit in de varianten `ErrorFeedback` en
+`InfoFeedback` en in de children.
+
+**Uitzondering: een beveiligingscheck.** Is de gedeelde code een controle waarvan twee kopieën
+die uit elkaar lopen een gat openen in een van de aanroepers, dan staat ze op één plek, ook bij
+twee aanroepers. Het gat weegt zwaarder dan de koppeling: een agent die de ene kopie aanscherpt
+en de andere mist, merkt dat niet.
+
+*Praktijkvoorbeeld:* `checkConversationAccess` in `src/lib/access/check-conversation-access.ts`,
+gedeeld door `/api/chat` en `/api/evaluation`: de controle van het gesprekstoken (handtekening,
+link, beurt, leeftijd).
 
 ### 2.6 Geen barrel files
 

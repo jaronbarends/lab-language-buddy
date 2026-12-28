@@ -1,8 +1,24 @@
-import { ChatErrorSchema } from "@/lib/chat-schema";
+import { ChatErrorSchema, type Refusal } from "@/lib/chat-schema";
+
+/**
+ * A call that one of our routes turned away before it reached the provider (ADR-033), as
+ * opposed to one that failed. It carries the reason, so the error state can say why
+ * (PDR-023). The drivers recognise it with `instanceof` and pass `refusal` on to `FAILED`.
+ */
+export class RefusalError extends Error {
+  readonly refusal: Refusal;
+
+  constructor(message: string, refusal: Refusal) {
+    super(message);
+    this.name = "RefusalError";
+    this.refusal = refusal;
+  }
+}
 
 /**
  * POSTs a JSON body to one of our routes and returns the parsed JSON of a successful
- * answer, which the caller still has to validate. A failing answer throws an `Error`
+ * answer, which the caller still has to validate. A failing answer throws the error
+ * `createRouteError` makes of it: a `RefusalError` for a refusal, otherwise an `Error`
  * carrying the route's own message. Shared by the drivers that call `/api/chat` and
  * `/api/evaluation`.
  */
@@ -19,7 +35,7 @@ export async function postJson(
   });
 
   if (!response.ok) {
-    throw new Error(await errorTextOf(response));
+    throw await createRouteError(response);
   }
 
   return response.json();
@@ -77,17 +93,32 @@ export function postJsonWithDeadline<Result>(
   };
 }
 
-/** The routes answer failures with `{ error }`; anything else falls back to the status. */
-async function errorTextOf(response: Response): Promise<string> {
-  const fallback = `Request failed with status ${response.status}`;
+/**
+ * The error a failing answer from one of our routes becomes. The routes answer a failure
+ * in the shape of `ChatErrorSchema`: one with a `refusal` becomes a `RefusalError`, any
+ * other an `Error` with the route's own message, and an answer in neither shape (not
+ * JSON, or not ours) an `Error` naming the status.
+ *
+ * Used by `postJson` and by the token requests of the speech recognition providers
+ * (`fetchAccessToken` in `src/lib/stt/`), so a refusal is read the same way on every path
+ * that can show one.
+ */
+export async function createRouteError(response: Response): Promise<Error> {
+  const statusError = new Error(`Request failed with status ${response.status}`);
+
+  let body: unknown;
   try {
-    const body: unknown = await response.json();
-    const parsedError = ChatErrorSchema.safeParse(body);
-    if (parsedError.success) {
-      return parsedError.data.error;
-    }
+    body = await response.json();
   } catch {
     // Not JSON — the status is all there is.
+    return statusError;
   }
-  return fallback;
+
+  const parsedError = ChatErrorSchema.safeParse(body);
+  if (!parsedError.success) {
+    return statusError;
+  }
+
+  const { error, refusal } = parsedError.data;
+  return refusal ? new RefusalError(error, refusal) : new Error(error);
 }

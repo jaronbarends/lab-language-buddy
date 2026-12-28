@@ -10,7 +10,7 @@ werkgebied:
   - src/app/tokens
   - src/app/elements.css
   - src/components
-notitie: Afgeleid uit de code op branch huisstijl (2026-11-17) en uit de ontwerprondes van het oude Claude Design-project, dat naast de repo staat in `resources/oude-claude-designs/`. Waar code en ontwerp verschillen, volgt dit document de code (besluit van Jarón, 2026-11-17). Jarón las het document en accepteerde het op 2026-12-11. De korte regels voor builders staan in `.claude/rules/huisstijl.md`.
+notitie: Afgeleid uit de code op branch huisstijl (2026-11-17) en uit de ontwerprondes van het oude Claude Design-project, dat naast de repo staat in `resources/oude-claude-designs/`. Waar code en ontwerp verschillen, volgt dit document de code (besluit van Jarón, 2026-11-17). Jarón las het document en accepteerde het op 2026-12-11. Op 2026-12-28 bijgewerkt voor PDR-023 (Wat een gast ziet zonder toegang, boven de limiet of na K beurten): de titel van een melding, `BrandHeader` en de ruimte onder de kop. De korte regels voor builders staan in `.claude/rules/huisstijl.md`.
 ---
 
 # Huisstijl — Language Buddy
@@ -126,6 +126,7 @@ Beide worden via `next/font` geladen; de familie-tokens verwijzen naar wat die g
 | `--font-weight-medium` | medium | Tekst in bubbels (PDR-004, Tekst in spraakbubbels) |
 | `--font-weight-heading`, `--font-weight-label` | semibold | Koppen, bijschriften, taalkaarten, de select (dicht), de AI/Me-opties |
 | `--font-weight-button` | bold | Knoppen |
+| `--font-weight-bold` | bold | De titel van een melding |
 
 **Regelhoogte.** `--line-height-body` voor lopende tekst, `--line-height-body-tight` voor bubbels
 en knoppen (PDR-004), `--line-height-heading` voor koppen.
@@ -171,6 +172,7 @@ hele bedieningselement (de kaart, de bubbel), niet om de tekst of de verborgen r
 - 16 als zijmarge van een scherm en als binnenruimte van knoppen en de control bar.
 - 12 tussen bubbels en tussen knoppen.
 - 24 tussen formuliervelden op het setup-scherm.
+- 32 onder de kop van een scherm (`BrandHeader`): op het setup-scherm en op het scherm zonder toegang.
 - 8 tussen een bijschrift en zijn bediening (`--label-gap`), en tussen icoon en label in een knop.
 
 **Layout.** Een scherm is hooguit `--layout-max-width` breed en gecentreerd. Boven en onder
@@ -203,14 +205,15 @@ waren (PDR-008, Knoppen).
 | Component | Bestand | Varianten en toestanden | Wanneer | Record |
 |---|---|---|---|---|
 | `Button` | `ui/button.tsx` | `primary`, `secondary`; elk met eigen uitgeschakelde stijl; optioneel icoon links van het label; `fontSize="large"` alleen voor "Start chat" | Elke actie. Hooguit één primaire knop per groep; de knop vult de breedte van zijn plek | PDR-008 |
-| `ErrorFeedback`, `InfoFeedback` | `ui/feedback.tsx` | Fout (waarschuwingsicoon, `role="alert"`), info (infoicoon) | Een melding die niet bij het gesprek hoort. Ziet er bewust niet uit als een bubbel | PDR-020 (Een infomelding als de gebruiker het gesprek begint), PDR-016 |
+| `ErrorFeedback`, `InfoFeedback` | `ui/feedback.tsx` | Fout (waarschuwingsicoon, `role="alert"`), info (infoicoon); beide met een optionele titel, vet, als eerste regel | Een melding die niet bij het gesprek hoort. Ziet er bewust niet uit als een bubbel | PDR-020 (Een infomelding als de gebruiker het gesprek begint), PDR-016, PDR-023 |
 | `Bubble` | `conversation/bubble.tsx` | AI (wit, links), gebruiker (licht blauw met blauwe rand, rechts), bewerken (wit); hooguit 85% breed; een bijlage onderaan | Alles wat iemand in het gesprek zegt, ook terwijl het ontstaat | ADR-017 (De bubbel en het bewerkvak), PDR-004 |
 | Live transcript, denkpuntjes, markering, evaluatiesectie | `conversation/` | Toestanden binnen een bubbel | Zie hun records | PDR-009, PDR-015, PDR-005 |
 | Taalkaart | `setup-screen/language-picker.tsx` | Normaal, hover/focus, gekozen (roze tint en rand); kolommen en richting passen zich aan het aantal talen aan | Eén keuze uit een handvol visuele opties | ADR-005 (De taalkiezer is overgenomen uit de bestaande app) |
 | AI/Me-keuze | `setup-screen/starter-toggle.tsx` | Twee opties in een pil; de gekozen optie blauw | Een keuze uit twee | PDR-017 (forced-colors) |
 | Niveaukeuze | `setup-screen/level-select.tsx` | Native `select`, pijl via een mask in de tekstkleur | Een keuze uit een lange lijst | PDR-016 |
 | `FlagIcon` | `ui/flag-icon.tsx` | 4:3, `--radius-4`, haarlijn | Naast een taalnaam | ADR-016 (Vlaggen: flag-icons) |
-| `Logo` | `logo.tsx` | Eén vorm, 48px | Kop van het setup-scherm | — |
+| `BrandHeader` | `brand-header.tsx` | Het logo, de naam als `h1` en de tagline; geen buitenmarge, het scherm zet de ruimte eronder | De kop van het setup-scherm en van het scherm zonder toegang | PDR-023 |
+| `Logo` | `logo.tsx` | Eén vorm, 48px | In `BrandHeader` | — |
 
 ## 7. Iconen en logo
 
@@ -245,7 +248,7 @@ valt erbuiten (PDR-007, Persona van de AI), net als de uitleg in de correctie (P
 | Samentrekkingen | "isn't", "couldn't", "can't" |
 | De gebruiker is "you", de AI is "the AI", de gebruiker kiest zichzelf als "Me" | "The AI couldn't come up with a reply." |
 | Leg niet uit dat je met een AI praat (PDR-020) | — |
-| De app heet "Language buddy" | De titel, het manifest en de kop op het setup-scherm |
+| De app heet "Language buddy" | De titel, het manifest en de kop (`BrandHeader`) |
 
 **Toon.** Vriendelijk en nuchter. Kort waar het kan; een melding helpt verder in plaats van uit te
 leggen wat er technisch misging.

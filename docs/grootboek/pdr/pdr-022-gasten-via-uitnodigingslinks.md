@@ -1,8 +1,8 @@
 # PDR-022: Gasten gebruiken de app zonder account, via uitnodigingslinks
 
-- **Status:** accepted
+- **Status:** implemented
 - **Date:** 2026-12-18
-- **Implementation:** 0
+- **Implementation:** 100
 - **Type:** Product Decision Record (WHY this way)
 
 ## Besluit
@@ -57,9 +57,12 @@ niet) is daar voorgelegd.
   basis blijft of wordt gerefactord, en om de lat hoger te leggen (gescheiden omgevingen, CI). Dat is
   een eigen punt en is nog niet besproken.
 - **Op 21-12-2026 besloten, in ADR-033:** wat als gebruik telt, hoe Jarón zelf toegang houdt, en
-  dat ontgrendelen via Safari gaat. **Nog open, in JNL-004, K14:** de hoogte van de limieten en wat
-  een gast ziet zonder geldige link of boven de limiet.
-- **Landing.** Nog niet geland. Het besluit landt als de route `/i/<code>` met een controle in de
-  serverroutes, in `docs/grootboek/software-architectuur.md` (§ 1 noemt nu "één persoon", § 9 "geen
-  authenticatie of rate limit") en in "Who it is for" van de README. De README-zin over openstellen
-  is met dit besluit bijgewerkt; de rest beschrijft tot de landing de huidige app.
+  dat ontgrendelen via Safari gaat. **Op 23-12-2026 besloten:** wat een gast ziet zonder geldige
+  link of boven de limiet, in PDR-023 (Wat een gast ziet zonder toegang, boven de limiet of na K
+  beurten), en de voorlopige hoogte van de limieten, in het bouwplan
+  `docs/grootboek/specs/uitnodigingslinks-en-limieten.md`.
+- **Landing.** Geland op de branch `guest-access`, samen met ADR-033 (Elke betaalde route
+  controleert en telt de link vóór de leverancier) en PDR-023 (Wat een gast ziet zonder toegang,
+  boven de limiet of na K beurten), en door Jarón getest op 24 en 28-12-2026. De software-balans en
+  "Who it is for" in de README zijn bijgewerkt in DFT-013 (Reconciliatie na de landing van ADR-033
+  en PDR-023).

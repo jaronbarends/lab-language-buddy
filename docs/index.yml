@@ -291,6 +291,12 @@ documents:
   - path: docs/grootboek/adr/adr-033-betaalde-routes-controleren-en-tellen-de-link.md
     what: Hoe de serverroutes beschermd worden — uitnodigingslink en cookie, een wachtende check in Convex met telling per route, een maximale gesprekslengte voor Gemini, ElevenLabs met een maximale sessieduur, Jaróns eigen link, ontgrendelen via Safari en een geheim argument in Convex; vervangt ADR-002; uit JNL-004 K14.
     read_when: je een serverroute toevoegt of wijzigt die een leverancier aanroept, de route /i/<code>, de check of de limieten bouwt, of de STT-provider voor productie wilt wisselen.
+  - path: docs/grootboek/pdr/pdr-023-wat-een-gast-ziet-bij-een-weigering.md
+    what: Wat een gast ziet zonder cookie (eigen scherm bij het openen), boven de limiet of met een uitgezette link, en na K beurten of de maximale leeftijd (het foutpaneel zonder Try again), met de teksten; uit het spec-gesprek over ADR-033.
+    read_when: je het scherm zonder toegang, de meldingen bij een weigering of hun teksten bouwt of wijzigt.
+  - path: docs/grootboek/specs/uitnodigingslinks-en-limieten.md
+    what: Bouwplan voor de landing van ADR-033 en PDR-023 — Convex (tabellen, check, internal functions, cron), de gedeelde check en de weigeringen, /i/<code>, het scherm zonder cookie, het ondertekende gesprekstoken, STT en Gemini, reducer en ErrorControls, env vars en deploy, de voorlopige getallen. Wegwerpdocument zodra het gebouwd is.
+    read_when: je de uitnodigingslinks, de limieten of de weigeringen bouwt of reviewt.
   - path: docs/grootboek/pdr/pdr-012-setup-formulier.md
     what: Hoe het setup-scherm is opgebouwd: één form, fieldset en legend per veld, aria-labelledby op de select, native radio's met anchor-indicator, mask-pijl, breedte van Start chat; overgezet uit plan.md.
     read_when: je het setup-scherm, de starter-toggle, de niveau-select of de breedte van de Start chat-knop wijzigt.
@@ -378,6 +384,9 @@ documents:
   - path: docs/grootboek/dft/dft-012-reconciliatie-na-ngrok-free-dev.md
     what: Driftrapport; reconciliatie van de balans na het toestaan van *.ngrok-free.dev in allowedDevOrigins (next.config.ts) — één lage drift, § 5 noemde alleen *.ngrok-free.app; bijgewerkt met akkoord van Jarón.
     read_when: je allowedDevOrigins of de ngrok-opzet voor iPhone-tests verandert.
+  - path: docs/grootboek/dft/dft-013-reconciliatie-na-de-landing-van-adr-033.md
+    what: Driftrapport; reconciliatie na de landing van ADR-033 en PDR-023 (gasten via uitnodigingslinks, de check in Convex) — de balans beschreef een app voor één persoon zonder toegangscontrole; balans, huisstijl, code-architectuur, beide CLAUDE.md's onder src/ en de README bijgewerkt met akkoord van Jarón.
+    read_when: je de toegangscheck, Convex, /i/<code> of het scherm zonder toegang verandert; je wilt zien hoe een grote landing gereconcilieerd is.
   - path: docs/grootboek/registers
     what: YAML-registers (adr, hdr, pdr, dft, jnl) — de goedkope index van het grootboek; lees ze voordat je een record opent.
     read_when: je een beslissing, de status ervan of een open driftrapport in het grootboek zoekt.

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { Logo } from "@/components/logo";
+import { BrandHeader } from "@/components/brand-header";
 import { Button } from "@/components/ui/button";
 import { ChatIcon } from "@/components/ui/icons";
 import { unlockAudio } from "@/hooks/use-audio-playback";
@@ -53,13 +53,7 @@ export function SetupScreen({ lastConfig, onStart }: SetupScreenProps) {
 
   return (
     <main className={styles.screen}>
-      <header className={styles.header}>
-        <Logo />
-        <div>
-          <h1>Language buddy</h1>
-          <p className={styles.tagline}>Practice speaking out loud</p>
-        </div>
-      </header>
+      <BrandHeader className={styles.header} />
 
       {/*
         Every field is a fieldset with a legend, owned here rather than by the

@@ -55,7 +55,7 @@ route controleert en telt de link vóór de leverancier), met een slotalinea ond
 | K11 | De spraak start pas als de bubbel zijn eindmaat heeft | geparkeerd (JNL-003, K12) |
 | K12 | De denkbubbel wacht ook na een Retry 800ms | geparkeerd (JNL-003, K15) |
 | K13 | De AI-tak in `TurnBubble` is dode code | open (JNL-003, opruiming die bleef liggen) |
-| K14 | Hoe de serverroutes te beschermen (vervolg op ADR-002) | open (gasten via uitnodigingslinks besloten in PDR-022; het mechanisme besloten op 21-12-2026 en geboekt in ADR-033; de getallen, de schermen voor gasten en enkele ontwerpdetails zijn open) |
+| K14 | Hoe de serverroutes te beschermen (vervolg op ADR-002) | open (gasten besloten in PDR-022, het mechanisme in ADR-033, de schermen voor gasten in PDR-023; geland op 28-12-2026 op de branch guest-access, gereconcilieerd in DFT-013; nog open: het STT-tegoed, de bestedingslimieten, het README-punt) |
 
 Open betekent dat er niets over is besloten of gedaan; geparkeerd dat het bewust is uitgesteld of
 geaccepteerd; besloten, niet gebouwd dat het besluit er is en de code nog niet. Tussen haakjes
@@ -705,6 +705,24 @@ besloten), en het ontwerp van de grens aan de gesprekslengte. Convex als opslag 
 aanvulling als richting en de besluiten van de tweede bouwen erop voort; Jarón bevestigde het op
 22-12-2026, bij het nalezen van ADR-033.
 De opruimpunten hierboven zijn met dit besluit aan de beurt.
+
+**Opgeruimd op 22-12-2026.** De branch `spike-guest-access` is verwijderd, lokaal en op origin, en
+Jarón haalde de Preview-variabele `NEXT_PUBLIC_CONVEX_URL` weg in Vercel. De tabellen `invites` en
+`usage` in de Convex-dev-deployment blijven staan, net als de functies van de spike (besluit van
+Jarón, 22-12-2026). Ze bevatten alleen testdata: één invite `spike-test` en één teller. De bouw van
+ADR-033 hergebruikt of leegt ze wanneer hij zijn eigen schema pusht; een overgebleven document dat
+niet in het nieuwe schema past, laat die push falen (`schemas.mdx`).
+
+**Aangevuld op 22 en 23-12-2026: het spec-gesprek.** Jarón wil heel ADR-033 af hebben voordat de
+openbare link op zijn portfolio gaat, en dat zo snel mogelijk; een deel eerst bouwen heeft voor hem
+geen zin. In het spec-gesprek zijn de open punten besloten. Een bezoeker van de openbare link is
+een gehasht IP-adres, en de gesprekslengte bewaakt een ondertekend token; beide staan in ADR-033,
+versie 1.1. Wat een gast bij een weigering ziet, staat in PDR-023 (Wat een gast ziet zonder
+toegang, boven de limiet of na K beurten). De voorlopige getallen en de technische keuzes staan in
+het bouwplan `docs/grootboek/specs/uitnodigingslinks-en-limieten.md`. Nog open: de lengte van het
+Gemini-antwoord (een meting in de bouw); of het gratis STT-tegoed van ElevenLabs genoeg is (een
+schatting, niet gemeten: 300 tot 540 beurten per maand voor iedereen samen, bij 30 s per opname);
+het overzicht van de bestedingslimieten voor Gemini en TTS; en het README-punt.
 
 Verwant: ADR-002 (De serverroutes hebben geen authenticatie van de aanroeper, voorlopig
 geaccepteerd), PDR-002 (Geen persistentie). Overgenomen uit JNL-001, K7, op 2026-11-09.

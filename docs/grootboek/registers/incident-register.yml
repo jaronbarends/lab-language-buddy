@@ -68,7 +68,7 @@ patronen:
   - patroon: id-with-title
     titel: "Een genummerd record wordt alleen met zijn id aangehaald"
     maatregel: HDR-038
-    beoordeeld-tot: 14
+    beoordeeld-tot: 17
     incidenten:
       - datum: 2026-10-21
         wat: "Een kaal requirement-id in een statusupdate, waardoor de lezer het zelf moet opzoeken"
@@ -107,6 +107,13 @@ patronen:
       - datum: 2026-12-21
         wat: "Bij het schrijven van de ADR over het mechanisme noemde de lead ADR-033 voor het eerst kaal in een tussenbericht ('Het wordt ADR-033'), vóór het record bestond; de titel kwam pas in het slotbericht. De hook guard-id-with-title blokkeerde de beurt en de lead stuurde een aanvulling met de titel, dit keer vóór de tool-aanroepen. Oordeel (Jarón, 2026-12-22): de maatregel hield; de hook ving het en de aanvulling volgde"
         bron: "de Stop-hook guard-id-with-title, in de sessie die ADR-033 boekte (branch guest-access-adr)"
+      - datum: 2026-12-23
+        wat: "In het spec-gesprek over de landing van ADR-033 noemde de lead PDR-023 voor het eerst kaal in een tussenbericht ('Spec en PDR-023 staan er'), kort nadat het record was geschreven; de titel kwam pas in het slotbericht. De hook guard-id-with-title blokkeerde de beurt en de lead stuurde een aanvulling met de titel, vóór de tool-aanroepen. Tweede keer in twee dagen hetzelfde moment: een nieuw record dat in een tussenbericht wordt aangekondigd. Oordeel (Jarón, 2026-12-23): de maatregel hield"
+        bron: "de Stop-hook guard-id-with-title, in het spec-gesprek op de branch guest-access"
+      - datum: 2026-12-28
+        aantal: 2
+        wat: "Bij de reconciliatie van guest-access gaf de lead twee records een titel die niet uit het register kwam. PDR-023 heette in de balans en in berichten 'Wat een gast ziet bij een weigering', afgeleid uit de bestandsnaam; het register zegt 'Wat een gast ziet zonder toegang, boven de limiet of na K beurten'. HDR-035 kreeg in een bericht een verzonnen titel. De hook ving geen van beide: hij kijkt of er een omschrijving staat, niet of die klopt. Oordeel (Jarón, 2026-12-28): de maatregel hield. De maatstaf is of de lezer weet waar het document over gaat, niet of de titel exact gelijk is; de titel van PDR-023 haalde dat, die van HDR-035 maar half, want die suggereerde een bredere regel. Dat restrisico, een verzonnen titel die de reikwijdte verkeerd weergeeft, rechtvaardigt nu geen check tegen het register"
+        bron: "de lead zelf, bij het opzoeken van de titel van HDR-035 na Jaróns akkoord op de balans"
   - patroon: branch-before-edit
     titel: "Er wordt gewerkt op de integratiebranch voordat er een branch bestaat"
     maatregel: HDR-011
@@ -118,7 +125,7 @@ patronen:
   - patroon: document-not-fully-read
     titel: "Er wordt een bewering over een document gedaan zonder het volledig te lezen"
     maatregel: HDR-035
-    beoordeeld-tot: 6
+    beoordeeld-tot: 7
     incidenten:
       - datum: 2026-10-27
         wat: "Zei dat de README alleen lint en build noemt, op basis van een zoekopdracht naar npm run die regels mist die met npx beginnen; ook de typecheck stond erin"
@@ -138,6 +145,9 @@ patronen:
       - datum: 2026-12-23
         wat: "In het /doctor-rapport voorgesteld de bullet over Modern Web Guidance van CLAUDE.md naar de triage-skill te verhuizen en de plugin uit te zetten, met als grond alleen de registerregel van HDR-013 (titel en status) en de bullet zelf. Het record legt vast dat de werkregel in CLAUDE.md staat en dat de installatie bewust is gehouden; dat kwam pas boven bij het nalopen van verwijzingen voor de PR, nadat Jarón het voorstel al had goedgekeurd. Oordeel van Jarón op 23-12-2026: de maatregel hield; de regel Beweringen uit de bron dekte dit en is niet toegepast, een stevigere maatregel is niet nodig"
         bron: "de agent zelf, bij het samenstellen van de PR met de /doctor-wijzigingen"
+      - datum: 2026-12-28
+        wat: "Liet Jarón vóór de reconciliatie van guest-access /usage noteren omdat 'de tijdelijke kostenmeting' gold, op basis van de samenvatting van het eerdere deel van de sessie; het blok in docs/grootboek/CLAUDE.md zegt 'tot en met DFT-010', en DFT-011 en DFT-012 hebben al geen kostenregel. Het blok zelf staat er nog, hoewel het na DFT-010 weg had gemoeten. Oordeel (Jarón, 2026-12-28): de maatregel hield. HDR-035 gaat over een afwezigheidsclaim en was hier niet in het spel; de oorzaak is het verlopen blok, dat apart, buiten de PR van guest-access, wordt weggehaald"
+        bron: "de agent zelf, bij het lezen van DFT-010 tijdens de reconciliatie"
   - patroon: date-assumed
     titel: "Een datum wordt aangenomen in plaats van van de klok gelezen"
     maatregel: HDR-012

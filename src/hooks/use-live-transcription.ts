@@ -2,6 +2,7 @@
 
 import { useEffect, type Dispatch } from "react";
 
+import { RefusalError } from "@/lib/post-json";
 import {
   turnStateIs,
   type SessionAction,
@@ -49,6 +50,9 @@ export function useLiveTranscription(
           type: "FAILED",
           message,
           detail: error instanceof Error ? `${error.name}: ${error.message}` : String(error),
+          // Set when the token route turned the call away (ADR-033). It rides on the
+          // error itself, so `SttCallbacks` needs no callback of its own for it.
+          refusal: error instanceof RefusalError ? error.refusal : undefined,
         });
       },
     });

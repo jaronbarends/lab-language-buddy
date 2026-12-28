@@ -21,16 +21,17 @@ over, and that app is no longer a source for this one (see PDR-001).
 
 ## Who it is for and what it aims at
 
-- **Type:** personal tool and learning project, one user, no accounts, no persistence.
+- **Type:** personal tool and learning project: one main user plus invited guests, no
+  accounts, no stored conversations.
 - **What:** a spoken-conversation practice app: a live conversation with an AI persona
   in the language and CEFR level you pick, and a short correction of every turn you speak.
-- **For whom:** for its builder. It is a personal learning project and a tool to use daily
-  for practising a language. It is deployed to Vercel for that use, not for a public.
+- **For whom:** for its builder, as a daily tool for practising a language, and for guests
+  with an invitation link, such as visitors of the builder's portfolio. Each link has its own
+  daily limits (ADR-033).
 - **Ambition:** a working app reliable enough for daily use, on an iPhone first, and an
-  experiment in having an AI agent write the code. Letting guests in without an account,
-  through invite links, is decided but not built yet (PDR-022). That is the moment to decide
-  whether this codebase is the base or gets refactored, and to raise the bar (environment
-  separation, CI) accordingly.
+  experiment in having an AI agent write the code. Guests now get in without an account,
+  through invitation links (PDR-022). Whether that makes this codebase the base or calls for a
+  refactor, and how far to raise the bar (environment separation, CI), is still open.
 
 ## Stack and fixed constraints
 
@@ -43,7 +44,7 @@ These were specified up front and are not open questions:
 | Speech-to-text | **Live streaming**, not record-then-transcribe: the browser's native `SpeechRecognition` by default, Deepgram `nova-2` and ElevenLabs Scribe v2 Realtime as the alternatives, chosen by env var |
 | Text-to-speech | Behind a provider abstraction, selected by env var. Azure AI Speech is the default; Google and ElevenLabs are implemented too, so the abstraction is actually exercised |
 | Live STT architecture (Deepgram, ElevenLabs) | Browser connects to the vendor's WebSocket **directly**, with a short-lived token minted by one of our own REST routes — no WebSocket server on our side |
-| Persistence | None. Session state is in memory |
+| Persistence | No conversations are stored; session state is in memory. Convex holds the invitation links and their daily usage counts |
 
 **Safari on iPhone is a hard requirement, not a nice-to-have.** An earlier spike turned up
 several Safari-only failures that never show up in desktop Chrome. Anything touching audio,
@@ -110,7 +111,14 @@ GOOGLE_CLOUD_API_KEY=
 ELEVENLABS_API_KEY=         # for TTS_PROVIDER=elevenlabs and for NEXT_PUBLIC_STT_PROVIDER=elevenlabs
 NEXT_PUBLIC_USE_MOCK_CHAT=false  # true: canned replies and corrections, no Gemini call (next dev only)
 NEXT_PUBLIC_USE_MOCK_TTS=false   # true: the AI turn is "spoken" by a timer, no TTS call
+CONVEX_URL=                 # the Convex deployment with the invitation links and counts (server-only)
+CONVEX_CHECK_SECRET=        # the same value is set in that Convex deployment
+VISITOR_HASH_SECRET=        # HMAC key of the visitor key for the limit per visitor
+CONVERSATION_TOKEN_SECRET=  # HMAC key of the signed conversation token
 ```
+
+Every paid route needs the `link_code` cookie, also locally: open `/i/<code>` once with a link
+from the Convex dev deployment.
 
 ### Testing on an iPhone
 

@@ -363,11 +363,11 @@ adrs:
     bestand: adr-032-reply-ontgrendelt-audio-alleen-bij-afkappen.md
   - id: "ADR-033"
     titel: "Elke betaalde route controleert en telt de link vóór de leverancier"
-    status: accepted
-    versie: "1.0"
-    implementatie: 0
+    status: implemented
+    versie: "1.1"
+    implementatie: 100
     omgeving: prod
     datum: 2026-12-21
-    beslissing: "Uitnodigingslinks zetten een HttpOnly-cookie; elke betaalde route (STT-token, chat, evaluatie, TTS) wacht vóór de leverancier op één Convex-mutation die de link en de limieten controleert en de call telt (N per route, per link, per dag); Gemini krijgt een maximale gesprekslengte (K beurten, maximale leeftijd), STT gaat in productie via ElevenLabs met een maximale sessieduur per token; Jarón heeft een eigen link; ontgrendelen via Safari; alleen de check is openbaar in Convex, met een geheim argument"
-    notitie: "Uit JNL-004 K14: zeven onderdelen, door Jarón besloten op 2026-12-21; Convex als opslag, daar alleen een richting, bevestigd op 2026-12-22. Vervangt ADR-002. Nog open: de getallen, hoe een bezoeker van de openbare link wordt herkend, het ontwerp van de grens aan de gesprekslengte, de lengte van het Gemini-antwoord, de schermen voor gasten, of het ElevenLabs-tegoed volstaat, de bestedingslimieten voor Gemini en TTS"
+    beslissing: "Uitnodigingslinks zetten een HttpOnly-cookie; elke betaalde route (STT-token, chat, evaluatie, TTS) wacht vóór de leverancier op één Convex-mutation die de link en de limieten controleert en de call telt (N per route, per link, per dag); een bezoeker van de openbare link is een HMAC van zijn IP-adres (IPv6: /64), elke nacht opgeruimd door een Convex-cron; Gemini krijgt een maximale gesprekslengte (K per link, maximale leeftijd) via een ondertekend token als interactionId; STT gaat in productie via ElevenLabs met een maximale sessieduur per token; Jarón heeft een eigen link; ontgrendelen via Safari; alleen de check is openbaar in Convex, met een geheim argument"
+    notitie: "Uit JNL-004 K14: zeven onderdelen, door Jarón besloten op 2026-12-21; Convex als opslag, daar alleen een richting, bevestigd op 2026-12-22. Vervangt ADR-002. Versie 1.1 (2026-12-22, spec-gesprek): herkenning van een bezoeker (afgevallen: een id in het cookie) en het ondertekende token (afgevallen: een rij per gesprek in Convex). Schermen voor gasten in PDR-023; getallen en technische keuzes in specs/uitnodigingslinks-en-limieten.md. De lengte van het Gemini-antwoord is in de bouw besloten: max_output_tokens 1024. Nog open: of het ElevenLabs-tegoed volstaat, de bestedingslimieten voor Gemini en TTS. Geland op 2026-12-28 op de branch guest-access en gereconcilieerd in DFT-013; de productie-inrichting (Convex, env vars in Vercel) gebeurt vóór de merge"
     bestand: adr-033-betaalde-routes-controleren-en-tellen-de-link.md

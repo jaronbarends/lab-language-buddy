@@ -142,8 +142,9 @@ async function readUsageToday(
     return { day, linkUsage, visitor: null };
   }
 
-  // Our server sends a key as soon as the request has a readable address; without one, a limit per visitor cannot be kept, so
-  // the call fails rather than going through uncounted.
+  // Our server sends a key whenever the request has a readable address; without one, a
+  // limit per visitor cannot be kept, so the call fails rather than going through
+  // uncounted.
   if (visitorKey === undefined) {
     throw new Error("This link has a limit per visitor, so the check needs a visitorKey");
   }

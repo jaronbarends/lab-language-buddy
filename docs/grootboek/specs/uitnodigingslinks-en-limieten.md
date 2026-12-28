@@ -36,10 +36,21 @@ het is alleen een turfstreepje voor de limiet per bezoeker.
 het setup-scherm: het logo bovenaan, zoals op het setup-scherm, met daaronder een bestaande
 `InfoFeedback` en geen knop.
 
-> To begin using Language buddy, open the invitation link you received.
+| Titel | Tekst |
+|---|---|
+| Use your invitation link | Language buddy currently works on an invitation-only basis. Please use the invitation link you received. |
 
 Eén tekst voor iedereen, ook vanaf het beginscherm. Jarón is de enige met de app op zijn
 beginscherm, en wie de app nog niet gezien heeft, installeert hem niet.
+
+**Met een link die niet werkt (3a, variant; toegevoegd op 24-12-2026 na de test).** Een onbekende
+of uitgezette code op `/i/<code>` zet geen cookie en stuurt door naar `/?invite=invalid`. Zonder
+cookie toont dat scherm dan een `ErrorFeedback` met titel; met een geldig cookie van eerder opent
+gewoon de app.
+
+| Titel | Tekst |
+|---|---|
+| Invitation link invalid | The invitation link you used is invalid or expired. Please check the link you received and try again. |
 
 **Boven de limiet of met een uitgezette link (3b).** Het bestaande foutpaneel onderaan, met een
 eigen titel en tekst, en **zonder Try again**; alleen End session blijft. De weigering komt in de
@@ -49,9 +60,12 @@ dan chat.
 
 | Reden | Titel | Tekst |
 |---|---|---|
-| eigen limiet bereikt (persoonlijke link, of per bezoeker op de openbare link) | Daily limit reached | The app has a limit of [n] turns per day. You can practice again tomorrow. |
-| daglimiet van de openbare link, door alle bezoekers samen | Daily limit reached | Language buddy has reached its limit for today. You can practice again tomorrow. |
-| link uitgezet, of een cookie met een code die niet (meer) bestaat | Invitation link inactive | The invitation link you originally used is no longer valid. |
+| eigen limiet bereikt (persoonlijke link, of per bezoeker op de openbare link) | Daily limit reached | Sorry, Language buddy has reached its limit of [n] turns per day. Please come back tomorrow to practice again. ¶ (The app is free, so unfortunately we have to limit our costs.) |
+| daglimiet van de openbare link, door alle bezoekers samen | Daily limit reached | Sorry, Language buddy has reached its usage limit for today. Please come back tomorrow to practice again. ¶ (The app is free, so unfortunately we have to limit our costs.) |
+| link uitgezet, of een cookie met een code die niet (meer) bestaat | Invitation link inactive | Sorry, the invitation link you originally used is no longer valid. |
+
+¶ is een tweede regel direct onder de tekst (teksten herschreven door Jarón op 24-12-2026, na de
+test).
 
 TTS en evaluatie houden hun huidige gedrag (alleen tekst, of "Evaluation failed"); dat zie je
 hooguit als een link midden in een beurt wordt uitgezet.
@@ -61,8 +75,8 @@ gast terug naar het setup-scherm met taal en niveau al ingevuld.
 
 | Reden | Titel | Tekst |
 |---|---|---|
-| K beurten | Conversation limit reached | This conversation has reached its limit of [n] turns. End the session to start a new one. |
-| maximale leeftijd | Conversation limit reached | This conversation has reached its time limit. End the session to start a new one. |
+| K beurten | Conversation limit reached | Sorry, this conversation has reached its limit of [n] turns. ¶ (The app is free, so unfortunately we have to limit our costs.) |
+| maximale leeftijd | Conversation limit reached | Sorry, this conversation has reached its time limit. End the session to start a new one. |
 
 ## De getallen
 
@@ -206,7 +220,7 @@ voor het nieuwe scherm: Modern Web Guidance in de opdracht (HDR-013).
 
 - Zonder cookie toont `/` het scherm van 3a; met een cookie de app.
 - `/i/portfolio` zet het cookie en stuurt door naar `/`; een onbekende of uitgezette code zet geen
-  cookie en toont het scherm van 3a.
+  cookie en toont, zonder cookie, de melding "Invitation link invalid".
 - Elke betaalde route zonder cookie geeft 401, zonder call naar de leverancier (met curl, en in de
   logs van de leverancier of de server na te gaan).
 - Met een lage N op een testlink (via het dashboard): na N calls weigert de route met 429 en toont de

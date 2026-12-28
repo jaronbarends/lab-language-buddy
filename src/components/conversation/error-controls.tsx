@@ -9,7 +9,6 @@ import { getRefusalNotice } from "@/lib/refusal-notices";
 import type { ErrorTurnState } from "@/lib/session-reducer";
 
 import styles from "./conversation-controls.module.css";
-import errorStyles from "./error-controls.module.css";
 
 type ErrorControlsProps = {
   turnState: ErrorTurnState;
@@ -42,9 +41,9 @@ export function ErrorControls({ turnState }: ErrorControlsProps) {
     const notice = getRefusalNotice(turnState.refusal);
     return (
       <div className={styles.controls}>
-        <ErrorFeedback>
-          <span className={errorStyles.errorTitle}>{notice.title}</span>
+        <ErrorFeedback title={notice.title}>
           <span>{notice.message}</span>
+          {notice.explanation && <span>{notice.explanation}</span>}
         </ErrorFeedback>
         {endSessionButton}
       </div>
@@ -53,8 +52,7 @@ export function ErrorControls({ turnState }: ErrorControlsProps) {
 
   return (
     <div className={styles.controls}>
-      <ErrorFeedback>
-        <span className={errorStyles.errorTitle}>Something went wrong</span>
+      <ErrorFeedback title="Something went wrong">
         <span>{turnState.message}</span>
         {turnState.detail && <span>{turnState.detail}</span>}
       </ErrorFeedback>

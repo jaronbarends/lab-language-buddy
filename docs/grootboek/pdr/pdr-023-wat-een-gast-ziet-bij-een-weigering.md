@@ -11,22 +11,33 @@ Een gast die niet (meer) verder kan, krijgt een melding die zegt waarom, en geen
 niet kan oplossen.
 
 - **Zonder cookie: een eigen scherm, meteen bij het openen.** Op de plek van het setup-scherm komt
-  het logo met een `InfoFeedback` eronder, zonder knop: *"To begin using Language buddy, open the
-  invitation link you received."* Er is één tekst voor iedereen, ook als de app vanaf het
-  beginscherm wordt geopend.
+  de kop van het setup-scherm met een `InfoFeedback` eronder, zonder knop: *"Use your invitation
+  link"*, *"Language buddy currently works on an invitation-only basis. Please use the invitation
+  link you received."* Er is één tekst voor iedereen, ook als de app vanaf het beginscherm wordt
+  geopend.
+- **Met een uitnodigingslink die niet werkt: hetzelfde scherm, met een foutmelding.** Opent iemand
+  `/i/<code>` met een code die niet bestaat of uitgezet is, dan komt er geen cookie en staat er een
+  `ErrorFeedback` met titel: *"Invitation link invalid"*, *"The invitation link you used is invalid
+  or expired. Please check the link you received and try again."* Een onbekende en een uitgezette
+  code krijgen dezelfde tekst. Heeft de bezoeker al een geldig cookie van eerder, dan wint dat en
+  opent gewoon de app.
 - **Boven de limiet of met een uitgezette link: het foutpaneel, zonder Try again.** De melding
   heeft een eigen titel en tekst, en alleen End session blijft staan:
-  - eigen limiet bereikt: *"Daily limit reached"*, *"The app has a limit of [n] turns per day. You
-    can practice again tomorrow."*;
-  - daglimiet van de openbare link, door alle bezoekers samen: *"Daily limit reached"*, *"Language
-    buddy has reached its limit for today. You can practice again tomorrow."*;
+  - eigen limiet bereikt: *"Daily limit reached"*, *"Sorry, Language buddy has reached its limit of
+    [n] turns per day. Please come back tomorrow to practice again."*;
+  - daglimiet van de openbare link, door alle bezoekers samen: *"Daily limit reached"*, *"Sorry,
+    Language buddy has reached its usage limit for today. Please come back tomorrow to practice
+    again."*;
   - link uitgezet, of een cookie met een code die niet (meer) bestaat: *"Invitation link
-    inactive"*, *"The invitation link you originally used is no longer valid."* Voor de gast is
-    dat dezelfde situatie.
+    inactive"*, *"Sorry, the invitation link you originally used is no longer valid."* Voor de gast
+    is dat dezelfde situatie.
 - **Na K beurten of na de maximale leeftijd: hetzelfde paneel, met alleen End session.** De titel
-  is *"Conversation limit reached"*. De tekst is *"This conversation has reached its limit of [n]
-  turns. End the session to start a new one."*, of bij de leeftijd *"This conversation has reached
-  its time limit. End the session to start a new one."*
+  is *"Conversation limit reached"*. De tekst is *"Sorry, this conversation has reached its limit
+  of [n] turns."*, of bij de leeftijd *"Sorry, this conversation has reached its time limit. End the
+  session to start a new one."*
+- **Bij de twee daglimieten en bij K beurten een tweede regel:** *"(The app is free, so
+  unfortunately we have to limit our costs.)"* Die staat direct onder de tekst, zoals de detailregel
+  onder "Something went wrong".
 
 ## Waarom
 
@@ -47,12 +58,24 @@ niet kan oplossen.
   Try again laten staan (een knop die niets oplost).
 - **Een eigen tekst als de hele openbare link op is.** Wie zelf drie beurten deed, moet niet lezen
   dat de app "a limit of 100 turns per day" heeft.
+- **Een eigen melding voor een link die niet werkt.** Zonder die melding ziet wie een verkeerde of
+  uitgezette link opent, de uitnodiging om "the invitation link you received" te openen, terwijl
+  die dat net deed. "Invalid or expired" dekt beide gevallen, en voor wie de link net opent past
+  "originally used" uit de tekst van een uitgezette link niet. Jarón vond het bij zijn test op
+  24-12-2026.
+- **Een limiet zegt sorry, en waarom hij er is.** Na zijn test herschreef Jarón de teksten: een
+  limiet begint met "Sorry", en bij de daglimieten en K beurten legt een tweede regel uit dat een
+  gratis app zijn kosten moet beperken. Zo leest een limiet als een keuze en niet als een storing.
+  Afgevallen: "limit our costs for AI usage"; dat schuurt tegen de regel in `docs/huisstijl.md` § 8
+  dat de app niet uitlegt dat je met een AI praat (uit PDR-020, Een infomelding als de gebruiker
+  het gesprek begint), en "limit our costs" zegt genoeg.
 - **Geen waarschuwing vóór het einde van een gesprek.** Met een ruime K komt een gast er zelden aan.
   Afgevallen voor nu: "2 turns left in this conversation"; dat kan later.
 
-Besloten door Jarón op 22 en 23-12-2026, in het spec-gesprek over de landing van ADR-033. De
-teksten zijn van Jarón, behalve die voor een openbare link die op is en die voor de tijdslimiet:
-die stelde de agent voor, en Jarón nam ze over.
+Besloten door Jarón op 22 en 23-12-2026, in het spec-gesprek over de landing van ADR-033. Na zijn
+test op 24-12-2026 kwamen de melding voor een link die niet werkt en de herschreven teksten erbij.
+De teksten zijn van Jarón; de agent stelde de punt in de zin tussen haakjes voor en het weglaten
+van "for AI usage", en Jarón nam die over.
 
 ## Gevolgen
 

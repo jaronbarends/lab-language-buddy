@@ -21,14 +21,22 @@
 }
 
 .text {
-  /* A column, so each child is a line of its own: the error box passes its title,
-     message and detail as spans. Decided here, as the spec moves the text column into
-     this recipe but does not say how the children stack; it matches the old .errorText. */
+  /* A column, so each child is a line of its own: the title (from the title prop) and
+     the lines the caller passes, such as the error box's message and detail, are spans.
+     Decided here, as the spec moves the text column into this recipe but does not say how
+     the children stack; it matches the old .errorText. */
   display: flex;
   flex-direction: column;
   /* Lets a long message wrap instead of pushing the box wider than its container. */
   min-width: 0;
   overflow-wrap: break-word;
+}
+
+/* The title of an error or an info notice, set apart by weight alone: same size, line
+   height and colour as the text below it, and no gap, so it reads as the first line of
+   the message. Moved here from the error panel's own .errorTitle. */
+.title {
+  font-weight: var(--font-weight-bold);
 }
 
 .error {

@@ -851,9 +851,9 @@ voorbehouden staan in `specs/elevenlabs-verbindt-terwijl-de-microfoon-opengaat.m
 ~280 ms daarna. Op de iPhone is het wachten nu dus microfoon plus socket. Waarom het token niet
 eerder wordt afgehandeld, is een hypothese: terwijl iOS de microfoon opzet zonder vraag, verwerkt
 Safari niets anders van de pagina (ADR-034, De uitkomst). Op desktop is de microfoon er na ~70 ms
-en is het wachten token plus socket, 0,6 tot 0,86 s. Het meetpaneel staat op de lokale branches
-`spike-mic-ready-timing` (de oude volgorde) en `measure-parallel-connect` (de nieuwe), en gaat niet
-naar `main`.
+en is het wachten token plus socket, 0,6 tot 0,86 s. Het meetpaneel voor de verbinding van ADR-034
+staat op de lokale branch `measure-parallel-connect` en gaat niet naar `main`; dat voor de oude
+volgorde is op 29-12-2026 weggegooid, omdat die code niet meer bestaat.
 
 **De richtingen (geen besluit).**
 - **Een geluid wanneer de microfoon klaar is.** Het wachten blijft, maar je hoort wanneer het

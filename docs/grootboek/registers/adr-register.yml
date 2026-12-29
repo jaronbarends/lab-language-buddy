@@ -371,3 +371,13 @@ adrs:
     beslissing: "Uitnodigingslinks zetten een HttpOnly-cookie; elke betaalde route (STT-token, chat, evaluatie, TTS) wacht vóór de leverancier op één Convex-mutation die de link en de limieten controleert en de call telt (N per route, per link, per dag); een bezoeker van de openbare link is een HMAC van zijn IP-adres (IPv6: /64), elke nacht opgeruimd door een Convex-cron; Gemini krijgt een maximale gesprekslengte (K per link, maximale leeftijd) via een ondertekend token als interactionId; STT gaat in productie via ElevenLabs met een maximale sessieduur per token; Jarón heeft een eigen link; ontgrendelen via Safari; alleen de check is openbaar in Convex, met een geheim argument"
     notitie: "Uit JNL-004 K14: zeven onderdelen, door Jarón besloten op 2026-12-21; Convex als opslag, daar alleen een richting, bevestigd op 2026-12-22. Vervangt ADR-002. Versie 1.1 (2026-12-22, spec-gesprek): herkenning van een bezoeker (afgevallen: een id in het cookie) en het ondertekende token (afgevallen: een rij per gesprek in Convex). Schermen voor gasten in PDR-023; getallen en technische keuzes in specs/uitnodigingslinks-en-limieten.md. De lengte van het Gemini-antwoord is in de bouw besloten: max_output_tokens 1024. Het ElevenLabs-tegoed: voorlopig het gratis plan (2026-12-29). De bestedingslimieten zijn op 2026-12-29 ingesteld (Gemini: spend cap €5 per maand; TTS: een losse Azure Speech-resource op F0 voor productie). Geland op 2026-12-28 op de branch guest-access en gereconcilieerd in DFT-013; de productie-inrichting (Convex, env vars in Vercel) gebeurt vóór de merge"
     bestand: adr-033-betaalde-routes-controleren-en-tellen-de-link.md
+  - id: "ADR-034"
+    titel: "STT verbindt terwijl de microfoon opengaat"
+    status: accepted
+    versie: "1.0"
+    implementatie: 0
+    omgeving: geen
+    datum: 2026-12-29
+    beslissing: "Een STT-provider met token en socket haalt het token op en opent de socket tegelijk met getUserMedia; de audio loopt pas als de microfoon en de sessie allebei klaar zijn; de connect-timer start na de microfoon. Nu ElevenLabs; Deepgram blijft achter elkaar tot hij volgt. Geaccepteerd: een toestemmingsvraag van meer dan 15 s laat ElevenLabs de socket sluiten, met de bestaande verbindingsfout"
+    notitie: "Uit het spec-gesprek van 29-12-2026 over een geluid wanneer de microfoon klaar is (JNL-004 K15). Gemeten op een iPhone via ngrok: microfoon ~800 ms, token ~520 ms, socket ~290 ms, achter elkaar ~1,6 s; verwacht na de wijziging 0,8-0,9 s. Afgevallen: alleen het token tegelijk (~1,1 s), de microfoon eerder openen (open in K15), bufferen (K6), een reconnect. Bouwplan in specs/elevenlabs-verbindt-terwijl-de-microfoon-opengaat.md"
+    bestand: adr-034-stt-verbindt-terwijl-de-microfoon-opengaat.md

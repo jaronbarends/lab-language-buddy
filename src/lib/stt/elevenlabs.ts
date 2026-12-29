@@ -20,9 +20,11 @@ const ELEVENLABS_LISTEN_URL = "wss://api.elevenlabs.io/v1/speech-to-text/realtim
 const ELEVENLABS_MODEL = "scribe_v2_realtime";
 
 /**
- * How long getting the microphone going may take once permission is granted: the token,
- * the socket, ElevenLabs' `session_started` and loading the worklet. Without a bound, a
- * hanging step would leave the screen waiting without any sign.
+ * How long getting the microphone going may take once permission is granted: whatever is
+ * still pending then of the token, the socket and ElevenLabs' `session_started` (the token
+ * starts together with the microphone; the socket and the session follow it), and loading
+ * the worklet. Without a bound, a hanging step would leave the screen waiting without any
+ * sign.
  */
 const LIVE_CONNECT_TIMEOUT_MS = 10_000;
 
@@ -82,6 +84,8 @@ export function startElevenLabsTranscription(
   // WebSocket connection is established"), so this guards against a case that has not been
   // seen.
   let streamingAudioHasStarted = false;
+  // Set by `session_started`; the audio waits for both this and the stream (ADR-034).
+  let sessionHasStarted = false;
   // Aborted by stop(), so a cancelled or timed-out start does not leave a token request
   // running.
   const tokenRequest = new AbortController();
@@ -139,6 +143,14 @@ export function startElevenLabsTranscription(
   const { stop, fail } = lifecycle;
 
   async function connect() {
+    // The token and the socket do not need the microphone, so they are set up while it
+    // opens rather than after it (ADR-034). Without a context the start fails once
+    // `getUserMedia` is done, as it always did, so no token is fetched for it: a token
+    // counts towards the link's daily limit (ADR-033). A build choice, not in the ADR.
+    if (context) {
+      void fetchTokenAndOpenSocket();
+    }
+
     try {
       stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     } catch (error) {
@@ -148,7 +160,8 @@ export function startElevenLabsTranscription(
       return;
     }
     if (lifecycle.hasEnded) {
-      // Left `listening` while the permission prompt was open; the stream arrived late.
+      // Left `listening`, or the token or the socket failed, while the permission prompt
+      // was open; the stream arrived late.
       stop();
       return;
     }
@@ -157,7 +170,8 @@ export function startElevenLabsTranscription(
       return;
     }
 
-    // Started only now: time spent on the permission prompt must not count.
+    // Started only now: time spent on the permission prompt must not count. From here it
+    // guards whatever is still pending.
     connectTimer = setTimeout(() => {
       fail(
         CONNECTION_FAILED_MESSAGE,
@@ -165,6 +179,14 @@ export function startElevenLabsTranscription(
       );
     }, LIVE_CONNECT_TIMEOUT_MS);
 
+    // Starts the audio if the session is already there; if not, `session_started` will.
+    void startStreamingAudio();
+  }
+
+  // Can run while the permission prompt is still open, so the socket may be open before
+  // there is audio. ElevenLabs closes a socket that gets no audio for 15 s; that ends the
+  // start like any closed socket, with no reconnect (accepted in ADR-034).
+  async function fetchTokenAndOpenSocket() {
     let accessToken: string;
     try {
       accessToken = await fetchAccessToken(tokenRequest.signal);
@@ -210,8 +232,10 @@ export function startElevenLabsTranscription(
       }
 
       if (message.message_type === "session_started") {
-        // Audio is sent only from here: before this the session does not accept it.
-        void startStreamingAudio(newSocket);
+        // Audio is sent only from here on: before this the session does not accept it.
+        // Without a stream yet, `connect` starts the audio when it arrives.
+        sessionHasStarted = true;
+        void startStreamingAudio();
         return;
       }
 
@@ -261,15 +285,18 @@ export function startElevenLabsTranscription(
       );
   }
 
-  async function startStreamingAudio(liveSocket: WebSocket) {
+  // Called when the stream arrives and on `session_started`. Only the later of the two
+  // finds both there; the earlier call does nothing.
+  async function startStreamingAudio() {
     if (streamingAudioHasStarted) {
       return;
     }
-    streamingAudioHasStarted = true;
-
-    if (!stream || !context) {
+    const liveSocket = socket;
+    if (!stream || !context || !liveSocket || !sessionHasStarted) {
       return;
     }
+    // Set only once both are there, so the earlier call cannot block the later one.
+    streamingAudioHasStarted = true;
 
     try {
       const workletUrl = URL.createObjectURL(
@@ -338,9 +365,9 @@ export function startElevenLabsTranscription(
 async function fetchAccessToken(signal: AbortSignal): Promise<string> {
   const response = await fetch("/api/stt/elevenlabs-token", { method: "POST", signal });
   if (!response.ok) {
-    // A refusal (ADR-033) comes out as a `RefusalError`, which `connect` hands to `fail`
-    // like any other error; it reaches `onFailed` unchanged. Any other failure keeps the
-    // message it had before refusals existed, naming only the status.
+    // A refusal (ADR-033) comes out as a `RefusalError`, which `fetchTokenAndOpenSocket` hands
+    // to `fail` like any other error; it reaches `onFailed` unchanged. Any other failure keeps
+    // the message it had before refusals existed, naming only the status.
     const routeError = await createRouteError(response);
     if (routeError instanceof RefusalError) {
       throw routeError;

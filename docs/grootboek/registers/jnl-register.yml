@@ -54,8 +54,8 @@ jnls:
     laatste-sessie: 2026-12-29
     kwesties-totaal: 14
     kwesties-besloten: 2
-    kwesties-open: 6
-    kwesties-geparkeerd: 6
+    kwesties-open: 5
+    kwesties-geparkeerd: 7
     doel-records:
       - "per kwestie een record zodra er een besluit valt"
     bestand: jnl-004-openstaande-kwesties.md

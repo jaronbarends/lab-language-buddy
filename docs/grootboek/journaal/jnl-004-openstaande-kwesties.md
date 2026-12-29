@@ -44,7 +44,7 @@ waarmee K14 besloten is; K1 kreeg die dag een gedateerde regel.
 
 | # | Kwestie | Status |
 |---|---|---|
-| K1 | `src/` heeft geen testsuite | open |
+| K1 | `src/` heeft geen testsuite | geparkeerd (heroverwegen op 01-02-2027, of eerder bij een regressie in productie die een test had gevangen) |
 | K2 | De Spaanse vlag is 81 KB | open (niet gedaan) |
 | K3 | Een sessie beëindigen is één tik en niet terug te draaien | open (consistent met de opdracht) |
 | K4 | "Cancel edit" breekt af op een 320px-viewport | open (niet opgelost) |
@@ -93,10 +93,11 @@ een tool) staan in dat record.
 uit het plan (Vitest, `word-timing.ts`, de reducer, `askGemini`) is niet aan de huidige code
 getoetst.
 
-**Op de lijst gezet op 29-12-2026 (Jarón).** Bij het README-punt van K14 bleek een testsuite voor
-`src/` het grootste stuk van "de lat hoger leggen". K1 wordt een eigen punt na de ronde over de
-open punten na de gastentoegang, met een eigen spec-gesprek. Tot daar een besluit valt, geldt
-HDR-017.
+**Geparkeerd op 29-12-2026 (Jarón).** Bij het README-punt van K14 bleek een testsuite voor `src/`
+het grootste stuk van "de lat hoger leggen". Jarón wil op den duur mogelijk een suite, maar niet
+nu. Heroverwegen op 01-02-2027, of eerder zodra er een regressie in productie komt die een test
+had gevangen, wat het eerst komt. Niets herinnert aan de datum; die staat alleen hier en in de
+tabel. Tot er een besluit valt, geldt HDR-017.
 
 Verwant: HDR-017 (Geen testsuite, behalve scripts die documenten herschrijven), HDR-028
 (Mutatietests bij het risky-regime zijn geparkeerd tot `src/` een testsuite heeft)
@@ -817,8 +818,8 @@ niet tegenhoudt, zoals een gelekte vendor-key of een fout in de check. Daarmee i
   branchbescherming (een beheerder kan die omzeilen, en de agent pusht met Jaróns rechten, dus het
   houdt vooral een vergissing bij het mergen tegen). Het grootste gat is dat er geen tests van
   `src/` zijn: regressies in gedrag ziet pas wie ze tegenkomt, en in een openbare repo die op het
-  portfolio staat, is het ontbreken ervan zichtbaar. Dat wordt een eigen punt na deze ronde, als
-  K1, met een eigen spec-gesprek.
+  portfolio staat, is het ontbreken ervan zichtbaar. Dat zou een eigen punt na deze ronde worden,
+  als K1; later die dag parkeerde Jarón K1 tot 01-02-2027 (zie K1).
 
 Verwant: ADR-002 (De serverroutes hebben geen authenticatie van de aanroeper, voorlopig
 geaccepteerd), PDR-002 (Geen persistentie). Overgenomen uit JNL-001, K7, op 2026-11-09.

@@ -200,3 +200,19 @@ dfts:
       - src/lib/CLAUDE.md
     getoetst-tegen: ca9f6ed
     bestand: dft-014-reconciliatie-na-adr-034.md
+  - id: "DFT-015"
+    titel: "Reconciliatie na PDR-024 — een hook die niets dispatcht, en geluid in de huisstijl"
+    status: resolved
+    datum: 2026-12-29
+    aanleiding: "Reconciliatie per pull request (HDR-026) voor de branch mic-ready-sound: f9d168d voegt het geluid als de microfoon klaar is toe (src/lib/mic-ready-chime.ts, de hook useMicReadyChime, playMicReadyChime, de koppeling in LanguageBuddy). Eén bevinding: de balans zei dat elke effect hook resultaten dispatcht; daarnaast landt PDR-024 in balans § 4 en huisstijl § 5, met akkoord van Jarón; beide CLAUDE.md's onder src/ ongewijzigd; geen kostenregel"
+    bevindingen: 1
+    hoog: 0
+    midden: 0
+    laag: 1
+    documenten:
+      - docs/grootboek/software-architectuur.md
+      - docs/huisstijl.md
+      - src/components/CLAUDE.md
+      - src/lib/CLAUDE.md
+    getoetst-tegen: f9d168d
+    bestand: dft-015-reconciliatie-na-pdr-024.md

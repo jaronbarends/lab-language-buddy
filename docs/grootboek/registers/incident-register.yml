@@ -65,6 +65,9 @@ patronen:
       - datum: 2026-11-13
         wat: "Vroeg akkoord op 'de koppeling' van de id-with-title-hook zonder uit te leggen dat dat het aanmelden van het script in .claude/settings.json is, waarna Claude Code het na elke beurt draait; het woord stond alleen in een kop en eerder als 'niet gekoppeld'. Jarón moest vragen wat het betekende. Oordeel (Jarón, 2026-11-15): de maatregel hield; één misser, en van een soort die al onder 'in gewone woorden' van HDR-034 valt"
         bron: "vraag van Jarón in de sessie over de maatregel voor id-with-title"
+      - datum: 2026-12-29
+        wat: "Bij de bestedingslimiet voor TTS twee berichten lang F0 en S0 gebruikt en er opties op gebouwd, zonder uit te leggen dat dat de gratis en de betaalde prijsklasse van een Azure-resource zijn; Jarón moest vragen wat het inhield"
+        bron: "vraag van Jarón in de sessie over de open punten na de gastentoegang"
   - patroon: id-with-title
     titel: "Een genummerd record wordt alleen met zijn id aangehaald"
     maatregel: HDR-038

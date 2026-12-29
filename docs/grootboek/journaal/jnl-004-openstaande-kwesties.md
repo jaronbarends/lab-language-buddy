@@ -36,7 +36,8 @@ kwam er een tweede aanvulling bij, met de besluiten over de eenheid van gebruik,
 gesprekslengte, de STT-provider, de check, Jaróns eigen toegang, het ontgrendelen via Safari en de
 afscherming van Convex, en wat één call kan kosten; de lijst "Nog open" verhuisde daarbij van de
 eerste aanvulling naar de tweede. Dezelfde dag zijn die besluiten geboekt in ADR-033 (Elke betaalde
-route controleert en telt de link vóór de leverancier), met een slotalinea onder K14.
+route controleert en telt de link vóór de leverancier), met een slotalinea onder K14. Op
+29-12-2026 kwam er een aanvulling bij over de bestedingslimieten voor Gemini en TTS.
 
 ## Kwesties
 
@@ -55,7 +56,7 @@ route controleert en telt de link vóór de leverancier), met een slotalinea ond
 | K11 | De spraak start pas als de bubbel zijn eindmaat heeft | geparkeerd (JNL-003, K12) |
 | K12 | De denkbubbel wacht ook na een Retry 800ms | geparkeerd (JNL-003, K15) |
 | K13 | De AI-tak in `TurnBubble` is dode code | open (JNL-003, opruiming die bleef liggen) |
-| K14 | Hoe de serverroutes te beschermen (vervolg op ADR-002) | open (gasten besloten in PDR-022, het mechanisme in ADR-033, de schermen voor gasten in PDR-023; geland op 28-12-2026 op de branch guest-access, gereconcilieerd in DFT-013; nog open: het STT-tegoed, de bestedingslimieten, het README-punt) |
+| K14 | Hoe de serverroutes te beschermen (vervolg op ADR-002) | open (gasten besloten in PDR-022, het mechanisme in ADR-033, de schermen voor gasten in PDR-023; geland op 28-12-2026 op de branch guest-access, gereconcilieerd in DFT-013; de bestedingslimieten ingesteld op 29-12-2026; nog open: het STT-tegoed, het README-punt) |
 
 Open betekent dat er niets over is besloten of gedaan; geparkeerd dat het bewust is uitgesteld of
 geaccepteerd; besloten, niet gebouwd dat het besluit er is en de code nog niet. Tussen haakjes
@@ -723,6 +724,55 @@ het bouwplan `docs/grootboek/specs/uitnodigingslinks-en-limieten.md`. Nog open: 
 Gemini-antwoord (een meting in de bouw); of het gratis STT-tegoed van ElevenLabs genoeg is (een
 schatting, niet gemeten: 300 tot 540 beurten per maand voor iedereen samen, bij 30 s per opname);
 het overzicht van de bestedingslimieten voor Gemini en TTS; en het README-punt.
+
+**Aangevuld op 29-12-2026: de bestedingslimieten voor Gemini en TTS.** Uit de sessie over de open
+punten na de gastentoegang. Hoofdboodschap: elke leverancier heeft nu een stop achter de code.
+ADR-033 begrenst wat de app per dag doorlaat; deze stops vangen op wat de code niet tegenhoudt,
+zoals een gelekte vendor-key of een fout in de check.
+
+- **Wat de code per dag doorlaat.** Een grove rekensom voor het slechtste geval: iemand met curl
+  die elke call maximaal maakt (5.000 tekens invoer, 1.024 tokens uitvoer, 1.500 tekens TTS,
+  gesprekken van K beurten), met de getallen uit het bouwplan. Eerder te hoog dan te laag:
+  aangenomen is dat Google de hele gesprekscontext als invoer rekent, zonder korting voor caching.
+  De prijzen komen van de prijspagina's van Google en Azure, gelezen op 29-12-2026.
+
+  | Per dag | Gemini 3.1 flash-lite ($0,25 / $1,50 per 1M tokens in / uit) | TTS Azure ($15 per 1M tekens) |
+  |---|---|---|
+  | `portfolio` (N 100, K 30) | ~$2 | ~$2,25 |
+  | Jaróns link, als zijn cookie lekt (N 200, K 100) | ~$12 | ~$4,50 |
+
+  Normaal gebruik valt ruim binnen de gratis tegoeden: een antwoord is 50 tot 66 tokens en ongeveer
+  250 tekens TTS.
+- **Gemini: wat er stond.** Volgens Jarón: Tier 1 en een spend cap van €5 per maand op het project,
+  ingesteld in AI Studio. Of het account prepay of postpay is en of auto-reload aanstaat, toont die
+  pagina niet. Uit de billing-docs van de Gemini API, gelezen via een samenvatting met citaten: de
+  cap is geen harde stop (de facturering loopt tot ongeveer 10 minuten achter, en Google noemt de
+  functie experimenteel), en daarnaast dwingt Google per tier een maandplafond af op het billing
+  account (Tier 1: $250).
+- **Besluit: de €5 blijft (29-12-2026, Jarón).** Normaal gebruik blijft er ver onder. Maximaal
+  misbruik van de portfoliolink haalt hem in ongeveer 2,5 dagen, en daarna werkt de chat voor
+  niemand tot de eerste van de maand. Het advies was $10; €5 halveert wat een gelekte key kost. Niet
+  nagegaan: of dev en productie dezelfde Gemini-key gebruiken; zo ja, dan telt dev mee voor de €5.
+- **TTS: wat er stond.** Productie gebruikt Azure (`TTS_PROVIDER=azure` in Vercel, volgens Jarón).
+  De key hoorde bij een Foundry-resource (type `AIServices`, swedencentral) op S0, de betaalde
+  prijsklasse: elk teken kost geld en er is geen stop. Google kan voor Cloud Text-to-Speech geen
+  harde stop geven: de officiële lijst van diensten met een spend cap noemt alleen de Gemini API,
+  Vertex AI, Cloud Run en Cloud Run functions. Azure heeft bij Pay-As-You-Go alleen budget-alerts
+  (niet nagelezen). Wel een harde stop is F0, de gratis prijsklasse van een Speech-resource: 0,5M
+  neurale tekens per maand en 20 calls per minuut, daarna antwoordt Azure met 429 tot de reset, en
+  kosten ontstaan nooit. Dat komt uit antwoorden op Microsoft Q&A, een aanwijzing; de officiële docs
+  zijn niet gelezen. Of een Foundry-resource F0 kent, spreken die antwoorden elkaar tegen.
+- **Besluit: een losse Speech-resource op F0 voor productie (29-12-2026, Jarón).** De
+  Foundry-resource blijft voor lokaal werk, zodat dev niet meetelt voor het gratis tegoed van
+  productie; er kan maar één F0 per subscription per regio zijn. Waarom: de app gebruikt alleen
+  Speech, en het is dezelfde ruil als bij ElevenLabs en Gemini: beschikbaarheid opgeven voor een
+  plafond dat hard is. Afgevallen: S0 met een budget-alert (waarschuwt, stopt niets); S0 zoals het
+  was (een gelekte key is onbegrensd). De prijs: is het tegoed op, of komen er meer dan 20 calls per
+  minuut, dan stopt TTS voor iedereen. `/api/tts` maakt van de 429 een 500, zoals bij elke
+  TTS-fout; wat een gebruiker dan ziet, is niet nagekeken. Jarón richtte de resource in, zette de
+  key in Vercel voor Production en testte het op 29-12-2026: een beurt in productie gaf spraak, en
+  de metrics van de nieuwe resource lieten het verbruik zien.
+- **Nog open.** Of het gratis STT-tegoed van ElevenLabs genoeg is, en het README-punt.
 
 Verwant: ADR-002 (De serverroutes hebben geen authenticatie van de aanroeper, voorlopig
 geaccepteerd), PDR-002 (Geen persistentie). Overgenomen uit JNL-001, K7, op 2026-11-09.

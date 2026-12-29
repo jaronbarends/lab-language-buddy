@@ -173,6 +173,12 @@ grens aan de gesprekslengte besloot hij op 22-12-2026, in het spec-gesprek (vers
   tot de reset. Deepgram (Pay As You Go, $200 tegoed, bijladen uit, geen creditcard) raakt dit pas
   als Jarón terugschakelt. De terms van Deepgram beloven geen harde stop (*"we may decline"*), dus
   dat tegoed is een zacht plafond.
+- **Het vangnet bij Gemini en TTS (29-12-2026).** Gemini heeft een spend cap van €5 per maand op
+  het project; de facturering loopt tot ongeveer 10 minuten achter, dus het is geen harde stop. TTS
+  gaat in productie via een losse Azure Speech-resource op F0, de gratis prijsklasse: 0,5M tekens
+  per maand, daarna weigert Azure tot de reset, zonder kosten. Raakt een van beide op, dan stopt die
+  dienst voor iedereen, ook voor Jarón. Lokaal werk gebruikt een andere Azure-resource, op S0. De
+  afweging staat in JNL-004, K14.
 - **Versie 1.1 (2026-12-22).** De herkenning van een bezoeker en het ontwerp van de grens aan de
   gesprekslengte zijn besloten. Wat een gast ziet bij een weigering staat in PDR-023 (Wat een gast
   ziet zonder toegang, boven de limiet of na K beurten). De voorlopige getallen en de technische
@@ -180,9 +186,8 @@ grens aan de gesprekslengte besloot hij op 22-12-2026, in het spec-gesprek (vers
 - **De lengte van het Gemini-antwoord, besloten in de bouw.** `max_output_tokens` is 1024 voor chat
   en evaluatie. De builder mat eerst normale antwoorden: chat 50 tot 66 tokens, evaluatie 5 tot 157.
   Denktokens tellen mee onder de grens, en een te krappe grens kapt de JSON af.
-- **Nog open, in JNL-004, K14.**
-  - Of het gratis STT-tegoed van ElevenLabs genoeg is voor gasten plus Jaróns eigen gebruik.
-  - Het overzicht van de bestedingslimieten voor Gemini en de TTS-provider.
+- **Nog open, in JNL-004, K14:** of het gratis STT-tegoed van ElevenLabs genoeg is voor gasten plus
+  Jaróns eigen gebruik.
 - **Landing.** Geland op de branch `guest-access` (commits `70ff636`, `bae15cf` en `eefb2fc`): de
   route `/i/<code>`, de check in de vier betaalde routes, Convex met de tabellen en de check, en het
   ondertekende gesprekstoken. Jarón testte het op 24 en 28-12-2026, ook op de iPhone. De software-balans

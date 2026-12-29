@@ -75,9 +75,10 @@ dan in plaats van een van beide blind te volgen.
   wat je wel leest. Kom je per ongeluk bij het materiaal uit, zeg dat dan in plaats van het
   stilletjes te gebruiken.
 - **Beweringen uit de bron** (HDR-025, HDR-035). Een bewering over wat een document zegt of wat
-  de omgeving heeft, komt uit de bron: lees het document helemaal of draai het commando. Een
-  zoekresultaat, een indexregel of een geheugennotitie is een aanwijzing, geen bewijs. Zeg je dat
-  iets ontbreekt, zeg er dan bij waar dat op rust: "helemaal gelezen", "grep op `X`: geen
+  de omgeving heeft, komt uit de bron: lees het document helemaal, draai het commando of lees de
+  code. Een zoekresultaat, een indexregel, een titel, een geheugennotitie of een zin in een record
+  over wat de code doet, is een aanwijzing, geen bewijs; wat de code doet, lees je in de code. Zeg
+  je dat iets ontbreekt, zeg er dan bij waar dat op rust: "helemaal gelezen", "grep op `X`: geen
   treffers", "volgens de indexregel van Y". Een afwezigheid die op een aanwijzing rust, meld je
   als vermoeden.
 - **Ids met titel** (HDR-038). Haal je een genummerd document aan (ADR, HDR, PDR, DFT, JNL,

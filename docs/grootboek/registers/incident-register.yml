@@ -132,7 +132,7 @@ patronen:
   - patroon: document-not-fully-read
     titel: "Er wordt een bewering over een document gedaan zonder het volledig te lezen"
     maatregel: HDR-035
-    beoordeeld-tot: 8
+    beoordeeld-tot: 9
     incidenten:
       - datum: 2026-10-27
         wat: "Zei dat de README alleen lint en build noemt, op basis van een zoekopdracht naar npm run die regels mist die met npx beginnen; ook de typecheck stond erin"
@@ -159,7 +159,7 @@ patronen:
         wat: "Bij de heroverweging van HDR-026 aan Jarón gemeld dat vier van de acht DFT's onder dat record iets vonden, afgeleid uit de titels in het DFT-register; het veld bevindingen van DFT-011 staat op 0 (de titel gaat over het moment van de reconciliatie, niet over drift). Het waren er drie. Jarón koos al op basis van het verkeerde getal. Oordeel (Jarón, 2026-12-29): de maatregel hield; HDR-035 gaat over afwezigheidsclaims, en dit viel onder HDR-025"
         bron: "de agent zelf, bij het schrijven van de heroverweging in HDR-026"
       - datum: 2026-12-29
-        wat: "Aan Jarón gemeld, en in K14 van JNL-004 geschreven, dat Convex alleen de tellingen van vandaag bewaart, op basis van een zin in ADR-033 ('verwijdert elke nacht de tellingen van eerdere dagen'); de cron in convex/crons.ts verwijdert alleen visitorUsage, en de tellingen per link blijven staan. Een bewering over de omgeving uit een record in plaats van uit de code. Een uur na het eerste incident onder dit patroon in deze sessie"
+        wat: "Aan Jarón gemeld, en in K14 van JNL-004 geschreven, dat Convex alleen de tellingen van vandaag bewaart, op basis van een zin in ADR-033 ('verwijdert elke nacht de tellingen van eerdere dagen'); de cron in convex/crons.ts verwijdert alleen visitorUsage, en de tellingen per link blijven staan. Een bewering over de omgeving uit een record in plaats van uit de code. Een uur na het eerste incident onder dit patroon in deze sessie. Oordeel (Jarón, 2026-12-29): iets stevigers, HDR-025 versie 1.3 (titels en records over code als aanwijzing, de code als bron)"
         bron: "de agent zelf, bij het lezen van convex/usage.ts voor de README-sectie over uitnodigingslinks"
   - patroon: date-assumed
     titel: "Een datum wordt aangenomen in plaats van van de klok gelezen"

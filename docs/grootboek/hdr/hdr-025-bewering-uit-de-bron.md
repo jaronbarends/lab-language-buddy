@@ -21,8 +21,11 @@ zoekopdracht die niets vindt, bewijst alleen dat het patroon niet trof.
 Een werkafspraak in de root-`CLAUDE.md`, onder Werkafspraken:
 
 > **Beweringen uit de bron** (HDR-025). Een bewering over wat een document zegt of wat de
-> omgeving heeft, komt uit de bron: lees het document helemaal of draai het commando. Een
-> zoekresultaat, een indexregel of een geheugennotitie is een aanwijzing, geen bewijs.
+> omgeving heeft, komt uit de bron: lees het document helemaal, draai het commando of lees de
+> code. Een zoekresultaat, een indexregel, een titel, een geheugennotitie of een zin in een record
+> over wat de code doet, is een aanwijzing, geen bewijs; wat de code doet, lees je in de code.
+
+Zo luidt de afspraak sinds versie 1.3 (2026-12-29); de toevoegingen staan onder Gevolgen.
 
 ## Waarom: drie incidenten
 
@@ -64,6 +67,15 @@ commit, alleen een zin in de chat.
   noemt, niet de uitkomst (K11 van JNL-002). Wat steviger is, staat in HDR-035 (Een
   afwezigheidsclaim noemt waar ze op rust): wie zegt dat iets ontbreekt, zegt erbij waar dat op
   rust. Dat record is nu de `maatregel` van het patroon.
+- **Versie 1.3 (2026-12-29): titels, records over code, en de code als bron.** Drie incidenten in
+  twee dagen waren geen afwezigheidsclaim, maar een bewering uit een samenvatting in plaats van
+  uit de bron. Op 28-12-2026 kwam een kostenregel uit de samenvatting van de sessie. Op 29-12-2026
+  kwam "vier van de acht DFT's vonden iets" uit de titels in het register, terwijl het veld
+  `bevindingen` er drie gaf. Dezelfde dag kwam "Convex bewaart alleen de tellingen van vandaag"
+  uit een zin in ADR-033, terwijl `convex/crons.ts` alleen de tellingen per bezoeker verwijdert.
+  De afspraak noemt daarom ook een titel en een zin in een record over wat de code doet als
+  aanwijzing, en de code als bron. Besloten door Jarón op 29-12-2026, als stevigere maatregel van
+  `document-not-fully-read` na zijn oordeel over het tweede incident van die dag.
 - **Helemaal lezen kost context**, bij een groot document merkbaar. De regel geldt voor een
   bewering over wat het document zegt; een zoekopdracht om de plek te vinden blijft een goede
   eerste stap.

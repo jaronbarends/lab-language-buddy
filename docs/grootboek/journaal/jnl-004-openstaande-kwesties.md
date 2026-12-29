@@ -62,7 +62,7 @@ kreeg die dag een verwijzing ernaar.
 | K12 | De denkbubbel wacht ook na een Retry 800ms | geparkeerd (JNL-003, K15) |
 | K13 | De AI-tak in `TurnBubble` is dode code | open (JNL-003, opruiming die bleef liggen) |
 | K14 | Hoe de serverroutes te beschermen (vervolg op ADR-002) | besloten (gasten in PDR-022, het mechanisme in ADR-033, de schermen voor gasten in PDR-023; geland op 28-12-2026 op de branch guest-access, gereconcilieerd in DFT-013; de vangnetten bij de leveranciers en het README-punt besloten op 29-12-2026) |
-| K15 | Wachten op de microfoon: hoorbaar maken of wegnemen | open (eerste stap besloten in ADR-034; daarna opnieuw meten en kiezen) |
+| K15 | Wachten op de microfoon: hoorbaar maken of wegnemen | open (eerste stap gebouwd in ADR-034: op de iPhone van ~1,65 naar ~1,07 s; de keuze voor de rest staat open) |
 
 Open betekent dat er niets over is besloten of gedaan; geparkeerd dat het bewust is uitgesteld of
 geaccepteerd; besloten, niet gebouwd dat het besluit er is en de code nog niet. Tussen haakjes
@@ -839,14 +839,21 @@ geaccepteerd), PDR-002 (Geen persistentie). Overgenomen uit JNL-001, K7, op 2026
 microfoon luistert (ElevenLabs, gemeten op 29-12-2026). Jarón begint daardoor soms te praten
 voordat de microfoon klaar is, en wil na de tik niet naar het scherm hoeven kijken tot het stipje
 er is. Dat zijn zijn twee redenen. Zijn eerste wens was een geluid op het moment dat de microfoon
-klaar is. ADR-034 (STT verbindt terwijl de microfoon opengaat) brengt het wachten naar schatting
-terug tot 0,8 tot 0,9 s. Ook dan is het lang genoeg om te vroeg te beginnen en om te willen kijken.
-Wat er met de rest gebeurt, staat hier open.
+klaar is. ADR-034 (STT verbindt terwijl de microfoon opengaat) bracht het wachten op de iPhone
+terug tot gemiddeld ~1,07 s (877 tot 1270 ms; de schatting was 0,8 tot 0,9 s). Dat is nog steeds
+lang genoeg om te vroeg te beginnen en om te willen kijken. Wat er met de rest gebeurt, staat hier
+open.
 
 **Wat de bron zegt.** De meting (zes beurten, via ngrok op de dev server; de tabel en de
 voorbehouden staan in `specs/elevenlabs-verbindt-terwijl-de-microfoon-opengaat.md`): microfoon
-~800 ms, token ~520 ms, socket ~290 ms, de rest ~40 ms, en dat liep achter elkaar. Het meetpaneel
-staat op de branch `spike-mic-ready-timing` en gaat niet naar `main`.
+~800 ms, token ~520 ms, socket ~290 ms, de rest ~40 ms, en dat liep achter elkaar. Na ADR-034
+(zelfde opzet): microfoon ~775 ms, het token in dezelfde milliseconde als de microfoon, de socket
+~280 ms daarna. Op de iPhone is het wachten nu dus microfoon plus socket. Waarom het token niet
+eerder wordt afgehandeld, is een hypothese: terwijl iOS de microfoon opzet zonder vraag, verwerkt
+Safari niets anders van de pagina (ADR-034, De uitkomst). Op desktop is de microfoon er na ~70 ms
+en is het wachten token plus socket, 0,6 tot 0,86 s. Het meetpaneel staat op de lokale branches
+`spike-mic-ready-timing` (de oude volgorde) en `measure-parallel-connect` (de nieuwe), en gaat niet
+naar `main`.
 
 **De richtingen (geen besluit).**
 - **Een geluid wanneer de microfoon klaar is.** Het wachten blijft, maar je hoort wanneer het
@@ -863,12 +870,18 @@ staat op de branch `spike-mic-ready-timing` en gaat niet naar `main`.
   variant moet worden bijgewerkt. In K9 staat een microfoonstream vanaf Start als "nooit
   geprobeerd". Openen zodra de AI klaar is, raakt het moment uit ADR-032, en het oranje lampje van
   iOS brandt terwijl je nadenkt, ook bij gasten die nog nergens op tikten. Dit idee kwam van Jarón.
+- **Het token van tevoren ophalen**, bijvoorbeeld zodra de AI uitgesproken is, zodat de socket bij
+  de tik kan openen. Op de iPhone blijft dan naar schatting alleen de microfoon over (~0,8 s), op
+  desktop alleen de socket (~0,3 s). De prijs: elke beurt kost vooraf een token, ook als hij nooit
+  wordt genomen; dat telt mee voor de daglimiet van de link (ADR-033) en gaat af van het gratis
+  tegoed van ElevenLabs. Een token is volgens het commentaar in de tokenroute 15 minuten geldig,
+  dus een oud token moet opnieuw worden opgehaald. Ontstaan uit de meting na ADR-034.
 - **Bufferen** (K6): de audio vanaf het openen van de microfoon bewaren en versturen zodra de
   verbinding er is. Na ADR-034 levert het weinig meer op, tenzij in combinatie met de microfoon
   eerder openen.
 
-**Volgende stap.** Na de oplevering van ADR-034 meet je opnieuw met het meetpaneel, met dezelfde
-runs. Op basis van de echte restwachttijd kiest Jarón dan tussen het geluid en de microfoon eerder
-openen.
+**Volgende stap.** Jarón kiest op basis van de restwachttijd van ~1,07 s tussen het geluid, de
+microfoon eerder openen en het token van tevoren ophalen, of een combinatie. Deepgram volgen
+(ADR-034) is een losse stap.
 
 Verwant: ADR-034, ADR-032, PDR-018, K6, K9. Geschreven op 29-12-2026.

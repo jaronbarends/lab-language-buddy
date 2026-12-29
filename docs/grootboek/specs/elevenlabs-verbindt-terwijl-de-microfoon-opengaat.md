@@ -121,6 +121,19 @@ Op de iPhone en op desktop:
 Niet te testen zonder een codewijziging: een weigering van de tokenroute (de daglimiet) terwijl de
 toestemmingsvraag nog openstaat.
 
+## Uitkomst (29-12-2026)
+
+Gebouwd in `ca9f6ed`, gemeten op de lokale branch `measure-parallel-connect` (`a3e595d`). Alle
+beurten namen op, Cancel tijdens het openen gaf geen fout en het randgeval van 15 s gaf de
+verbindingsfout met een werkende Try again. Weigeren heeft Jarón overgeslagen, omdat het opnieuw
+geven van toestemming in Safari eerder problemen gaf.
+
+Op de iPhone ging het wachten van ~1,65 s naar **~1,07 s** (877 tot 1270 ms), niet naar de
+geschatte 0,8 tot 0,9 s. Het token werd telkens in dezelfde milliseconde als de microfoon
+afgehandeld, dus de socket opende nog steeds daarna. De hypothese daarover staat in ADR-034 (De
+uitkomst). Op desktop: 0,6 tot 0,86 s, vooral token en socket. Wat er nog te winnen valt (het token
+van tevoren ophalen) staat in K15.
+
 ## Bronnen
 
 **Het denkwerk**

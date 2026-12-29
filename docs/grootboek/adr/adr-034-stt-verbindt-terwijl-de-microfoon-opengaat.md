@@ -1,8 +1,8 @@
 # ADR-034: STT verbindt terwijl de microfoon opengaat
 
-- **Status:** accepted
+- **Status:** implemented
 - **Date:** 2026-12-29
-- **Implementation:** 0
+- **Implementation:** 100
 - **Type:** Architecture Decision Record (WHAT do we build)
 
 ## Besluit
@@ -32,6 +32,19 @@ niet meer vastligt.
 de socket hebben de microfoon niet nodig. Tegelijk is het ~800 ms tegenover ~810 ms, dus naar
 schatting 0,8 tot 0,9 s in totaal. De cijfers en voorbehouden staan in de spec
 (`specs/elevenlabs-verbindt-terwijl-de-microfoon-opengaat.md`).
+
+**De uitkomst** (29-12-2026, dezelfde opzet, zes beurten zonder toestemmingsvraag): op de iPhone
+877 tot 1270 ms, gemiddeld ~1,07 s, tegen ~1,65 s ervoor. Dat is minder dan de schatting. In alle
+zeven beurten zonder toestemmingsvraag kwam het token binnen in dezelfde milliseconde als de
+microfoon (0 tot 1 ms erna), zodat de socket nog steeds na de microfoon opende: het wachten is op
+de iPhone microfoon plus socket. In de beurt mét toestemmingsvraag kwamen het token (617 ms) en de
+socket (979 ms) ruim vóór de microfoon (2379 ms), en een tik op Cancel tijdens het openen werd pas
+3 ms na de microfoon verwerkt. Hypothese, niet aangetoond: terwijl iOS de microfoon opzet zonder
+vraag, verwerkt Safari niets anders van de pagina; het token komt op tijd binnen, maar wordt pas
+daarna afgehandeld. Op desktop is de microfoon er na ~70 ms en duurt het wachten 0,6 tot 0,86 s,
+vooral token en socket; een meting van vóór de wijziging is er op desktop niet. Functioneel
+getest door Jarón: opnemen na een uitgesproken AI, na afkappen en bij de opening, Cancel tijdens
+het openen, en het randgeval van 15 s. Weigeren is niet getest.
 
 **Het randgeval, geaccepteerd.** ElevenLabs sluit een socket die 15 s geen audio krijgt, en dat is
 niet in te stellen. Blijft de toestemmingsvraag van iOS langer open, dan volgt de bestaande
@@ -65,5 +78,5 @@ microfoon op "Vraag". Een reconnect om het af te vangen kost meer dan het opleve
 - **Deepgram** verbindt anders dan ElevenLabs tot hij volgt.
 - **Landing:** de rij STT-registry en -providers in `docs/grootboek/software-architectuur.md`, bij
   de oplevering, met akkoord van Jarón (communicatieplicht).
-- **De rest van het wachten** (een geluid wanneer de microfoon klaar is, of de microfoon eerder
-  openen) is K15. Na de oplevering wordt opnieuw gemeten.
+- **De rest van het wachten** (een geluid wanneer de microfoon klaar is, de microfoon eerder
+  openen, of het token van tevoren ophalen zodat de socket bij de tik kan openen) is K15.

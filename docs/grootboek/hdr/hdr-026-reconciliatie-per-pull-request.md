@@ -93,11 +93,23 @@ balans niet meenam (HDR-003). De keuze rust dus op de reden van Jarón, niet op 
   DFT-010. Blijken ze vooral "geen verschil" te zijn en voelt het als administratie, dan is de
   variant "alleen bij gedragswijziging" het volgende te wegen. Een drempel die alleen bij
   "knelt" vuurt, vuurt niet als niemand het meldt; vandaar het vaste getal.
+- **Heroverwogen op 29-12-2026 (Jarón): de regel blijft.** De heroverweging kwam pas na DFT-013,
+  dus ze weegt de acht DFT's onder dit record. Volgens hun veld `bevindingen` in het register
+  vonden er drie drift: DFT-010 (twee), DFT-012 (één) en DFT-013 (vijf). DFT-006 tot en met
+  DFT-009 en DFT-011 vonden niets. De variant "alleen bij gedragswijziging" had er twee
+  overgeslagen, DFT-009 (een refactor) en DFT-011 (alleen commentaar), allebei zonder bevinding;
+  hij bespaart dus weinig, en vraagt een oordeel dat `docs:drift` niet kan toetsen. Of het als
+  administratie voelt, woog Jarón zelf. De kosten zijn één keer gemeten, bij DFT-006: 2% van de
+  sessielimiet en 2 minuten van Jarón. Bij DFT-007 en DFT-008 liep er een andere sessie in
+  dezelfde limiet, en bij DFT-009 en DFT-010 wilde Jarón zonder meting doorwerken. Jarón koos op
+  basis van "vier van de acht"; het juiste getal, drie, kwam daarna en verandert het advies niet.
 - **Tijdelijke kostenmeting tot en met DFT-010.** Bij die heroverweging horen de gemeten kosten
   van een reconciliatie. `docs/grootboek/CLAUDE.md` bevat daarvoor een tijdelijk blok naast de
   werkregel: Jarón noteert `/usage` voor en na, en de agent zet het resultaat als één regel
   (`Kosten: <x>% sessielimiet, <y> min van Jarón`) in de DFT. Na DFT-010 vervalt het blok. De
-  meting staat bewust niet in de DFT-schrijfgids van de grootboek-skill: één plek is genoeg.
+  meting staat bewust niet in de DFT-schrijfgids van de grootboek-skill: één plek is genoeg. Het
+  blok bleef na DFT-010 staan, wat op 28-12-2026 tot een incident leidde, en is op 29-12-2026
+  weggehaald.
 - **`docs/grootboek/CLAUDE.md` is een leidend document.** De werkregel daarin, en het tijdelijke
   meetblok ernaast, zijn aan Jarón getoond en gecontroleerd (communicatieplicht).
 

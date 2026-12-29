@@ -47,15 +47,6 @@ nummer.
   pull request, ook als alleen commentaar veranderde (HDR-026). De hook `guard-reconciliatie-pr`
   houdt `gh pr create` vanuit Claude Code tegen zolang er geen nieuwe DFT bij zit (HDR-030)
 
-**Tijdelijk, tot en met DFT-010: wat kost een reconciliatie?** (HDR-026)
-
-- Meld het vlak voordat je aan de reconciliatie begint en wacht op Jaróns go. Jarón noteert dan
-  `/usage`.
-- Meld het opnieuw als de DFT en eventuele documentaanpassingen klaar zijn.
-- Zet wat Jarón opgeeft als één regel in de DFT:
-  `Kosten: <x>% sessielimiet, <y> min van Jarón`.
-- Na DFT-010 volgt de heroverweging uit HDR-026; haal dit blok dan weg.
-
 ## Communicatieplicht
 
 Zie de root-`CLAUDE.md`: daar staat de lijst met leidende documenten en de regel.

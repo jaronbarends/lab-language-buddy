@@ -131,7 +131,10 @@ noemt, is een eigen beslispunt.
    alleen documenten met een werkgebied volgt. De commit die deze DFT boekt, raakt behalve `docs/`
    en de README alleen de twee `CLAUDE.md`'s onder `src/`, en dat is documentatie, geen code.
 8. **Niet in deze pull request:** het verlopen kostenblok weghalen (met Jaróns akkoord), en of
-   `docs/code-architectuur.md` een werkgebied krijgt. Beide liggen bij Jarón.
+   `docs/code-architectuur.md` een werkgebied krijgt. Beide liggen bij Jarón. **Opgevolgd op
+   29-12-2026 (Jarón):** het kostenblok is weg, na de heroverweging van HDR-026. En
+   `docs/code-architectuur.md` krijgt geen werkgebied, maar noemt geen gemeten feiten meer (§ 2.2,
+   § 2.4, § 2.6), met de reden in § 3.
 
 Verwant: ADR-033 (Elke betaalde route controleert en telt de link vóór de leverancier)
 Verwant: PDR-022 (Gasten gebruiken de app zonder account, via uitnodigingslinks)

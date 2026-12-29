@@ -58,8 +58,8 @@ te openen en het verband daartussen te reconstrueren — meer context verbruikt,
 De vraag is nooit "is dit bestand te groot?" maar "hoort alles erin om dezelfde reden bij
 elkaar?" Zo ja, dan mag het groot zijn.
 
-*Praktijkvoorbeeld:* `session-reducer.ts` (588 regels, het grootste bestand in `src/`) is één
-state machine met één reducer. `src/lib/CLAUDE.md` zegt al waarom: een nieuwe state breidt de
+*Praktijkvoorbeeld:* `session-reducer.ts` is een groot bestand, maar het is één state machine met
+één reducer. `src/lib/CLAUDE.md` zegt al waarom: een nieuwe state breidt de
 discriminated union uit en wordt niet als losse vlag ergens anders aangebouwd. De reducer splitsen
 per beurtstatus zou één beslissing verspreiden over bestanden die allemaal samen gelezen moeten
 worden om één transitie te begrijpen.
@@ -83,10 +83,9 @@ aanroepen, de response vormen. Hij blijft klein door constructie en niet door re
 handler vertakkende bedrijfslogica gaat opbouwen in plaats van te delegeren, is dat de naad (2.1)
 om op te splitsen.
 
-*Huidige stand:* elke route handler in `src/app/` is hooguit 37 regels. De langste is die van
-`/api/chat`: hij leest de body, roept de toegangscheck aan, vraagt Gemini om een antwoord en maakt
-het volgende gesprekstoken, en vertakt zelf niet verder dan twee early returns en een `catch`.
-Houd het zo door logica eruit te halen, niet door de eigen duidelijkheid van de handler weg te
+*Praktijkvoorbeeld:* de handler van `/api/chat` leest de body, roept de toegangscheck aan, vraagt
+Gemini om een antwoord en maakt het volgende gesprekstoken. Zelf vertakt hij alleen om een
+weigering of een fout terug te geven. Houd het zo door logica eruit te halen, niet door de eigen duidelijkheid van de handler weg te
 knippen.
 
 ### 2.5 Regel van drie voor extractie
@@ -126,8 +125,8 @@ Geen `index.ts` die alleen alles uit een map opnieuw exporteert. Importeer recht
 module die definieert wat je nodig hebt.
 
 Een registrymodule (2.3) is geen barrel: ze neemt één beslissing (welke implementatie) en
-exporteert het resultaat van die beslissing, niet alles eronder. Er zijn op dit moment geen
-barrel files in `src/` — houd dat zo terwijl de codebase groeit.
+exporteert het resultaat van die beslissing, niet alles eronder. Houd `src/` vrij van barrel
+files terwijl de codebase groeit.
 
 ## 3. Hoe dit document evolueert
 
@@ -138,6 +137,9 @@ barrel files in `src/` — houd dat zo terwijl de codebase groeit.
   document blijft principes; het register blijft beslissingen.
 - Als een regel niet meer past bij hoe de codebase werkelijk werkt, zeg dat dan en verander de
   regel — dit document beschrijft wat waar is, niet wat ooit de bedoeling was.
+- Dit document noemt geen gemeten feiten over de code, zoals een aantal regels of "het grootste
+  bestand". Het heeft geen werkgebied, dus het driftsignaal ziet niet wanneer zo'n feit veroudert
+  (DFT-013). Praktijkvoorbeelden staan er met naam, zonder maat.
 
 ## 4. De refactor loop (REQ-AH-13)
 

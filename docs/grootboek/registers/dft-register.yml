@@ -242,5 +242,5 @@ dfts:
     documenten:
       - docs/grootboek/software-architectuur.md
       - src/lib/CLAUDE.md
-    getoetst-tegen: e0d64ae
+    getoetst-tegen: 1ba4342
     bestand: dft-017-reconciliatie-na-pdr-025.md

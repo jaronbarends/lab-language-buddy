@@ -139,6 +139,20 @@ moet zijn "omdat het in de prompt terechtkomt", maar de spec vervalt, en PDR-025
 op `begrensd`: geen treffers). Wordt dat veld gebouwd, dan hoort § 9 het te dekken. Nu is er niets
 te begrenzen.
 
+**Na de merge van `main` (`1ba4342`).** Terwijl deze branch liep, mergede PR #83 het geluid als de
+microfoon klaar is (PDR-024, Een geluid als de microfoon klaar is), met een eigen reconciliatie:
+DFT-016 (Reconciliatie na PDR-024 — een hook die niets dispatcht, en geluid in de huisstijl),
+getoetst tegen `7d31f90`. Daarom zijn de PDR van deze branch van PDR-024 naar PDR-025 en deze DFT
+van DFT-016 naar DFT-017 hernummerd (HDR-007, Mechanisch hernummeren); de DFT met de hand, omdat
+beide branches dezelfde bestandsnaam hadden gekozen. Daarna is `main` in de branch gemerged. Het
+driftsignaal kiest één basis, de nieuwste, en zag de commits van PR #83 daarna als niet
+gereconcilieerd. Inhoudelijk is het gedekt: DFT-016 reconcilieerde die wijziging, en de
+samengevoegde balans bevat alle landingen (§ 8 voor ADR-035, § 3 en § 4 voor PDR-024, § 3 voor
+PDR-025, en in de notitie alle regels van 29-12-2026). In de merge botste alleen die notitieregel;
+de rijen van beide branches in § 3 kwamen er zonder conflict in. `main` raakte `src/lib/CLAUDE.md`
+niet. Deze DFT is daarom getoetst tegen de merge-commit, die de code van beide reconciliaties
+bevat.
+
 ## Patroon
 
 Geen. Prompttekst verandert de balans niet (DFT-007, DFT-015), en dat geldt hier ook voor de
@@ -159,7 +173,7 @@ geval is geen patroon.
 3. **§ 9 blijft ongewijzigd.** De kanttekening geldt pas als het veld voor recente onderwerpen
    komt.
 4. **Deze DFT is `resolved`**, met beide documenten onder `documenten` en
-   `getoetst-tegen: e0d64ae`. De landing raakt alleen leidende documenten, die buiten elk
+   `getoetst-tegen: 1ba4342`, de merge-commit (zie hierboven). De landing raakt alleen leidende documenten, die buiten elk
    werkgebied vallen, dus het signaal is daarna voor beide stil.
 5. **Geen kostenregel.** Het tijdelijke kostenblok liep tot en met DFT-010 (Reconciliatie na
    ADR-032 — het besluit was nog niet geland).

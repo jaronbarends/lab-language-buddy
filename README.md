@@ -25,13 +25,16 @@ over, and that app is no longer a source for this one (see PDR-001).
   accounts, no stored conversations.
 - **What:** a spoken-conversation practice app: a live conversation with an AI persona
   in the language and CEFR level you pick, and a short correction of every turn you speak.
-- **For whom:** for its builder, as a daily tool for practising a language, and for guests
+- **For whom:** for its builder, as a tool for practising a language, and for guests
   with an invitation link, such as visitors of the builder's portfolio. Each link has its own
   daily limits (ADR-033).
 - **Ambition:** a working app reliable enough for daily use, on an iPhone first, and an
   experiment in having an AI agent write the code. Guests now get in without an account,
-  through invitation links (PDR-022). Whether that makes this codebase the base or calls for a
-  refactor, and how far to raise the bar (environment separation, CI), is still open.
+  through invitation links (PDR-022). This codebase stays the base: guest access fitted in as an
+  addition, without restructuring, and that is worth revisiting when a change no longer does. The
+  bar stays where it is for now: checks run on every pull request (HDR-003), development and
+  production have separate Convex deployments, and there is no staging. A test suite for `src/`
+  is the next step up (JNL-004, K1).
 
 ## Stack and fixed constraints
 

@@ -42,7 +42,7 @@ eis.
 
 # Wat dit is
 
-Een persoonlijk leerproject, dat de bouwer ook dagelijks gebruikt, om gesproken gesprekken in een
+Een persoonlijk leerproject, dat de bouwer zelf ook gebruikt, om gesproken gesprekken in een
 vreemde taal te oefenen met een AI-persona. Details en ambitie: de sectie "Who it is for" in
 `README.md`.
 

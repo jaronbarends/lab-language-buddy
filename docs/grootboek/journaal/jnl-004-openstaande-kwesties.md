@@ -37,7 +37,8 @@ gesprekslengte, de STT-provider, de check, Jaróns eigen toegang, het ontgrendel
 afscherming van Convex, en wat één call kan kosten; de lijst "Nog open" verhuisde daarbij van de
 eerste aanvulling naar de tweede. Dezelfde dag zijn die besluiten geboekt in ADR-033 (Elke betaalde
 route controleert en telt de link vóór de leverancier), met een slotalinea onder K14. Op
-29-12-2026 kwam er een aanvulling bij over de bestedingslimieten voor Gemini en TTS.
+29-12-2026 kwam er een aanvulling bij over de vangnetten bij de leveranciers en het README-punt,
+waarmee K14 besloten is; K1 kreeg die dag een gedateerde regel.
 
 ## Kwesties
 
@@ -56,7 +57,7 @@ route controleert en telt de link vóór de leverancier), met een slotalinea ond
 | K11 | De spraak start pas als de bubbel zijn eindmaat heeft | geparkeerd (JNL-003, K12) |
 | K12 | De denkbubbel wacht ook na een Retry 800ms | geparkeerd (JNL-003, K15) |
 | K13 | De AI-tak in `TurnBubble` is dode code | open (JNL-003, opruiming die bleef liggen) |
-| K14 | Hoe de serverroutes te beschermen (vervolg op ADR-002) | open (gasten besloten in PDR-022, het mechanisme in ADR-033, de schermen voor gasten in PDR-023; geland op 28-12-2026 op de branch guest-access, gereconcilieerd in DFT-013; de bestedingslimieten ingesteld en het gratis STT-plan voorlopig behouden op 29-12-2026; nog open: het README-punt) |
+| K14 | Hoe de serverroutes te beschermen (vervolg op ADR-002) | besloten (gasten in PDR-022, het mechanisme in ADR-033, de schermen voor gasten in PDR-023; geland op 28-12-2026 op de branch guest-access, gereconcilieerd in DFT-013; de vangnetten bij de leveranciers en het README-punt besloten op 29-12-2026) |
 
 Open betekent dat er niets over is besloten of gedaan; geparkeerd dat het bewust is uitgesteld of
 geaccepteerd; besloten, niet gebouwd dat het besluit er is en de code nog niet. Tussen haakjes
@@ -91,6 +92,11 @@ een tool) staan in dat record.
 **Niet besloten.** Of `src/` een suite krijgt, welke runner, en wat er getest wordt. De richting
 uit het plan (Vitest, `word-timing.ts`, de reducer, `askGemini`) is niet aan de huidige code
 getoetst.
+
+**Op de lijst gezet op 29-12-2026 (Jarón).** Bij het README-punt van K14 bleek een testsuite voor
+`src/` het grootste stuk van "de lat hoger leggen". K1 wordt een eigen punt na de ronde over de
+open punten na de gastentoegang, met een eigen spec-gesprek. Tot daar een besluit valt, geldt
+HDR-017.
 
 Verwant: HDR-017 (Geen testsuite, behalve scripts die documenten herschrijven), HDR-028
 (Mutatietests bij het risky-regime zijn geparkeerd tot `src/` een testsuite heeft)
@@ -725,10 +731,11 @@ Gemini-antwoord (een meting in de bouw); of het gratis STT-tegoed van ElevenLabs
 schatting, niet gemeten: 300 tot 540 beurten per maand voor iedereen samen, bij 30 s per opname);
 het overzicht van de bestedingslimieten voor Gemini en TTS; en het README-punt.
 
-**Aangevuld op 29-12-2026: de bestedingslimieten voor Gemini en TTS.** Uit de sessie over de open
-punten na de gastentoegang. Hoofdboodschap: elke leverancier heeft nu een stop achter de code.
-ADR-033 begrenst wat de app per dag doorlaat; deze stops vangen op wat de code niet tegenhoudt,
-zoals een gelekte vendor-key of een fout in de check.
+**Aangevuld op 29-12-2026: de vangnetten bij de leveranciers en het README-punt.** Uit de sessie
+over de open punten na de gastentoegang. Hoofdboodschap: elke leverancier heeft nu een stop achter
+de code, en de lat blijft waar hij ligt, met een testsuite voor `src/` als volgende stap (K1).
+ADR-033 begrenst wat de app per dag doorlaat; de stops bij de leveranciers vangen op wat de code
+niet tegenhoudt, zoals een gelekte vendor-key of een fout in de check. Daarmee is K14 besloten.
 
 - **Wat de code per dag doorlaat.** Een grove rekensom voor het slechtste geval: iemand met curl
   die elke call maximaal maakt (5.000 tekens invoer, 1.024 tokens uitvoer, 1.500 tekens TTS,
@@ -787,7 +794,31 @@ zoals een gelekte vendor-key of een fout in de check.
   Afgevallen: Starter voor $6 per maand, met 27 uur realtime STT volgens de tabel (het advies);
   eerst een week meten. De prijs: raakt het tegoed op, dan stopt STT voor iedereen tot de reset,
   ook als er die dag een gast langskomt.
-- **Nog open.** Het README-punt.
+- **Besluit: deze codebase blijft de basis (29-12-2026, Jarón).** De README stelde in oktober dat
+  bij het openstellen beslist moest worden of deze codebase de basis blijft of eerst wordt
+  omgebouwd. De gastentoegang paste erin als toevoeging, in één pull request (#80), zonder
+  bestaande structuur te veranderen. Ook accounts met eigen instellingen zouden vooral iets erbij
+  zijn: een auth-laag, een tabel in Convex, en de check per gebruiker in plaats van per link.
+  Opgeslagen gesprekken zijn groter (een datamodel, de AVG, hervatten in de reducer en de koppeling
+  met Google), maar ook vooral een toevoeging. Opnieuw bekijken: als een wijziging niet meer als
+  toevoeging past. Afgevallen: eerst refactoren (er was geen concrete reden); open laten. Er is
+  hiervoor geen volledige review van de codekwaliteit gedaan.
+- **Besluit: de omgevingsscheiding blijft zoals ze is (29-12-2026, Jarón).** Convex en Azure zijn
+  gescheiden tussen dev en productie. Geaccepteerd: lokale STT-tests gaan af van hetzelfde gratis
+  tegoed van ElevenLabs als dat van gasten, want het tegoed hoort bij het account; en er is geen
+  staging, dus een merge in `main` gaat meteen naar productie en een fout in de configuratie blijkt
+  pas daar. Afgevallen: lokaal Deepgram voor gewoon werk (dev test dan meestal een andere STT dan
+  productie, terwijl STT op Safari het kwetsbare deel is; dit is de eerste stap als het tegoed krap
+  wordt); staging met eigen keys en een eigen Convex-deployment voor previews (het meeste werk,
+  voor fouten in de configuratie die zelden voorkomen).
+- **Besluit: CI blijft zoals ze is, en K1 komt op de lijst (29-12-2026, Jarón).** De checks van
+  HDR-003 (De checks van de repo draaien op pull requests naar `main`) draaien op elke PR, en Jarón
+  merget op groen; `main` wordt niet beschermd. Afgevallen: verplichte checks via
+  branchbescherming (een beheerder kan die omzeilen, en de agent pusht met Jaróns rechten, dus het
+  houdt vooral een vergissing bij het mergen tegen). Het grootste gat is dat er geen tests van
+  `src/` zijn: regressies in gedrag ziet pas wie ze tegenkomt, en in een openbare repo die op het
+  portfolio staat, is het ontbreken ervan zichtbaar. Dat wordt een eigen punt na deze ronde, als
+  K1, met een eigen spec-gesprek.
 
 Verwant: ADR-002 (De serverroutes hebben geen authenticatie van de aanroeper, voorlopig
 geaccepteerd), PDR-002 (Geen persistentie). Overgenomen uit JNL-001, K7, op 2026-11-09.

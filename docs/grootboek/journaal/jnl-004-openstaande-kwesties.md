@@ -56,7 +56,7 @@ route controleert en telt de link vóór de leverancier), met een slotalinea ond
 | K11 | De spraak start pas als de bubbel zijn eindmaat heeft | geparkeerd (JNL-003, K12) |
 | K12 | De denkbubbel wacht ook na een Retry 800ms | geparkeerd (JNL-003, K15) |
 | K13 | De AI-tak in `TurnBubble` is dode code | open (JNL-003, opruiming die bleef liggen) |
-| K14 | Hoe de serverroutes te beschermen (vervolg op ADR-002) | open (gasten besloten in PDR-022, het mechanisme in ADR-033, de schermen voor gasten in PDR-023; geland op 28-12-2026 op de branch guest-access, gereconcilieerd in DFT-013; de bestedingslimieten ingesteld op 29-12-2026; nog open: het STT-tegoed, het README-punt) |
+| K14 | Hoe de serverroutes te beschermen (vervolg op ADR-002) | open (gasten besloten in PDR-022, het mechanisme in ADR-033, de schermen voor gasten in PDR-023; geland op 28-12-2026 op de branch guest-access, gereconcilieerd in DFT-013; de bestedingslimieten ingesteld en het gratis STT-plan voorlopig behouden op 29-12-2026; nog open: het README-punt) |
 
 Open betekent dat er niets over is besloten of gedaan; geparkeerd dat het bewust is uitgesteld of
 geaccepteerd; besloten, niet gebouwd dat het besluit er is en de code nog niet. Tussen haakjes
@@ -772,7 +772,22 @@ zoals een gelekte vendor-key of een fout in de check.
   TTS-fout; wat een gebruiker dan ziet, is niet nagekeken. Jarón richtte de resource in, zette de
   key in Vercel voor Production en testte het op 29-12-2026: een beurt in productie gaf spraak, en
   de metrics van de nieuwe resource lieten het verbruik zien.
-- **Nog open.** Of het gratis STT-tegoed van ElevenLabs genoeg is, en het README-punt.
+- **Het STT-tegoed van ElevenLabs: wat er bekend is.** Het gratis plan geeft 10.000 credits per
+  periode. Hoeveel realtime STT dat is, daarover spreekt de prijspagina zichzelf tegen: 2,5 uur
+  volgens de FAQ, 4,5 uur volgens de tabel. Afgerekend wordt per seconde; of dat de audio is of de
+  open sessie, zegt de pagina niet. Gemeten door Jarón: 417 credits op 28-12-2026 voor 10 tot 20
+  beurten, dus 21 tot 42 credits per beurt. Dat is één dag, waarop hij ook productie testte na de
+  merge. Het hele tegoed is daarmee 240 tot 480 beurten per maand, voor Jarón, gasten en lokaal
+  werk samen, als dev dezelfde key gebruikt. Misbruik van de portfoliolink (100 tokens per dag van
+  hooguit 120 s) kan het in één dag opmaken. Het verbruik is te volgen in het dashboard van
+  ElevenLabs; Convex bewaart alleen de tellingen van vandaag.
+- **Besluit: het gratis plan blijft, voorlopig (29-12-2026, Jarón).** Jarón gebruikt de app zelf
+  niet dagelijks en verwacht dat het tegoed volstaat. Dat wijkt af van "a daily tool" in de README
+  en "dagelijks gebruikt" in de root-`CLAUDE.md`; dat komt aan de orde bij het README-punt.
+  Afgevallen: Starter voor $6 per maand, met 27 uur realtime STT volgens de tabel (het advies);
+  eerst een week meten. De prijs: raakt het tegoed op, dan stopt STT voor iedereen tot de reset,
+  ook als er die dag een gast langskomt.
+- **Nog open.** Het README-punt.
 
 Verwant: ADR-002 (De serverroutes hebben geen authenticatie van de aanroeper, voorlopig
 geaccepteerd), PDR-002 (Geen persistentie). Overgenomen uit JNL-001, K7, op 2026-11-09.

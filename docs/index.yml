@@ -411,6 +411,9 @@ documents:
   - path: docs/grootboek/dft/dft-015-reconciliatie-na-adr-035.md
     what: Driftrapport; reconciliatie na ADR-035 (de corrector op Helium met weinig denken) en de registerregel van ADR-008 — geen drift in de balans of src/lib/CLAUDE.md; § 8 van de balans was al bijgewerkt met akkoord van Jarón; de keten van een Helium-correctie op een flash-lite-interaction is na de reconciliatie gemeten.
     read_when: je het model of het denkniveau van een Gemini-call verandert, of een promptregel van de corrector toevoegt; je wilt zien hoe een modelwissel gereconcilieerd is.
+  - path: docs/grootboek/dft/dft-016-reconciliatie-na-pdr-024.md
+    what: Driftrapport; reconciliatie na PDR-024 (de AI opent met een willekeurig onderwerp uit een vaste lijst) — geen drift in de balans of src/lib/CLAUDE.md; de openingsonderwerpen en de plek van het onderwerp (input van de openingscall, niet de system instruction) landen in § 3 van de balans, met akkoord van Jarón.
+    read_when: je de opening van een gesprek, de input van de openingscall of de onderwerpenlijst verandert; je een waarde van de server in de input van een Gemini-call zet.
   - path: docs/grootboek/registers
     what: YAML-registers (adr, hdr, pdr, dft, jnl) — de goedkope index van het grootboek; lees ze voordat je een record opent.
     read_when: je een beslissing, de status ervan of een open driftrapport in het grootboek zoekt.

@@ -27,6 +27,18 @@ Regels in de prompt van de corrector:
   De corrector noemt hem niet, en was het de enige fout, dan is de correctie `null`. Is de tweede
   poging nog steeds fout, dan telt ze als een gewone fout; krijgt ze de feedback, dan gaat die over
   de tweede poging, niet over de eerste.
+- Register: de maatstaf is informele standaardtaal. Wat een moedertaalspreker in een ontspannen
+  gesprek zegt zonder dat het als fout geldt, krijgt geen feedback: losse of doorlopende zinnen,
+  weglatingen, herhaling, haperen, informele maar standaard woorden en een woordvolgorde die in
+  spreektaal gewoon is. Waar een zin eindigt, bepaalt de speech-to-text. Een fout die ook in
+  spreektaal fout is, krijgt wel feedback, net als een niet-standaardvorm die veel gehoord wordt
+  maar als fout geldt (in het Nederlands bijvoorbeeld "hun hebben"). Een suggestie is wat een
+  moedertaalspreker in hetzelfde gesprek zou zeggen, geen formelere versie.
+
+De registerregel staat in een eigen sectie, `## Register`, vóór `## Task`. De tekst is taalneutraal
+en heeft geen voorbeelden in één taal. Er is geen instelling voor formeel of informeel. Komt die er
+later, dan verandert alleen deze sectie, en dan waarschijnlijk ook de "Speak informally and warmly"
+van de chatpartner.
 
 De corrector-call verpakt het bericht in `<message>`-tags met een instructie van één regel
 ("geef alleen feedback op dit bericht"), en de prompt verwijst naar die tags.
@@ -68,6 +80,16 @@ Het Gemini-schema bewaakt alleen de vorm; de inhoudsregels staan in de prompt, z
   graag toch iets zoekt (JNL-005, Metingen van de corrector, K1: het spellingverbod houdt niet
   stand). Over de zelfcorrectie zelf zegt de corrector niets, ook geen compliment, in lijn met "Do
   not offer praise".
+- Register: Jarón kreeg correcties volgens de schrijfnorm op wat in spreektaal gewoon is: "alle
+  twee" werd "allebei", "recent" werd "onlangs", en twee zinnen moesten één worden. Dat was K5 in
+  JNL-005 (Metingen van de corrector). De prompt gaf geen maatstaf voor register; "natuurlijk" had
+  geen ijkpunt, en het model viel terug op de schrijfnorm. De punt vóór "Waarbij" in een van zijn
+  voorbeelden had de speech-to-text gezet, niet hij; daarom zegt de regel waar een zin eindigt. De
+  grens (informele standaardtaal, "hun hebben" blijft een correctie) is Jaróns keuze: als leerder wil
+  je natuurlijk klinken zonder fout te klinken. Afgewezen: alles goed rekenen wat moedertaalsprekers
+  veel zeggen, en een correctie met de nuance dat een vorm in spreektaal veel voorkomt (kan later).
+  Een instelling voor formeel of informeel is overwogen en niet gebouwd: zolang er één niveau is, heeft
+  ze geen tweede waarde.
 
 ## Voorgeschiedenis
 
@@ -97,6 +119,17 @@ een correctie op die andere fout geven. Een herstel dat nog fout is moest een co
 tweede poging geven, en een gewone fout zonder herstel een gewone correctie. Volgens Jarón gaf elk
 geval wat verwacht werd; het aantal runs per geval is niet vastgelegd.
 
+Op 29-12-2026 (versie 1.3) kwam de registerregel erbij, als eigen sectie vóór de Task-sectie.
+Daarvoor had de corrector geen maatstaf voor register. Jarón verzamelde zeven correcties waar hij
+het niet mee eens was en koos de grens. De tekst van de regel schreef de agent, en Jarón keurde
+hem zonder wijziging goed; dat er geen Nederlandse voorbeelden in staan en dat de regel een eigen
+sectie is, kwam ook van de agent.
+Gemeten op 29-12-2026 met negen zinnen, drie runs elk (JNL-005): op `gemini-3.1-flash-lite` daalden
+de onterechte correcties op de zeven goede zinnen van 14 naar 12 van de 21, zodat de regel daar
+nauwelijks hielp. Dat leidde tot de modelwissel van de corrector in ADR-035 (De corrector draait op
+Helium met weinig denken). Op de gebouwde code, Helium met de regel, waren 12 van de 21 onterecht,
+nu van het type "kan natuurlijker", en waren beide controlezinnen 3 van 3 goed.
+
 ## Gevolgen
 
 - De mock-evaluatieroute kiest zijn correctie uit een som van de tekens van de invoer, zodat
@@ -120,5 +153,15 @@ geval wat verwacht werd; het aantal runs per geval is niet vastgelegd.
   corrections. Great!". Dat is Jaróns bewuste keuze: de gebruiker heeft de fout zelf al hersteld,
   ook al staat de eerste poging nog in het transcript. Het verbod op lof in de prompt gaat over wat
   de corrector zegt, niet over die melding van de app.
-- Zie ook ADR-007 (Evaluatie per beurt, in een eigen call), PDR-005 (Hoe de correctie eruitziet) en
-  PDR-006 (Antwoord pas na de correctie).
+- De Task-regel "vocabulary that could be more natural or precise" bleef bij versie 1.3 bewust
+  ongewijzigd: één wijziging per meting. Wat na de registerregel op Helium overbleef ("gesprekken
+  voeren" in plaats van "conversaties hebben", "kort geleden" in plaats van "recent") is precies wat
+  die regel vraagt. Ze is de volgende verdachte (JNL-005, K6).
+- De zelfcorrectieregel hield op `gemini-3.1-flash-lite` niet in de meting van 29-12-2026: bij een
+  zin met een zelf herstelde fout en daarna een echte fout gaf de corrector 3 van 3 keer (zonder
+  registerregel) en 2 van 3 keer (met) feedback op de herstelde poging. Op `gemini-helium` 0 van 3,
+  met en zonder `thinking_level: "low"`. Opgelost is het alleen voor zover het model het oplost;
+  de regel is niet veranderd.
+- Zie ook ADR-007 (Evaluatie per beurt, in een eigen call), PDR-005 (Hoe de correctie eruitziet),
+  PDR-006 (Antwoord pas na de correctie) en ADR-035 (De corrector draait op Helium met weinig
+  denken).

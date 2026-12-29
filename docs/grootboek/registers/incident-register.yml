@@ -71,7 +71,7 @@ patronen:
   - patroon: id-with-title
     titel: "Een genummerd record wordt alleen met zijn id aangehaald"
     maatregel: HDR-038
-    beoordeeld-tot: 23
+    beoordeeld-tot: 24
     incidenten:
       - datum: 2026-10-21
         wat: "Een kaal requirement-id in een statusupdate, waardoor de lezer het zelf moet opzoeken"
@@ -121,6 +121,9 @@ patronen:
         aantal: 6
         wat: "In de sessie over de open punten na de gastentoegang blokkeerde de hook guard-id-with-title zes beurten, samen tien ids zonder omschrijving bij hun eerste vermelding: ADR-033, PDR-022 en DFT-013 (die stonden met titel in de geplakte startprompt, maar niet in de berichten), HDR-026, DFT-006, DFT-010, ADR-032, DFT-011 en DFT-012 (vooral in een tabel of opsomming waarin een andere kolom de uitkomst noemde). Telkens volgde een aanvulling met de titels. Geboekt pas toen het patroon bij het opzoeken van een andere titel in beeld kwam. Oordeel (Jarón, 2026-12-29): de maatregel hield; de hook ving elke misser"
         bron: "de Stop-hook guard-id-with-title, in de sessie over de open punten na de gastentoegang (op main)"
+      - datum: 2026-12-29
+        wat: "In het beslispunt over het model van de corrector noemde de lead JNL-004 voor het eerst kaal ('Volgens JNL-004 valt je normale gebruik…'), bij de kostensom die hij net uit dat journaal had gelezen; de hook guard-id-with-title blokkeerde de beurt en de lead stuurde een aanvulling met de titel. Oordeel (Jarón, 2026-12-29): de maatregel hield"
+        bron: "de Stop-hook guard-id-with-title, in de sessie over de registerregel van de corrector (K5)"
   - patroon: branch-before-edit
     titel: "Er wordt gewerkt op de integratiebranch voordat er een branch bestaat"
     maatregel: HDR-011
@@ -224,7 +227,7 @@ patronen:
   - patroon: instructions-overloaded
     titel: "Een voorstel of instructie aan Jarón geeft zoveel tekst en varianten tegelijk dat niet duidelijk is wat er gebeurt of wat hij nu moet doen"
     maatregel: HDR-040
-    beoordeeld-tot: 3
+    beoordeeld-tot: 4
     incidenten:
       - datum: 2026-11-10
         wat: "Het voorstel voor koude start ronde 3 besloeg zes onderdelen met tabellen en vijf open vragen; Jarón kon er niet uit halen wat we gingen doen en dacht aan een vergelijking van twee builds"
@@ -235,6 +238,9 @@ patronen:
       - datum: 2026-12-18
         wat: "In de sessie over de bescherming van de serverroutes stapelden de berichten van de lead open punten (waar de bevindingen komen, een check op de balans, of de checkout terug mocht naar 'de ngrok-branch', en eerdere vragen die bleven terugkomen); Jarón wist niet meer waarop hij had gereageerd, en de ngrok-branch kende hij niet, omdat die in een bericht met veel andere punten was aangekondigd. Hij vroeg om één keuze tegelijk"
         bron: "correctie van Jarón in de sessie over de bescherming van de serverroutes"
+      - datum: 2026-12-29
+        wat: "Bij de nulmeting van de registerregel vroeg de lead een oordeel per correctie op een driedelige schaal (terecht, onterecht, terecht maar slechte suggestie), naast een vraag over R1/R2, een niveauvraag en een vooruitblik; Jarón wist niet welk oordeel er bij R4–R7 van hem werd gevraagd, omdat 'de zin is goede spreektaal' voor hem het oordeel al was. Oordeel (Jarón, 2026-12-29): de maatregel hield; het was één vraag, maar te fijn gesneden"
+        bron: "correctie van Jarón bij de nulmeting voor K5 (JNL-005)"
   - patroon: reply-language
     titel: "Een antwoord in de chat komt in een andere taal dan waarin Jarón schrijft"
     maatregel:

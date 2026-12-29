@@ -36,12 +36,13 @@ adrs:
   - id: "ADR-003"
     titel: "Gemini `flash-lite` als model, gekozen op prijs"
     status: implemented
-    versie: "1.0"
+    versie: "1.1"
     implementatie: 100
     omgeving: prod
     datum: 2026-10-20
     implementatie-datum: 2026-10-20
-    beslissing: "gemini-3.1-flash-lite voor chat en evaluatie, gekozen op prijs zonder uitgebreide modelvergelijking"
+    beslissing: "gemini-3.1-flash-lite voor de chat, gekozen op prijs zonder uitgebreide modelvergelijking; de corrector sinds 2026-12-29 op gemini-helium (ADR-035)"
+    notitie: "Versie 1.1 (2026-12-29): voor de corrector vervangen door ADR-035; de metingen in JNL-005 zijn de vergelijking waar dit record om vroeg"
     bestand: adr-003-gemini-flash-lite-op-prijs.md
   - id: "ADR-004"
     titel: "De Google TTS-key verhuist van de URL naar een header"
@@ -89,13 +90,13 @@ adrs:
   - id: "ADR-008"
     titel: "Prompts van de corrector"
     status: implemented
-    versie: "1.2"
+    versie: "1.3"
     implementatie: 100
     omgeving: geen
     datum: 2026-10-06
     implementatie-datum: 2026-10-06
-    beslissing: "De prompts hebben een gedeeld deel en een deel per persona, de corrector verbiedt alle spelling-feedback, verzint geen correctie en laat een fout die de gebruiker in hetzelfde bericht zelf herstelt liggen, het bericht gaat verpakt in <message>-tags naar de corrector, en er is geen code-guard op spelling-only correcties"
-    notitie: "Overgezet uit plan.md (HDR-015): zeven rijen uit het decision log. De spellingregel is verbreed van spaties, leestekens en diakrieten naar alle spelling (L120); de <message>-verpakking (L171) kwam erbij nadat prompt-regels alleen het lekken van eerdere berichten niet stopten. Versie 1.1 (2026-11-06): de spellingregel is aangescherpt tot NEVER EVER omdat er toch correcties over spelling en hoofdlettergebruik terugkwamen; het effect is nog niet vastgelegd. Een aanvullende null-regel voor correcties over hoe het bericht geschreven is staat als overwogen optie in Gevolgen, niet ingevoerd. Versie 1.2 (2026-11-13): een regel over zelfcorrectie binnen één beurt; een correct herstelde fout krijgt geen correctie meer, en een herstel dat nog steeds fout is telt als gewone fout waarvan eventuele feedback over de tweede poging gaat; Jarón testte op 2026-11-13 vijf gevallen in de browser, alle zoals verwacht"
+    beslissing: "De prompts hebben een gedeeld deel en een deel per persona, de corrector verbiedt alle spelling-feedback, verzint geen correctie en laat een fout die de gebruiker in hetzelfde bericht zelf herstelt liggen, het bericht gaat verpakt in <message>-tags naar de corrector, er is geen code-guard op spelling-only correcties, en een registerregel met informele standaardtaal als maatstaf staat in een eigen sectie vóór Task"
+    notitie: "Overgezet uit plan.md (HDR-015): zeven rijen uit het decision log. De spellingregel is verbreed van spaties, leestekens en diakrieten naar alle spelling (L120); de <message>-verpakking (L171) kwam erbij nadat prompt-regels alleen het lekken van eerdere berichten niet stopten. Versie 1.1 (2026-11-06): de spellingregel is aangescherpt tot NEVER EVER omdat er toch correcties over spelling en hoofdlettergebruik terugkwamen; het effect is nog niet vastgelegd. Een aanvullende null-regel voor correcties over hoe het bericht geschreven is staat als overwogen optie in Gevolgen, niet ingevoerd. Versie 1.2 (2026-11-13): een regel over zelfcorrectie binnen één beurt; een correct herstelde fout krijgt geen correctie meer, en een herstel dat nog steeds fout is telt als gewone fout waarvan eventuele feedback over de tweede poging gaat; Jarón testte op 2026-11-13 vijf gevallen in de browser, alle zoals verwacht. Versie 1.3 (2026-12-29): een registerregel (K5 in JNL-005); de maatstaf is informele standaardtaal, niet-standaardvormen blijven een correctie, geen instelling voor formeel of informeel maar een eigen sectie; op flash-lite daalden de onterechte correcties op de goede zinnen maar van 14 naar 12 van 21, wat leidde tot ADR-035; de Task-regel 'more natural or precise' bleef bewust ongewijzigd (K6)"
     bestand: adr-008-prompts-van-de-corrector.md
   - id: "ADR-009"
     titel: "STT: providerkeuze en configuratie"
@@ -382,3 +383,14 @@ adrs:
     beslissing: "Een STT-provider met token en socket haalt het token op en opent de socket tegelijk met getUserMedia; de audio loopt pas als de microfoon en de sessie allebei klaar zijn; de connect-timer start na de microfoon. Nu ElevenLabs; Deepgram blijft achter elkaar tot hij volgt. Geaccepteerd: een toestemmingsvraag van meer dan 15 s laat ElevenLabs de socket sluiten, met de bestaande verbindingsfout"
     notitie: "Uit het spec-gesprek van 29-12-2026 over een geluid wanneer de microfoon klaar is (JNL-004 K15). Gemeten op een iPhone via ngrok: microfoon ~800 ms, token ~520 ms, socket ~290 ms, achter elkaar ~1,6 s; verwacht na de wijziging 0,8-0,9 s. Afgevallen: alleen het token tegelijk (~1,1 s), de microfoon eerder openen (open in K15), bufferen (K6), een reconnect. Bouwplan in specs/elevenlabs-verbindt-terwijl-de-microfoon-opengaat.md. Uitkomst op de iPhone (29-12-2026, zes beurten): ~1,07 s, minder winst dan geschat, omdat het token telkens pas samen met de microfoon werd verwerkt (hypothese: Safari verwerkt niets anders terwijl iOS de microfoon opzet); getest door Jarón, behalve weigeren. Gereconcilieerd in DFT-014"
     bestand: adr-034-stt-verbindt-terwijl-de-microfoon-opengaat.md
+  - id: "ADR-035"
+    titel: "De corrector draait op Helium met weinig denken"
+    status: implemented
+    versie: "1.0"
+    implementatie: 100
+    omgeving: prod
+    datum: 2026-12-29
+    implementatie-datum: 2026-12-29
+    beslissing: "De corrector draait op gemini-helium met thinking_level low, de chat blijft op gemini-3.1-flash-lite; MAX_OUTPUT_TOKENS blijft 1024; vervangt ADR-003 voor de corrector"
+    notitie: "Uit JNL-005 K5 (29-12-2026). Op flash-lite hielp de registerregel nauwelijks en werden echte fouten gemist of verkeerd om uitgelegd; Helium deed beide controles goed. Standaard thinking: mediaan 7,9 s, 10 van 27 boven de time-out van 10 s; low: 1,8 s. Kosten ongeveer 6x per correctie; Jarón houdt ze zelf in de gaten, gemini-3.5-flash-lite is de terugvaloptie. Bouwplan in specs/registerregel-en-model-van-de-corrector.md. Controlemeting op de gebouwde code: 27 calls, 0 fouten, mediaan 2,1 s, beide controles 3 van 3"
+    bestand: adr-035-corrector-op-helium-met-weinig-denken.md

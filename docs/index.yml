@@ -19,8 +19,8 @@ documents:
     what: Machineleesbaar contract (REQ-AH-11) — waarschuwings- en harde drempels en de besluiten per bestand over plafond en uitsluiting. Regelaantallen zijn een momentopname; REQ-AH-12 maakt ze live gemeten.
     read_when: een bestand over de waarschuwingsdrempel gaat; je een plafondbesluit vastlegt of herziet.
   - path: docs/huisstijl.md
-    what: Leidend document over hoe de app eruitziet en praat — karakter, betekenis van de kleuren, typografie, vorm, beweging, componenten, iconen, schrijfstijl van UI-tekst en een lijst afwijkingen; tokens bij naam, het waarom via de records (HDR-039).
-    read_when: je een scherm, component, kleur, animatie of UI-tekst toevoegt of wijzigt; je twijfelt welke kleur of welk component iets krijgt.
+    what: Leidend document over hoe de app eruitziet en praat — karakter, betekenis van de kleuren, typografie, vorm, beweging en geluid, componenten, iconen, schrijfstijl van UI-tekst en een lijst afwijkingen; tokens bij naam, het waarom via de records (HDR-039).
+    read_when: je een scherm, component, kleur, animatie, geluid of UI-tekst toevoegt of wijzigt; je twijfelt welke kleur of welk component iets krijgt.
   - path: docs/grootboek/CLAUDE.md
     what: Regels voor de grootboekmap — documenttypes, conventies, communicatieplicht.
     read_when: laadt vanzelf bij werk in docs/grootboek.
@@ -309,6 +309,12 @@ documents:
   - path: docs/grootboek/specs/registerregel-en-model-van-de-corrector.md
     what: Bouwplan voor de registerregel van de corrector (ADR-008 versie 1.3) en ADR-035, met Jaróns voorbeelden, de besluiten over scope en grens, de letterlijke prompttekst, de meetset en de uitkomsten van vier metingen. Wegwerpdocument zodra het gebouwd is.
     read_when: je de registerregel of de modelkeuze van de corrector bouwt, reviewt of nameet.
+  - path: docs/grootboek/pdr/pdr-024-geluid-als-de-microfoon-klaar-is.md
+    what: Waarom er een kort geluid klinkt zodra de microfoon luistert (twee stijgende noten, 210 ms), altijd aan en zonder instelling, voorlopig zonder geluid bij een mislukte microfoon; op het gehoor gekozen op de iPhone; afgevallen het wachten wegnemen, een geluidsbestand, twee andere varianten en een schakelaar; uit JNL-004 K15.
+    read_when: je het geluid bij de microfoon, zijn klank of zijn moment wijzigt; je overweegt een schakelaar of een geluid bij een mislukte microfoon.
+  - path: docs/grootboek/specs/geluid-als-de-microfoon-klaar-is.md
+    what: Bouwplan voor PDR-024 — het geluid precies (uit de spike), wat de spikes op de iPhone lieten zien, de nieuwe module voor het geluid, playMicReadyChime en de hook useMicReadyChime, en de test met ElevenLabs en Deepgram. Wegwerpdocument zodra het gebouwd is.
+    read_when: je PDR-024 bouwt, reviewt of test.
   - path: docs/grootboek/pdr/pdr-012-setup-formulier.md
     what: Hoe het setup-scherm is opgebouwd: één form, fieldset en legend per veld, aria-labelledby op de select, native radio's met anchor-indicator, mask-pijl, breedte van Start chat; overgezet uit plan.md.
     read_when: je het setup-scherm, de starter-toggle, de niveau-select of de breedte van de Start chat-knop wijzigt.
@@ -405,6 +411,9 @@ documents:
   - path: docs/grootboek/dft/dft-015-reconciliatie-na-adr-035.md
     what: Driftrapport; reconciliatie na ADR-035 (de corrector op Helium met weinig denken) en de registerregel van ADR-008 — geen drift in de balans of src/lib/CLAUDE.md; § 8 van de balans was al bijgewerkt met akkoord van Jarón; de keten van een Helium-correctie op een flash-lite-interaction is na de reconciliatie gemeten.
     read_when: je het model of het denkniveau van een Gemini-call verandert, of een promptregel van de corrector toevoegt; je wilt zien hoe een modelwissel gereconcilieerd is.
+  - path: docs/grootboek/dft/dft-016-reconciliatie-na-pdr-024.md
+    what: Driftrapport; reconciliatie na PDR-024 (een geluid als de microfoon klaar is) — de balans zei dat elke effect hook dispatcht; PDR-024 landt in balans § 3 en § 4 en huisstijl § 5 met akkoord van Jarón; beide CLAUDE.md's onder src/ ongewijzigd.
+    read_when: je een effect hook toevoegt die niets dispatcht, of een geluid toevoegt of wijzigt.
   - path: docs/grootboek/registers
     what: YAML-registers (adr, hdr, pdr, dft, jnl) — de goedkope index van het grootboek; lees ze voordat je een record opent.
     read_when: je een beslissing, de status ervan of een open driftrapport in het grootboek zoekt.

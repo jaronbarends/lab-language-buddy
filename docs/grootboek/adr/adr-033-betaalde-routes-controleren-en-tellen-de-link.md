@@ -39,7 +39,8 @@ geen plafond.
 - **Een bezoeker is een gehasht IP-adres.** Op de openbare link telt de limiet per bezoeker per
   HMAC van het IP-adres (bij IPv6 van het /64-prefix), gemaakt in Vercel met een geheime sleutel.
   Het IP-adres zelf gaat nooit naar Convex. Een cron job in Convex verwijdert elke nacht de
-  tellingen van eerdere dagen. Bij een link zonder limiet per bezoeker bewaart Convex de hash
+  tellingen per bezoeker van eerdere dagen; de tellingen per link blijven staan. Bij een link
+  zonder limiet per bezoeker bewaart Convex de hash
   niet. Hij gaat wel bij elke call mee, omdat de server pas na de check weet wat voor link het
   is; een tweede call naar Convex of een extra kenmerk in het cookie was dat niet waard.
 - **Gemini: een maximale gesprekslengte.** De server accepteert een `previousInteractionId` alleen

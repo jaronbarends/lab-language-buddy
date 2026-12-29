@@ -788,7 +788,10 @@ niet tegenhoudt, zoals een gelekte vendor-key of een fout in de check. Daarmee i
   merge. Het hele tegoed is daarmee 240 tot 480 beurten per maand, voor Jarón, gasten en lokaal
   werk samen, als dev dezelfde key gebruikt. Misbruik van de portfoliolink (100 tokens per dag van
   hooguit 120 s) kan het in één dag opmaken. Het verbruik is te volgen in het dashboard van
-  ElevenLabs; Convex bewaart alleen de tellingen van vandaag.
+  ElevenLabs. Convex telt per link per dag het aantal STT-tokens, dus het aantal opnames, en
+  bewaart die tellingen (`usage:listUsage` met een dag); alleen de tellingen per bezoeker
+  verdwijnen elke nacht. Hier stond eerst dat Convex alleen de tellingen van vandaag bewaart,
+  afgeleid uit een zin in ADR-033 en niet uit de code; hersteld op 29-12-2026.
 - **Besluit: het gratis plan blijft, voorlopig (29-12-2026, Jarón).** Jarón gebruikt de app zelf
   niet dagelijks en verwacht dat het tegoed volstaat. Dat wijkt af van "a daily tool" in de README
   en "dagelijks gebruikt" in de root-`CLAUDE.md`; dat komt aan de orde bij het README-punt.

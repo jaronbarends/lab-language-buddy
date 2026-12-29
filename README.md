@@ -123,6 +123,27 @@ CONVERSATION_TOKEN_SECRET=  # HMAC key of the signed conversation token
 Every paid route needs the `link_code` cookie, also locally: open `/i/<code>` once with a link
 from the Convex dev deployment.
 
+### Managing invitation links
+
+Links live in Convex and are managed with the internal functions in `convex/links.ts` and
+`convex/usage.ts`. Run them from the Convex dashboard (Functions → pick the function → Run
+function), or with `npx convex run <function> '<json>'`, adding `--prod` for production. There is
+no admin screen in the app (ADR-033).
+
+- **Create a link:** `links:createLink`, for example
+  `{ "label": "User X", "dailyLimit": 30, "conversationTurnLimit": 30 }`. Leave out `code`
+  to get a random 22-character code, as a personal link should have. Leave out
+  `visitorDailyLimit` unless the link is public. The function returns the code; the link is
+  `https://<domain>/i/<code>`.
+- **Switch a link off or on:** `links:setLinkActive` with
+  `{ "code": "...", "linkIsActive": false }`. It takes effect at the next call.
+- **See the usage:** `usage:listUsage` with `{ "day": "YYYY-MM-DD" }` gives the calls per link
+  and route on that day. The counts per link are kept; the counts per visitor are deleted every
+  night.
+
+Every active link can use its daily limit on every paid route, and the vendors' free credit (the
+ElevenLabs STT credit in particular) is shared by all links.
+
 ### Testing on an iPhone
 
 `getUserMedia` refuses to run without HTTPS, so a tunnel is required:

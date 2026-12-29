@@ -51,6 +51,17 @@ communicatieplicht voor leidende documenten.
 startpiepje is getest, ook met Deepgram, en de regel voor audio die eindigt terwijl de microfoon
 nog opengaat, blijft staan. K15 in JNL-004 (Openstaande kwesties) staat op besloten.
 
+**Na de merge van `main` (`7d31f90`).** Terwijl deze branch liep, mergede PR #82 de corrector op
+Helium (ADR-035, De corrector draait op Helium met weinig denken), met een eigen reconciliatie:
+DFT-015 (Reconciliatie na ADR-035 en de registerregel — geen drift; de modelwissel stond al in § 8),
+getoetst tegen `a2f3732`. Daarom is deze DFT van DFT-015 naar DFT-016 hernummerd (HDR-007,
+Mechanisch hernummeren), en is `main` in de branch gemerged. Het driftsignaal kiest één basis, de
+nieuwste, en zag `a2f3732` daarna als niet gereconcilieerd. Inhoudelijk is het gedekt: DFT-015
+reconcilieerde die wijziging, en de samengevoegde balans bevat beide landingen (§ 8 voor ADR-035,
+§ 3 en § 4 voor PDR-024, en in de notitie alle drie de regels van 29-12-2026). `main` raakte
+`src/lib/CLAUDE.md`, de huisstijl en `src/components/CLAUDE.md` niet. Deze DFT is daarom getoetst
+tegen de merge-commit, die de code van beide reconciliaties bevat.
+
 ## Patroon
 
 Eén geval. Een zin die een eigenschap aan een hele groep toeschrijft ("elk … dispatcht") raakt
@@ -61,7 +72,8 @@ treffers). Geen maatregel nodig.
 ## Besluiten
 
 1. **Deze DFT is `resolved`**, met de vier documenten onder `documenten` en
-   `getoetst-tegen: f9d168d`. Het driftsignaal hoort daarna voor alle vier stil te zijn.
+   `getoetst-tegen: 7d31f90`, de merge-commit (zie hierboven). Het driftsignaal hoort daarna voor
+   alle vier stil te zijn.
 2. **De balans (§ 3 en § 4) en de huisstijl (§ 5) zijn in dezelfde pull request bijgewerkt**, met
    akkoord van Jarón.
 3. **Geen kostenregel.** Het tijdelijke kostenblok liep tot en met DFT-010.

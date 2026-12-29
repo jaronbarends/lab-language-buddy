@@ -228,5 +228,5 @@ dfts:
       - docs/huisstijl.md
       - src/components/CLAUDE.md
       - src/lib/CLAUDE.md
-    getoetst-tegen: f9d168d
+    getoetst-tegen: 7d31f90
     bestand: dft-016-reconciliatie-na-pdr-024.md

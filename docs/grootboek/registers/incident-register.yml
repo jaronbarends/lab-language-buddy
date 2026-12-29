@@ -309,3 +309,10 @@ patronen:
       - datum: 2026-12-23
         wat: "Bij het toepassen van /doctor schreef het script een backup als .claude/settings.local.json.doctor-backup naast het origineel; settings.local.json is gitignored, de backup niet, en die stond zo als untracked bestand klaar om mee te committen. De agent zag het zelf met git check-ignore en verplaatste de backup buiten de repo"
         bron: "de agent zelf, tijdens /doctor op branch guest-access"
+  - patroon: command-output-misattributed
+    titel: "Een bewering over de omgeving rust op uitvoer van een commando die verkeerd is toegeschreven"
+    maatregel:
+    incidenten:
+      - datum: 2026-12-29
+        wat: "Jarón gemeld dat op :3000 een ander project (service-monitor) draaide en Language Buddy op :3001, en dat in een geheugennotitie gezet. De lus gaf de command lines in gesorteerde PID-volgorde, en de lead koppelde ze in netstat-volgorde aan de poorten; het was andersom. Op Jaróns eerste tegenwerping herhaalde de lead het zonder opnieuw te kijken; pas de tweede leidde tot een curl per poort"
+        bron: "correctie van Jarón bij de test van de spike mic-ready-timing"

@@ -1,6 +1,6 @@
 ---
 titel: Huisstijl
-perspectief: visueel en tekstueel (karakter, kleur, typografie, vorm, beweging, componenten, schrijfstijl)
+perspectief: visueel en tekstueel (karakter, kleur, typografie, vorm, beweging, geluid, componenten, schrijfstijl)
 type: leidend-document
 versie: "1.0"
 status: v1
@@ -10,7 +10,7 @@ werkgebied:
   - src/app/tokens
   - src/app/elements.css
   - src/components
-notitie: Afgeleid uit de code op branch huisstijl (2026-11-17) en uit de ontwerprondes van het oude Claude Design-project, dat naast de repo staat in `resources/oude-claude-designs/`. Waar code en ontwerp verschillen, volgt dit document de code (besluit van Jarón, 2026-11-17). Jarón las het document en accepteerde het op 2026-12-11. Op 2026-12-28 bijgewerkt voor PDR-023 (Wat een gast ziet zonder toegang, boven de limiet of na K beurten): de titel van een melding, `BrandHeader` en de ruimte onder de kop. De korte regels voor builders staan in `.claude/rules/huisstijl.md`.
+notitie: Afgeleid uit de code op branch huisstijl (2026-11-17) en uit de ontwerprondes van het oude Claude Design-project, dat naast de repo staat in `resources/oude-claude-designs/`. Waar code en ontwerp verschillen, volgt dit document de code (besluit van Jarón, 2026-11-17). Jarón las het document en accepteerde het op 2026-12-11. Op 2026-12-28 bijgewerkt voor PDR-023 (Wat een gast ziet zonder toegang, boven de limiet of na K beurten): de titel van een melding, `BrandHeader` en de ruimte onder de kop. Op 2026-12-29 bijgewerkt voor PDR-024 (Een geluid als de microfoon klaar is): geluid in § 5. De korte regels voor builders staan in `.claude/rules/huisstijl.md`.
 ---
 
 # Huisstijl — Language Buddy
@@ -179,7 +179,7 @@ hele bedieningselement (de kaart, de bubbel), niet om de tekst of de verborgen r
 houdt het rekening met `--safe-top` en `--safe-bottom`; zie ADR-023 (Safari/iPhone: safe area
 en geaccepteerde beperkingen) en `.claude/rules/safari-ios.md`.
 
-## 5. Beweging
+## 5. Beweging en geluid
 
 Wat beweegt, zegt iets over de toestand:
 
@@ -195,6 +195,14 @@ schuivende pil. De timings van de bubbels zijn eigen aan die feature en staan in
 **Reduced motion.** Elke animatie heeft een variant voor `prefers-reduced-motion: reduce`: geen
 ring om de stip, stilstaande puntjes, en een knop of kaart die bij indrukken meteen inzakt, zonder
 overgang. Een nieuwe animatie krijgt die variant ook.
+
+**Geluid.** De app maakt één eigen geluid: twee korte, stijgende noten zodra de microfoon
+luistert, tegelijk met de stip (PDR-024, Een geluid als de microfoon klaar is). Net als beweging
+zegt het iets over de toestand: nu kun je praten. Het is kort en zacht van inzet, en wordt in code
+gemaakt (`src/lib/mic-ready-chime.ts`), niet uit een bestand geladen. Een nieuw geluid is een
+beslissing voor Jarón, en wordt op een iPhone beluisterd en getest: geluid rond de microfoon is
+daar kwetsbaar (ADR-032, Reply ontgrendelt audio alleen bij afkappen). De stem van de AI valt
+erbuiten.
 
 ## 6. Componenten
 

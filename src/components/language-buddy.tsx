@@ -9,6 +9,7 @@ import { useChatDriver } from "@/hooks/use-chat-driver";
 import { useEvaluationDriver } from "@/hooks/use-evaluation-driver";
 import { useAudioPlayback } from "@/hooks/use-audio-playback";
 import { useLiveTranscription } from "@/hooks/use-live-transcription";
+import { useMicReadyChime } from "@/hooks/use-mic-ready-chime";
 import { useMockTts } from "@/hooks/use-mock-tts";
 import { SessionDispatchProvider } from "@/hooks/use-session-dispatch";
 import { LANGUAGES } from "@/lib/languages";
@@ -29,6 +30,7 @@ export function LanguageBuddy() {
   useEvaluationDriver(state, dispatch);
 
   useLiveTranscription(state, dispatch);
+  useMicReadyChime(state);
 
   // Exactly one of these two plays the AI's turn. Read as a literal property so Next can
   // inline it at build time; the TTS mock is client-side because it has no audio.

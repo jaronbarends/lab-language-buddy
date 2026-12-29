@@ -3,6 +3,7 @@
 import { useEffect, type Dispatch } from "react";
 
 import type { LanguageCode } from "@/lib/languages";
+import { createMicReadyChimeDataUri } from "@/lib/mic-ready-chime";
 import {
   turnStateIs,
   type SessionAction,
@@ -22,7 +23,8 @@ const SILENT_AUDIO_SRC =
 // One element for the whole session. iOS Safari lets an element play only if it was
 // started inside a user gesture, and the AI's reply is played several awaited fetches
 // later, when that gesture is long gone. So an element is started with silence during
-// the click, and then reused (by changing its `src`) for every reply.
+// the click, and then reused (by changing its `src`) for every reply and for the
+// mic-ready chime.
 let sharedAudio: HTMLAudioElement | null = null;
 
 /**
@@ -51,6 +53,38 @@ export function unlockAudio(): void {
   sharedAudio.src = SILENT_AUDIO_SRC;
   sharedAudio.play().catch(() => {
     // Unlocking is allowed to fail; a refused unlock surfaces when the reply plays.
+  });
+}
+
+// Made once, when the module loads, as in the version chosen by ear on the iPhone (PDR-024). A
+// builder choice over making it on the first call: that would put the work (a few
+// milliseconds) at the very moment the chime should sound.
+const MIC_READY_CHIME_SRC = createMicReadyChimeDataUri();
+
+/**
+ * Plays the mic-ready chime (PDR-024, Een geluid als de microfoon klaar is) on the
+ * shared audio element, which Start chat has already unlocked. `useMicReadyChime` calls
+ * it when the microphone goes live. The chime plays to its natural end; it needs no
+ * early pause like the AI's speech. Sound around the opening of the microphone is
+ * delicate on an iPhone; ADR-032 (Reply ontgrendelt audio alleen bij afkappen) says why,
+ * and what was tested for this chime.
+ *
+ * It sets no `on…` handler, listener or timer, but it does replace the shared element's
+ * `src`, so it may only be called while no AI speech is playing: in `aiSpeaking` the
+ * handlers of `useAudioPlayback` would take the chime's end for the end of the speech.
+ * Its one caller, `useMicReadyChime`, only calls it in `listening`. Never throws: a
+ * missing element or a refused `play()` is only a warning.
+ */
+export function playMicReadyChime(): void {
+  const audio = sharedAudio;
+  if (!audio) {
+    console.warn("Mic-ready chime not played: audio was never unlocked");
+    return;
+  }
+
+  audio.src = MIC_READY_CHIME_SRC;
+  audio.play().catch((error: unknown) => {
+    console.warn("Mic-ready chime did not play", error);
   });
 }
 

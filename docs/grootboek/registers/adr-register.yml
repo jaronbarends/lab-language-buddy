@@ -354,13 +354,13 @@ adrs:
   - id: "ADR-032"
     titel: "Reply ontgrendelt audio alleen bij afkappen"
     status: implemented
-    versie: "1.0"
+    versie: "1.1"
     implementatie: 100
     omgeving: prod
     datum: 2026-12-14
     implementatie-datum: 2026-12-14
     beslissing: "Reply roept unlockAudio() alleen aan als het de AI afkapt; vanuit awaitingUser (ook Start conversation) speelt bij het openen van de microfoon geen stil clipje meer, omdat een clipje dat dan vanzelf eindigt op iOS 27 de opname van Deepgram in de tweede beurt brak"
-    notitie: "Uit JNL-004 K9, getest op een iPhone met iOS 27.2.1 op 12-12-2026: Deepgram mislukte in beurt 2 met het clipje in 2 van 2 runs en lukte zonder in 3 van 3 (docs/ios-stt-runs.md, rondes 5 en 6; klein, niet gelogd). Ook in ronde 4, waarvan de iOS-versie niet is vastgelegd, mislukte beurt 2 met het clipje elke keer. Oorzaak niet begrepen. Herstelt native niet (WebKit-bug 321436, zie K9). Het afkappad blijft ongewijzigd"
+    notitie: "Uit JNL-004 K9, getest op een iPhone met iOS 27.2.1 op 12-12-2026: Deepgram mislukte in beurt 2 met het clipje in 2 van 2 runs en lukte zonder in 3 van 3 (docs/ios-stt-runs.md, rondes 5 en 6; klein, niet gelogd). Ook in ronde 4, waarvan de iOS-versie niet is vastgelegd, mislukte beurt 2 met het clipje elke keer. Oorzaak niet begrepen. Herstelt native niet (WebKit-bug 321436, zie K9). Het afkappad blijft ongewijzigd. Versie 1.1 (29-12-2026): het startpiepje van PDR-024 is op een iPhone met ElevenLabs getest (elf beurten, alle opgenomen); het eindigt ~0,2 s nadat de microfoon opneemt, dus de regel voor audio die eindigt terwijl de microfoon opengaat blijft staan; bij de oplevering ook met Deepgram getest (beurt 2 en 3 namen op)"
     bestand: adr-032-reply-ontgrendelt-audio-alleen-bij-afkappen.md
   - id: "ADR-033"
     titel: "Elke betaalde route controleert en telt de link vóór de leverancier"

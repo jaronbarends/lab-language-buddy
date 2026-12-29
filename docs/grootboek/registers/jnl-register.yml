@@ -53,8 +53,8 @@ jnls:
     datum: 2026-11-06
     laatste-sessie: 2026-12-29
     kwesties-totaal: 15
-    kwesties-besloten: 2
-    kwesties-open: 6
+    kwesties-besloten: 3
+    kwesties-open: 5
     kwesties-geparkeerd: 7
     doel-records:
       - "per kwestie een record zodra er een besluit valt"

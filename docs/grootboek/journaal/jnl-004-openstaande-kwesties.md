@@ -62,7 +62,7 @@ kreeg die dag een verwijzing ernaar.
 | K12 | De denkbubbel wacht ook na een Retry 800ms | geparkeerd (JNL-003, K15) |
 | K13 | De AI-tak in `TurnBubble` is dode code | open (JNL-003, opruiming die bleef liggen) |
 | K14 | Hoe de serverroutes te beschermen (vervolg op ADR-002) | besloten (gasten in PDR-022, het mechanisme in ADR-033, de schermen voor gasten in PDR-023; geland op 28-12-2026 op de branch guest-access, gereconcilieerd in DFT-013; de vangnetten bij de leveranciers en het README-punt besloten op 29-12-2026) |
-| K15 | Wachten op de microfoon: hoorbaar maken of wegnemen | open (eerste stap gebouwd in ADR-034: op de iPhone van ~1,65 naar ~1,07 s; de keuze voor de rest staat open) |
+| K15 | Wachten op de microfoon: hoorbaar maken of wegnemen | besloten (het wachten korter in ADR-034, van ~1,65 naar ~1,07 s op de iPhone; hoorbaar gemaakt met een geluid in PDR-024) |
 
 Open betekent dat er niets over is besloten of gedaan; geparkeerd dat het bewust is uitgesteld of
 geaccepteerd; besloten, niet gebouwd dat het besluit er is en de code nog niet. Tussen haakjes
@@ -851,9 +851,9 @@ voorbehouden staan in `specs/elevenlabs-verbindt-terwijl-de-microfoon-opengaat.m
 ~280 ms daarna. Op de iPhone is het wachten nu dus microfoon plus socket. Waarom het token niet
 eerder wordt afgehandeld, is een hypothese: terwijl iOS de microfoon opzet zonder vraag, verwerkt
 Safari niets anders van de pagina (ADR-034, De uitkomst). Op desktop is de microfoon er na ~70 ms
-en is het wachten token plus socket, 0,6 tot 0,86 s. Het meetpaneel staat op de lokale branches
-`spike-mic-ready-timing` (de oude volgorde) en `measure-parallel-connect` (de nieuwe), en gaat niet
-naar `main`.
+en is het wachten token plus socket, 0,6 tot 0,86 s. Het meetpaneel voor de verbinding van ADR-034
+staat op de lokale branch `measure-parallel-connect` en gaat niet naar `main`; dat voor de oude
+volgorde is op 29-12-2026 weggegooid, omdat die code niet meer bestaat.
 
 **De richtingen (geen besluit).**
 - **Een geluid wanneer de microfoon klaar is.** Het wachten blijft, maar je hoort wanneer het
@@ -880,8 +880,10 @@ naar `main`.
   verbinding er is. Na ADR-034 levert het weinig meer op, tenzij in combinatie met de microfoon
   eerder openen.
 
-**Volgende stap.** Jarón kiest op basis van de restwachttijd van ~1,07 s tussen het geluid, de
-microfoon eerder openen en het token van tevoren ophalen, of een combinatie. Deepgram volgen
-(ADR-034) is een losse stap.
+**Besluit: het geluid (29-12-2026, Jarón).** Het wachten wordt hoorbaar gemaakt: zodra de
+microfoon luistert, klinken twee stijgende noten (PDR-024, Een geluid als de microfoon klaar is).
+In twee rondes met spikes op de iPhone, met ElevenLabs, namen alle elf beurten op. De microfoon
+eerder openen, het token van tevoren ophalen en bufferen zijn niet gekozen, maar ook niet
+afgewezen: ze blijven mogelijk, ook naast het geluid. Deepgram volgen (ADR-034) is een losse stap.
 
-Verwant: ADR-034, ADR-032, PDR-018, K6, K9. Geschreven op 29-12-2026.
+Verwant: ADR-034, ADR-032, PDR-018, PDR-024, K6, K9. Geschreven op 29-12-2026.

@@ -54,6 +54,15 @@ iOS 27.2.1 houdt die uitsluiting geen stand.
   staan.
 - Start chat, Send en Try again starten het clipje nog wel. Het speelt dan uit lang voordat de
   microfoon opengaat, en in de runs nam de beurt erna gewoon op.
+- **Het startpiepje is getest (29-12-2026, versie 1.1).** PDR-024 (Een geluid als de microfoon
+  klaar is) laat een geluid van 210 ms klinken zodra de microfoon live is (`MICROPHONE_STARTED`),
+  op het gedeelde audio-element, tot het vanzelf eindigt. Op een iPhone met ElevenLabs namen alle
+  elf beurten van twee rondes op, ook beurt 2 en 3 na een uitgesproken AI (op een spike-branch die
+  niet naar `main` ging en daarna is weggegooid). Het geluid eindigt ongeveer 0,2 s nadat de microfoon
+  al opneemt, dus dit test niet de regel hierboven voor audio die eindigt terwijl de microfoon nog
+  opengaat. Die regel blijft staan. Bij de oplevering van PDR-024 testte Jarón het geluid ook met
+  Deepgram, de engine waarvan het stille clipje de opname brak: beurt 2 en 3 na een uitgesproken AI
+  namen op.
 - Code: `handleReply` in `src/components/conversation/idle-controls.tsx`, en de commentaren bij
   `unlockAudio()` in `src/hooks/use-audio-playback.ts` en bij `handleTryAgain` in
   `src/components/conversation/error-controls.tsx`.

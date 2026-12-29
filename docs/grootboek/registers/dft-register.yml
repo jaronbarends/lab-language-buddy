@@ -200,7 +200,7 @@ dfts:
       - src/lib/CLAUDE.md
     getoetst-tegen: ca9f6ed
     bestand: dft-014-reconciliatie-na-adr-034.md
-  - id: "DFT-015"
+  - id: "DFT-016"
     titel: "Reconciliatie na PDR-024 — een hook die niets dispatcht, en geluid in de huisstijl"
     status: resolved
     datum: 2026-12-29
@@ -215,4 +215,4 @@ dfts:
       - src/components/CLAUDE.md
       - src/lib/CLAUDE.md
     getoetst-tegen: f9d168d
-    bestand: dft-015-reconciliatie-na-pdr-024.md
+    bestand: dft-016-reconciliatie-na-pdr-024.md

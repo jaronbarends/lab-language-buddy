@@ -1,4 +1,4 @@
-# DFT-015: Reconciliatie na PDR-024 — een hook die niets dispatcht, en geluid in de huisstijl
+# DFT-016: Reconciliatie na PDR-024 — een hook die niets dispatcht, en geluid in de huisstijl
 
 - **Status:** resolved
 - **Date:** 2026-12-29

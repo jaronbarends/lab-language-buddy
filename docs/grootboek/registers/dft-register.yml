@@ -200,3 +200,17 @@ dfts:
       - src/lib/CLAUDE.md
     getoetst-tegen: ca9f6ed
     bestand: dft-014-reconciliatie-na-adr-034.md
+  - id: "DFT-015"
+    titel: "Reconciliatie na ADR-035 en de registerregel — geen drift; de modelwissel stond al in § 8"
+    status: resolved
+    datum: 2026-12-29
+    aanleiding: "Reconciliatie per pull request (HDR-026) voor de branch corrector-register-helium: a2f3732 geeft de corrector een registerregel in src/lib/prompt.ts (ADR-008, versie 1.3) en laat hem in src/app/api/evaluation/gemini-evaluation.ts op gemini-helium met thinking_level low draaien (ADR-035). Geen drift; ADR-035 landde in dezelfde commit in § 8 van de balans met akkoord van Jarón; src/lib/CLAUDE.md ongewijzigd; de keten van een Helium-correctie op een flash-lite-interaction is na de reconciliatie gemeten (18 van 18, 1,7 tot 2,7 s); geen kostenregel"
+    bevindingen: 0
+    hoog: 0
+    midden: 0
+    laag: 0
+    documenten:
+      - docs/grootboek/software-architectuur.md
+      - src/lib/CLAUDE.md
+    getoetst-tegen: a2f3732
+    bestand: dft-015-reconciliatie-na-adr-035.md

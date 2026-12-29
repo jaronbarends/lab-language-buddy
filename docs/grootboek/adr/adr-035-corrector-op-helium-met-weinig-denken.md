@@ -56,6 +56,11 @@ zonder feedback op de herstelde poging, en op de goede zinnen waren 12 van de 21
 hetzelfde beeld als de meting op `low`. De correcties per run staan in
 `C:\_GitHub\lab-language-buddy\resources\register-nulmeting.md`, buiten de repo.
 
+**De keten tussen de twee modellen** (29-12-2026, na de reconciliatie in DFT-015). In gebruik vertakt
+de correctie van een chat-interaction die op flash-lite is gemaakt. Drie gesprekken met de gebouwde
+code, elk de opening van de AI en zes beurten: alle 18 correcties slaagden, correctie en antwoord
+samen in 1,7 tot 2,7 s. Langere gesprekken zijn niet gemeten.
+
 **De kosten.** Een correctie kost op Helium met `low` ongeveer 6× zoveel als op flash-lite:
 ~$0,003 per correctie zonder gespreksgeschiedenis, gerekend met gemeten tokens en de lijstprijzen van
 29-12-2026. Jarón koos dit en houdt de kosten zelf in de gaten.

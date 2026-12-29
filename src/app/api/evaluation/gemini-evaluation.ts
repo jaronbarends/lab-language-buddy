@@ -10,16 +10,19 @@ import { buildEvaluationSystemInstruction } from "@/lib/prompt";
 
 // Server only: reads the API key. Never import this from client code.
 
-// Its own constant, not shared with the chat route: the corrector is the call that may
-// one day want a different model.
-const MODEL = "gemini-3.1-flash-lite";
+// Its own constant, not shared with the chat route: the corrector runs on a different
+// model. Chosen on 29-12-2026 on measurements (JNL-005, Metingen van de corrector, K5):
+// `gemini-3.1-flash-lite` missed real mistakes or explained them wrongly, Helium did not.
+// The chat route stays on flash-lite (ADR-003).
+const MODEL = "gemini-helium";
 
 /**
  * The most one correction may cost in output (ADR-033). Thinking counts towards it (see
- * `MAX_OUTPUT_TOKENS` in the chat route's `gemini-chat.ts`). On 23-12-2026 five
- * evaluation calls with the model's default thinking used 5 to 157 output tokens and no
- * thought tokens; this is 6.5 times the highest. Measure again before lowering it, or
- * when the model or its thinking level changes.
+ * `MAX_OUTPUT_TOKENS` in the chat route's `gemini-chat.ts`). On 29-12-2026 27 evaluation
+ * calls with `gemini-helium` on `thinking_level: "low"` used a median of 209 and at most
+ * 467 thought and output tokens together; this is 2.2 times the highest. Without "low",
+ * 22 of the 27 calls ran into this limit (status `incomplete`). Measure again before
+ * lowering it, or when the model or its thinking level changes.
  */
 const MAX_OUTPUT_TOKENS = 1024;
 
@@ -83,7 +86,14 @@ export async function askGeminiForEvaluation(
         mime_type: "application/json",
         schema: GeminiCorrectionJSONSchema,
       },
-      generation_config: { max_output_tokens: MAX_OUTPUT_TOKENS },
+      generation_config: {
+        max_output_tokens: MAX_OUTPUT_TOKENS,
+        // With Helium's default thinking (a median of about 2000 thought tokens) the median
+        // latency was 7.9 s and 10 of 27 calls went past `EVALUATION_TIMEOUT_MS` (10 s,
+        // `src/lib/evaluation-deadline.ts`), and the AI's reply waits for the correction.
+        // On "low" the median was 1.8 s and the max 3.4 s, and the control sentences held.
+        thinking_level: "low",
+      },
     },
     { signal },
   );

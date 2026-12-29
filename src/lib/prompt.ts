@@ -84,6 +84,19 @@ function correctorPersonaSection(languageName: string): string {
 - Speak informally and warmly, like a friendly acquaintance — not formal or distant.`;
 }
 
+// Its own section, so the standard of register the corrector judges against lives in one
+// place: a later choice between formal and informal would only change this section (and
+// then probably the chat partner's "Speak informally" too). Jarón decided not to build
+// such a setting now. No language-specific examples: the rule holds for every language.
+function correctorRegisterSection(languageName: string): string {
+  return `## Register
+
+- The standard is informal spoken ${languageName}: what a native speaker would say in a relaxed conversation with an acquaintance, not what they would write.
+- Do not give feedback on what is normal in informal speech, even if it would be written differently: loose or run-on sentences, sentences that trail off, left-out words, repetition, hesitation, informal but standard words and phrases, and word orders that are common in speech. Where one sentence ends and the next begins is decided by the speech-to-text, not by the user.
+- Do give feedback on what is a mistake in informal speech too: grammar or word order that a native speaker would not use, and non-standard forms that are common but widely regarded as incorrect.
+- When you do suggest an alternative, make it what a native speaker would say in the same relaxed conversation, not a more formal version.`;
+}
+
 function correctorTaskSection(languageName: string, level: CefrLevel): string {
   return `## Task
 
@@ -115,6 +128,7 @@ export function buildEvaluationSystemInstruction(
     correctorPersonaSection(promptName),
     sharedContextSection(promptName, level),
     sharedConstraintsSection(),
+    correctorRegisterSection(promptName),
     correctorTaskSection(promptName, level),
     outputSection(),
   ].join("\n\n");

@@ -12,17 +12,19 @@ doel-records:
 **Kernvraag.** Wat is er gemeten aan de corrector, en wat houdt niet stand of is nog niet
 beoordeeld?
 
-**Hoofdboodschap.** Er zijn drie metingen: de vergelijking van drie promptvarianten (6 en 7
-oktober), dezelfde invoer opnieuw met de echte prompts, en de contextmeting van 10 oktober. De
-vergelijking en de context staan als besluit in ADR-007 (Evaluatie per beurt, in een eigen call) en
-de promptregels in ADR-008 (Prompts van de corrector). Dit journaal bewaart de cijfers en de
-voorbehouden, en de zwakke plekken die gemeten maar niet opgelost zijn. De vergelijking van de
-varianten is klein en grof: lees haar als richting.
+**Hoofdboodschap.** Er zijn vier rondes metingen: de vergelijking van drie promptvarianten (6 en
+7 oktober), dezelfde invoer opnieuw met de echte prompts, de contextmeting van 10 oktober, en de
+registerregel op vier modelvarianten (29 december). De vergelijking en de context staan als besluit
+in ADR-007 (Evaluatie per beurt, in een eigen call), de promptregels in ADR-008 (Prompts van de
+corrector) en het model van de corrector in ADR-035 (De corrector draait op Helium met weinig
+denken). Dit journaal bewaart de cijfers en de voorbehouden, en de zwakke plekken die gemeten maar
+niet opgelost zijn. De metingen zijn klein en grof: lees ze als richting.
 
 **Hoe dit is gemaakt.** Overgenomen uit het gedeelte van `docs/plan.md` over de evaluatiefase bij de
 overzetting van het plan naar het grootboek (HDR-015). Bewoording en getallen zijn niet aangepast.
 K5 kwam er op 2026-11-13 bij, uit een gesprek met Jarón over iets wat hij in gebruik opmerkte; die
-kwestie staat niet in het plan.
+kwestie staat niet in het plan. Op 29-12-2026 is K5 besloten in een sessie met Jarón, op zijn
+verzamelde voorbeelden. Daar kwamen K6 en K7 uit voort.
 
 ## Kwesties
 
@@ -32,10 +34,12 @@ kwestie staat niet in het plan.
 | K2 | De transcriptiehint werkt voor een deel van de gevallen | open (gemeten, niet opgelost) |
 | K3 | De aparte call levert meer aanhalingstekens in de tekst | open (gemeten, niet opgelost) |
 | K4 | Speech-to-text-fouten worden als taalfouten gecorrigeerd | open (niet beoordeeld) |
-| K5 | Correcties volgens de schrijfnorm op wat in spreektaal gewoon is | geparkeerd 2026-11-13 (eerst voorbeelden verzamelen) |
+| K5 | Correcties volgens de schrijfnorm op wat in spreektaal gewoon is | besloten 2026-12-29 (ADR-008 versie 1.3, ADR-035) |
+| K6 | Na de registerregel blijven correcties van het type "kan natuurlijker" | open (gemeten, niet opgelost) |
+| K7 | De uitleg is vaag: "use X as Y" zonder concrete zin | open (op Helium in de set niet meer gezien, in gebruik niet gemeten) |
 
 Bij K1 tot en met K4 staat tussen haakjes de status uit het plan: gemeten maar niet opgelost, of
-niet beoordeeld. K5 is bewust uitgesteld tot er echte voorbeelden zijn.
+niet beoordeeld.
 
 ## De metingen
 
@@ -88,6 +92,52 @@ gebruiker antwoordt `Ik vind zwart het lekkerst.`, 6 runs per variant:
 - het verborgen startbericht werd in de feedback niet genoemd (0 van 3);
 - drie runs via de echte route gaven ook `null`.
 
+### Registerregel en model, 29 december
+
+**Methode.** Nederlands B1 (het niveau dat Jarón gebruikt), zonder gesprekscontext, drie runs per
+zin, via `askGeminiForEvaluation`: de functie die `/api/evaluation` aanroept, zonder de
+toegangscontrole. Een kandidaat-prompt of -model draaide als kopie in de scratchpad, zodat er in
+`src/` niets veranderde. De laatste meting draaide de gebouwde code zelf. De correcties per run, met
+Jaróns oordelen bij de nulmeting, staan in `C:\_GitHub\lab-language-buddy\resources\register-nulmeting.md`,
+buiten de repo; het bouwplan is `specs/registerregel-en-model-van-de-corrector.md`.
+
+**De set.** Zeven zinnen die goede spreektaal zijn (R1–R6 van Jarón zelf, R7 het verzonnen voorbeeld
+uit K5) en twee controles. C1 is Jaróns zin "Ik heb net naar de markt gegaan. Nee, ben ik naar de
+markt gegaan en daar ik heb appels gekocht.": de echte fout is "daar ik heb", en de hulpwerkwoordfout
+heeft hij zelf hersteld. C2 is "Hun hebben gisteren een nieuwe auto gekocht.", het grensgeval van de
+registerregel. Het oordeel over R1–R7 is van Jarón: goede spreektaal, dus geen correctie.
+
+| | 3.1 Flash-Lite zonder regel | 3.1 Flash-Lite met regel | 3.5 Flash-Lite met regel | Helium met regel | Helium `low` met regel | Gebouwde code (Helium `low`) |
+|---|---|---|---|---|---|---|
+| Onterecht op de goede zinnen (van 21) | 14 | 12 | 8 | 12 | 12 | 12 |
+| C1: "daar ik heb" gevonden | 1/3 | 3/3 | 0/3 | 3/3 | 3/3 | 3/3 |
+| C1: feedback op de herstelde poging | 3/3 | 2/3 | 3/3 | 0/3 | 0/3 (één keer een compliment) | 0/3 |
+| C2: uitleg de goede kant op | 2/3 | 0/3 | 3/3 | 3/3 | 3/3 | 3/3 |
+| Mediaan latency | niet gemeten | niet gemeten | 0,7 s | 7,9 s, 10 van 27 boven 10 s | 1,8 s, max 3,4 s | 2,1 s, max 3,5 s |
+| Kosten per correctie | 1× | 1× | ~1,5× | ruim 30× | ~6×, ~$0,003 zonder geschiedenis | ~6× |
+
+Helium met standaard thinking draaide met een limiet van 8192: met 1024 liepen 22 van de 27 calls
+vast op status `incomplete`; met 8192 dacht Helium mediaan 2004 thought tokens per call (172 tot
+6451). Met `low` was het hoogste
+verbruik 467 thought- en output-tokens samen (mediaan 209). De kosten zijn gemeten tokens maal de
+lijstprijzen van 29-12-2026.
+
+Wat het laat zien:
+
+- Op flash-lite helpt de registerregel nauwelijks. Alleen R4 verdwijnt, en bij R1 gebruikt het
+  model de woorden van de regel om juist de verboden correctie te geven ("In informal speech, it
+  sounds more natural to connect these two sentences").
+- Flash-lite legt een echte fout ook verkeerd om uit: bij C2 met de regel 3 van 3 keer "use «Hun»
+  instead of [Zij]". Een leerder neemt dat over.
+- De zelfcorrectieregel van ADR-008 hield op flash-lite bij C1 niet, en op Helium wel.
+- R1 en R2 waren zonder regel geen registercorrecties: het model verzon er iets bij, en had het bij
+  "Nederlandstalig" mis. Met de regel op Helium verdween R1 bij de gebouwde code (0 van 3); R2 bleef.
+- Wat op Helium overblijft, is van het type "kan natuurlijker" (K6).
+
+**Voorbehoud.** Twee controlezinnen en drie runs per zin; een verschil van één run is ruis. Het
+verschil op de controles, 3 van 3 tegen 0 van 3, is duidelijk, maar smal. Zonder gesprekscontext kan
+de uitkomst anders zijn dan in gebruik; vóór en na is wel hetzelfde.
+
 ## De kwesties uitgewerkt
 
 ### K1 — Het spellingverbod houdt niet stand
@@ -99,6 +149,12 @@ prompts 10 van 10 waarvan 5 alleen spelling.
 **Wat de bron zegt.** Gemeten, niet opgelost. De regel over niet naar een fout zoeken veranderde
 niets op deze invoeren. De corrector geeft een correctie op de twee correcte zinnen niet (0 van 10).
 Het plan merkt op dat de heuristieken grof waren en de meting klein.
+
+**Nieuw geval in gebruik (vóór 29-12-2026, Jarón).** Ook na de aanscherping tot "NEVER EVER" (ADR-008)
+kreeg Jarón een correctie op hoe iets geschreven is: "When you use a number as an ordinal, like 2e,
+it is better to write it out as tweede in a sentence." Vermoedelijk schreef de speech-to-text "2e"
+voor wat Jarón als "tweede" uitsprak. De zin erbij is niet bewaard, en het geval zat niet in de
+meting van 29 december.
 
 Verwant: ADR-008 (Prompts van de corrector)
 
@@ -167,4 +223,51 @@ correcties verdwijnen. Waar de grens ligt, is een keuze van Jarón, te maken op 
 - Dan de regel formuleren en dezelfde set opnieuw draaien. Beide uitkomsten komen in dit journaal,
   bij de andere metingen.
 
-Verwant: ADR-008 (Prompts van de corrector), K1
+**Besluit (29-12-2026, Jarón).** Jarón verzamelde zeven correcties in `resources/spreektaal.md`
+(buiten de repo). Ze toonden vier problemen: spreektaal afgekeurd, een suggestie die zelf te formeel
+of fout was, een vage uitleg (K7) en een correctie op de schrijfwijze (K1). Deze ronde nam alleen
+register. Het vermoeden klopte: de prompt kreeg een eigen sectie `## Register` met informele
+standaardtaal als maatstaf; "hun hebben" en "groter als" blijven een correctie (ADR-008, versie
+1.3). Het meetplan hierboven is gevolgd, met negen zinnen in plaats van tien. De meting liet ook het
+tweede vermoeden zien: op flash-lite hielp de regel nauwelijks, en flash-lite miste of verdraaide
+echte fouten. Daarom draait de corrector nu op `gemini-helium` met `thinking_level: "low"`
+(ADR-035). De cijfers staan hierboven, bij "Registerregel en model, 29 december".
+
+Verwant: ADR-008 (Prompts van de corrector), ADR-035 (De corrector draait op Helium met weinig
+denken), K1, K6, K7
+
+### K6 — Na de registerregel blijven correcties van het type "kan natuurlijker"
+
+**Wat er open staat.** Op Helium met de registerregel zijn nog 12 van de 21 correcties op goede
+zinnen onterecht. Ze zijn samenhangend en klinken overtuigend, maar Jarón vindt zijn eigen zinnen
+goede spreektaal: "gesprekken voeren" in plaats van "conversaties hebben" (R3, 3 van 3, met "sounds
+a bit like a direct translation from English"), "kort geleden", "pas" of "laatst" in plaats van
+"recent" (R5), "die" in plaats van "dat" bij "alle twee" (R6), en een andere woordvolgorde voor "het
+gaat mij, uh, er meer om" (R2). Bij R5 stelde de gebouwde code twee keer "onlangs" voor, wat de
+regel juist verbiedt (te formeel).
+
+**Vermoeden (niet getoetst).** De Task-regel vraagt naar "vocabulary that could be more natural or
+precise" en een "nuance issue (technically correct but not what a native speaker would say)". Dat
+nodigt uit tot een alternatief dat net natuurlijker is, ook als het origineel goed is. De
+registerregel zegt het ene, de taak het andere. Op flash-lite viel dat niet op, omdat dat model de
+instructies slecht volgde. Deze regel bleef bij versie 1.3 bewust ongewijzigd, zodat er één wijziging
+tegelijk werd gemeten.
+
+**Meetplan voor als het wordt opgepakt.** Dezelfde set en methode als op 29 december, op de gebouwde
+code. Pas de Task-regel aan, draai opnieuw en vergelijk met de kolom "Gebouwde code". C1 en C2
+moeten 3 van 3 goed blijven.
+
+Verwant: ADR-008 (Prompts van de corrector), K5
+
+### K7 — De uitleg is vaag: "use X as Y" zonder concrete zin
+
+**Wat er open staat.** In Jaróns voorbeelden en in de nulmeting op flash-lite kwam een uitleg voor
+als "it is more natural to use «alle twee» as [allebei]": geen concrete nieuwe zin, en een "as" dat
+"in plaats van" bedoelt. In de nulmeting stond het in 7 van de 20 correcties. Jarón wil liever een
+concrete nieuwe zin krijgen.
+
+**Wat de bron zegt.** Op Helium (alle drie de varianten) kwam het in deze set niet meer voor. Of
+dat in gebruik standhoudt, is niet gemeten. Het hoort bij de sectie Format van de prompt, niet bij
+register.
+
+Verwant: ADR-008 (Prompts van de corrector), PDR-005 (Hoe de correctie eruitziet), K5

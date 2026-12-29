@@ -303,6 +303,12 @@ documents:
   - path: docs/grootboek/specs/elevenlabs-verbindt-terwijl-de-microfoon-opengaat.md
     what: Bouwplan voor ADR-034 in elevenlabs.ts, met de meting van 29-12-2026 (microfoon, token, socket), het geaccepteerde randgeval, de gevolgen voor de telling van tokens en het plafond van het bestand, en hoe je na de bouw opnieuw meet. Wegwerpdocument zodra het gebouwd is.
     read_when: je ADR-034 bouwt, reviewt of nameet.
+  - path: docs/grootboek/adr/adr-035-corrector-op-helium-met-weinig-denken.md
+    what: De corrector draait op gemini-helium met thinking_level low, de chat blijft op gemini-3.1-flash-lite; gekozen op kwaliteit na metingen (flash-lite miste echte fouten of legde ze verkeerd om uit), low vanwege de time-out van 10 s; MAX_OUTPUT_TOKENS blijft 1024; kosten ongeveer 6x per correctie, 3.5 Flash-Lite als terugvaloptie; vervangt ADR-003 voor de corrector.
+    read_when: je het model, het denkniveau of MAX_OUTPUT_TOKENS van een Gemini-call wijzigt; je de kosten of latency van de corrector beoordeelt.
+  - path: docs/grootboek/specs/registerregel-en-model-van-de-corrector.md
+    what: Bouwplan voor de registerregel van de corrector (ADR-008 versie 1.3) en ADR-035, met Jaróns voorbeelden, de besluiten over scope en grens, de letterlijke prompttekst, de meetset en de uitkomsten van vier metingen. Wegwerpdocument zodra het gebouwd is.
+    read_when: je de registerregel of de modelkeuze van de corrector bouwt, reviewt of nameet.
   - path: docs/grootboek/pdr/pdr-012-setup-formulier.md
     what: Hoe het setup-scherm is opgebouwd: één form, fieldset en legend per veld, aria-labelledby op de select, native radio's met anchor-indicator, mask-pijl, breedte van Start chat; overgezet uit plan.md.
     read_when: je het setup-scherm, de starter-toggle, de niveau-select of de breedte van de Start chat-knop wijzigt.
@@ -396,6 +402,9 @@ documents:
   - path: docs/grootboek/dft/dft-014-reconciliatie-na-adr-034.md
     what: Driftrapport; reconciliatie na ADR-034 (ElevenLabs verbindt terwijl de microfoon opengaat) — geen drift in de balans of src/lib/CLAUDE.md; ADR-034 landt in § 3 van de balans met akkoord van Jarón.
     read_when: je de connect-volgorde van een STT-provider verandert; je wilt zien hoe een kleine landing zonder drift gereconcilieerd is.
+  - path: docs/grootboek/dft/dft-015-reconciliatie-na-adr-035.md
+    what: Driftrapport; reconciliatie na ADR-035 (de corrector op Helium met weinig denken) en de registerregel van ADR-008 — geen drift in de balans of src/lib/CLAUDE.md; § 8 van de balans was al bijgewerkt met akkoord van Jarón; de keten van een Helium-correctie op een flash-lite-interaction is na de reconciliatie gemeten.
+    read_when: je het model of het denkniveau van een Gemini-call verandert, of een promptregel van de corrector toevoegt; je wilt zien hoe een modelwissel gereconcilieerd is.
   - path: docs/grootboek/registers
     what: YAML-registers (adr, hdr, pdr, dft, jnl) — de goedkope index van het grootboek; lees ze voordat je een record opent.
     read_when: je een beslissing, de status ervan of een open driftrapport in het grootboek zoekt.

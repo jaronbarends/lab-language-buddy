@@ -16,7 +16,7 @@ zin, en het model weet niet waarmee het de vorige keer opende: elk gesprek is vo
 eerste. **De variatie moet dus van buiten het model komen.** De server kiest daarom per gesprek een
 willekeurig onderwerp uit een vaste lijst van 46, gefilterd op niveau, en geeft dat mee in de
 openingszin. Het onderwerp geldt alleen voor de opening; daarna is het gesprek vrij, zoals nu. Dit
-document is het bouwplan en vervalt na oplevering. De productkeuze staat in PDR-024 (De AI opent
+document is het bouwplan en vervalt na oplevering. De productkeuze staat in PDR-025 (De AI opent
 met een willekeurig onderwerp uit een vaste lijst).
 
 ## Hoe het nu werkt
@@ -142,7 +142,7 @@ Jarón koos op 29-12-2026 voor deze versie.
 **Het denkwerk**
 - `C:\_GitHub\lab-language-buddy\resources\openingsonderwerpen.md` (buiten de repo): de vastgestelde
   lijst van 46 onderwerpen met de labels "vanaf B1".
-- `docs/grootboek/pdr/pdr-024-opening-met-een-onderwerp-uit-een-vaste-lijst.md`: de productkeuze
+- `docs/grootboek/pdr/pdr-025-opening-met-een-onderwerp-uit-een-vaste-lijst.md`: de productkeuze
   achter dit bouwplan.
 - `docs/grootboek/pdr/pdr-007-persona-van-de-ai.md`: de vrije gesprekspartner, die na de opening
   blijft gelden.

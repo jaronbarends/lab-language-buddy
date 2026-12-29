@@ -1,4 +1,4 @@
-# PDR-024: De AI opent met een willekeurig onderwerp uit een vaste lijst
+# PDR-025: De AI opent met een willekeurig onderwerp uit een vaste lijst
 
 - **Status:** implemented
 - **Date:** 2026-12-29

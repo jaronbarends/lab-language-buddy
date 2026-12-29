@@ -1,4 +1,4 @@
-# DFT-016: Reconciliatie na PDR-024 — geen drift; de balans krijgt de openingsonderwerpen
+# DFT-017: Reconciliatie na PDR-025 — geen drift; de balans krijgt de openingsonderwerpen
 
 - **Status:** resolved
 - **Date:** 2026-12-29
@@ -16,7 +16,7 @@
 (`5161050`), het laatst gereconcilieerd in DFT-015 (Reconciliatie na ADR-035 en de registerregel —
 geen drift; de modelwissel stond al in § 8), op `a2f3732`.
 **IST:** de code op `e0d64ae`, getoetst als working tree vlak vóór die commit. De wijziging hoort
-bij PDR-024 (De AI opent met een willekeurig onderwerp uit een vaste lijst).
+bij PDR-025 (De AI opent met een willekeurig onderwerp uit een vaste lijst).
 
 - `src/lib/opening-topics.ts` (nieuw): een constante lijst onderwerpen, elk met een minimumniveau
   (A1 of B1), en `pickOpeningTopic(level)`. Die kiest met `Math.random` een onderwerp waarvan het
@@ -52,7 +52,7 @@ getoetst aan de working tree.
   en "begintijd" in § 6).
   § 7 zegt alleen dat de chatrequest een union met discriminator `kind` is.
 - **§ 1** punt 1: de routes blijven stateless. `pickOpeningTopic` kiest uit een constante lijst en
-  onthoudt niets tussen gesprekken (PDR-024, "Geen geheugen"). Het onderwerp komt in de
+  onthoudt niets tussen gesprekken (PDR-025, "Geen geheugen"). Het onderwerp komt in de
   openingsbeurt bij Gemini terecht, net als het vaste startbericht ervoor; de geschiedenis blijft bij
   de leverancier.
 - **§ 2** en **§ 4**: geen nieuwe route en geen nieuwe pijl. De opening staat niet in het
@@ -62,7 +62,7 @@ getoetst aan de working tree.
   mockmodus heeft de opening geen onderwerp. Dat klopt met "Vooraf vastgelegde chat- en
   evaluatieantwoorden".
 - **§ 6**: geen nieuwe variabele of geheim.
-- **§ 7**: `aiStarts` blijft `{ kind, language, level }`. PDR-024 laat het contract bewust staan, en
+- **§ 7**: `aiStarts` blijft `{ kind, language, level }`. PDR-025 laat het contract bewust staan, en
   het commentaar bovenaan `opening-topics.ts` zegt dat ook.
 - **§ 8**: geen nieuwe technologie; de chat blijft op `gemini-3.1-flash-lite` (`MODEL` in
   `gemini-chat.ts`).
@@ -89,10 +89,10 @@ call op de server gebouwd"), dus een willekeurig onderwerp daarin zou elke beurt
 een technische randvoorwaarde die één verplaatsing breekt. Nu staat ze op twee plekken: het
 commentaar in `gemini-chat.ts` en de sectie "Waar het onderwerp gaat" van
 `docs/grootboek/specs/openingsonderwerpen.md`, een wegwerpdocument volgens zijn regel in
-`docs/index.yml`. PDR-024 noemt de plek in zijn landing, maar niet waarom (helemaal gelezen). Wordt de
+`docs/index.yml`. PDR-025 noemt de plek in zijn landing, maar niet waarom (helemaal gelezen). Wordt de
 spec opgeruimd, dan staat de reden alleen nog in een codecommentaar.
 
-**Landing: PDR-024 landt in § 3 van de balans.** Jarón keurde de tekst op 29-12-2026 goed,
+**Landing: PDR-025 landt in § 3 van de balans.** Jarón keurde de tekst op 29-12-2026 goed,
 volgens de communicatieplicht voor leidende documenten.
 
 De rij was:
@@ -104,21 +104,21 @@ De rij was:
 en werd deze twee rijen:
 
 ```
-| Prompt builder (`src/lib/prompt.ts`) | Bouwt bij elke request de system instruction voor de chatcall en voor de correctiecall. Begint de AI, dan bouwt hij ook de input van de openingscall: een vaste zin met het onderwerp. | ADR-019 (Chat-API en gespreksgeschiedenis), ADR-008 (Prompts van de corrector), PDR-024 (De AI opent met een willekeurig onderwerp uit een vaste lijst) |
-| Openingsonderwerpen (`src/lib/opening-topics.ts`) | De vaste lijst waaruit de chatroute een onderwerp kiest als de AI begint: willekeurig, gefilterd op niveau en zonder geheugen van eerdere gesprekken. Het onderwerp gaat in de input van de openingscall en niet in de system instruction, want die gaat bij elke call opnieuw mee: een willekeurig onderwerp daarin zou elke beurt wisselen. De server kiest het, dus de chatrequest heeft er geen veld voor. | PDR-024 |
+| Prompt builder (`src/lib/prompt.ts`) | Bouwt bij elke request de system instruction voor de chatcall en voor de correctiecall. Begint de AI, dan bouwt hij ook de input van de openingscall: een vaste zin met het onderwerp. | ADR-019 (Chat-API en gespreksgeschiedenis), ADR-008 (Prompts van de corrector), PDR-025 (De AI opent met een willekeurig onderwerp uit een vaste lijst) |
+| Openingsonderwerpen (`src/lib/opening-topics.ts`) | De vaste lijst waaruit de chatroute een onderwerp kiest als de AI begint: willekeurig, gefilterd op niveau en zonder geheugen van eerdere gesprekken. Het onderwerp gaat in de input van de openingscall en niet in de system instruction, want die gaat bij elke call opnieuw mee: een willekeurig onderwerp daarin zou elke beurt wisselen. De server kiest het, dus de chatrequest heeft er geen veld voor. | PDR-025 |
 ```
 
 In de `notitie` van de front matter kwam na "§ 8 bijgewerkt op 2026-12-29 voor ADR-035 (De
 corrector draait op Helium met weinig denken)." deze zin:
 
 ```
-§ 3 bijgewerkt op 2026-12-29 voor PDR-024 (De AI opent met een willekeurig onderwerp uit een vaste lijst).
+§ 3 bijgewerkt op 2026-12-29 voor PDR-025 (De AI opent met een willekeurig onderwerp uit een vaste lijst).
 ```
 
 Overwogen en afgewezen:
 
 - **Niets in de balans.** Dan staat de randvoorwaarde hierboven, zodra de spec is opgeruimd, alleen
-  nog in een codecommentaar, en is PDR-024 vanuit de balans niet te vinden.
+  nog in een codecommentaar, en is PDR-025 vanuit de balans niet te vinden.
 - **Alleen de rij prompt builder uitbreiden, met `opening-topics.ts` in de naam.** De lijst staat
   juist in een eigen bestand omdat ze los van de prompt verandert (`docs/code-architectuur.md`,
   regel 2.1). Wie het bestand in § 3 zoekt, vindt het dan niet aan het begin van een rij.
@@ -126,16 +126,16 @@ Overwogen en afgewezen:
   balans, en de lijst is inhoud, net als de promptregels van ADR-008.
 - **Een regel in `src/lib/CLAUDE.md` dat de lijst van Jarón is, zoals bij `refusal-notices.ts`.**
   Om dezelfde reden als besluit 2 van DFT-007: de regel staat al waar hij wordt toegepast, bovenaan
-  `opening-topics.ts` ("The list is his, word for word"), en in de gevolgen van PDR-024. Bij
+  `opening-topics.ts` ("The list is his, word for word"), en in de gevolgen van PDR-025. Bij
   `refusal-notices.ts` begint de wijziging in een ander bestand: een nieuwe reden in `RefusalSchema`
   geeft een compileerfout, en die stuurt een agent naar een tekst die hij niet mag verzinnen. Een
   onderwerp verandert alleen in `opening-topics.ts` zelf.
 
-**Kanttekening, geen drift.** De rij in § 9 noemt alleen de system prompt. PDR-024 houdt een
+**Kanttekening, geen drift.** De rij in § 9 noemt alleen de system prompt. PDR-025 houdt een
 geheugen voor recente onderwerpen open voor later, met een veld in de request aan `/api/chat`
 (Waarom, "Geen geheugen"). Zo'n veld komt in de input van een call terecht, niet in de system
 instruction, en valt dan niet onder de rij zoals die nu luidt. De spec zegt dat het veld begrensd
-moet zijn "omdat het in de prompt terechtkomt", maar de spec vervalt, en PDR-024 zegt het niet (grep
+moet zijn "omdat het in de prompt terechtkomt", maar de spec vervalt, en PDR-025 zegt het niet (grep
 op `begrensd`: geen treffers). Wordt dat veld gebouwd, dan hoort § 9 het te dekken. Nu is er niets
 te begrenzen.
 
@@ -164,7 +164,7 @@ geval is geen patroon.
 5. **Geen kostenregel.** Het tijdelijke kostenblok liep tot en met DFT-010 (Reconciliatie na
    ADR-032 — het besluit was nog niet geland).
 
-Verwant: PDR-024 (De AI opent met een willekeurig onderwerp uit een vaste lijst)
+Verwant: PDR-025 (De AI opent met een willekeurig onderwerp uit een vaste lijst)
 Verwant: PDR-007 (Persona van de AI)
 Verwant: DFT-015 (Reconciliatie na ADR-035 en de registerregel — geen drift; de modelwissel stond al
 in § 8)

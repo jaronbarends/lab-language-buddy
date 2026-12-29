@@ -186,3 +186,17 @@ dfts:
       - src/lib/CLAUDE.md
     getoetst-tegen: eefb2fc
     bestand: dft-013-reconciliatie-na-de-landing-van-adr-033.md
+  - id: "DFT-014"
+    titel: "Reconciliatie na ADR-034 — geen drift; de balans krijgt de verbindingsvolgorde"
+    status: resolved
+    datum: 2026-12-29
+    aanleiding: "Reconciliatie per pull request (HDR-026) voor de branch elevenlabs-parallel-connect: ca9f6ed laat de ElevenLabs-provider het token ophalen en de socket openen terwijl de microfoon opengaat (ADR-034), in src/lib/stt/elevenlabs.ts. Geen drift; ADR-034 landt in § 3 van de balans met akkoord van Jarón; src/lib/CLAUDE.md ongewijzigd; geen kostenregel"
+    bevindingen: 0
+    hoog: 0
+    midden: 0
+    laag: 0
+    documenten:
+      - docs/grootboek/software-architectuur.md
+      - src/lib/CLAUDE.md
+    getoetst-tegen: ca9f6ed
+    bestand: dft-014-reconciliatie-na-adr-034.md

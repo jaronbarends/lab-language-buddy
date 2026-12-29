@@ -116,6 +116,9 @@ Tot versie 1.1 (11-12-2026) stond de lifecycle-helper hier als uitgesteld en nog
   `src/app/api/stt/elevenlabs-token/route.ts` (de tokenroute) en `src/lib/stt/lifecycle.ts` (de
   gedeelde lifecycle-helper).
 - **Nog open.** Van F2 zijn scope B (de connect-volgorde, het token en de timer) en R8 (berichten
-  interpreteren als pure functie) nog niet gedaan. Het wisselen en configureren van de provider
+  interpreteren als pure functie) nog niet gedaan. Sinds 29-12-2026 haalt ElevenLabs het token op
+  en opent hij de socket terwijl de microfoon opengaat, en verbindt Deepgram nog erna: ADR-034 (STT
+  verbindt terwijl de microfoon opengaat). Wordt scope B opgepakt, dan is dat de volgorde die
+  gedeeld wordt. Het wisselen en configureren van de provider
   staat in ADR-009; de herstart en mitigaties van de native engine staan in ADR-010 (Native engine
   op iPhone: herstart en twee mitigaties).

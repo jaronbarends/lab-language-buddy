@@ -257,3 +257,14 @@ pdrs:
     beslissing: "Zonder cookie een eigen scherm bij het openen (de kop en een InfoFeedback met titel, geen knop, één tekst voor iedereen); een uitnodigingslink die niet werkt (onbekend of uitgezet) geeft op dat scherm een ErrorFeedback met titel, tenzij er al een geldig cookie is; boven de limiet, bij een uitgezette link en na K beurten of de maximale leeftijd het foutpaneel met een eigen titel en tekst, zonder Try again, alleen End session; een eigen tekst als de hele openbare link op is; een limiet zegt sorry, en bij de daglimieten en K beurten legt een tweede regel uit dat een gratis app zijn kosten beperkt"
     notitie: "Besluit van Jarón op 2026-12-22 en 2026-12-23 in het spec-gesprek over de landing van ADR-033 (specs/uitnodigingslinks-en-limieten.md). Afgevallen: de app openen en de eerste call laten falen; een zin over het beginscherm via display-mode: standalone; een apart scherm boven de limiet; Try again laten staan; een waarschuwing vóór het einde van een gesprek. Na zijn test (2026-12-24 en 2026-12-28) kwamen de melding voor een link die niet werkt en de herschreven teksten erbij; afgevallen: 'for AI usage' in de kostenregel (huisstijl § 8). De teksten zijn van Jarón. Geland op 2026-12-28 (DFT-013)"
     bestand: pdr-023-wat-een-gast-ziet-bij-een-weigering.md
+  - id: "PDR-024"
+    titel: "Een geluid als de microfoon klaar is"
+    status: implemented
+    versie: "1.0"
+    implementatie: 100
+    omgeving: prod
+    datum: 2026-12-29
+    implementatie-datum: 2026-12-29
+    beslissing: "Zodra de microfoon in een beurt luistert (het stipje verschijnt) klinkt een kort geluid: twee stijgende noten, een kwint (660 en 990 Hz), samen 210 ms, in code gemaakt; altijd aan, voor iedereen, zonder instelling; het speelt tot het einde; voorlopig geen geluid bij een mislukte microfoon"
+    notitie: "Uit het spec-gesprek van 29-12-2026 (JNL-004 K15), met Jaróns twee redenen: te vroeg beginnen te praten en niet naar het scherm willen kijken. Op het gehoor gekozen uit drie varianten op de iPhone; in twee rondes met ElevenLabs namen alle elf beurten op (spike-mic-ready-sound). Afgevallen: het wachten wegnemen in plaats van hoorbaar maken (blijft mogelijk, K15), een geluidsbestand, de vaste toon en de bloop, een schakelaar. Bouwplan in specs/geluid-als-de-microfoon-klaar-is.md. Bij de oplevering door Jarón getest op de iPhone met ElevenLabs en Deepgram: alles nam op, de stem van de AI bleef even luid. Gereconcilieerd in DFT-015"
+    bestand: pdr-024-geluid-als-de-microfoon-klaar-is.md

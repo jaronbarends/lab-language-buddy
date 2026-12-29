@@ -19,8 +19,8 @@ documents:
     what: Machineleesbaar contract (REQ-AH-11) — waarschuwings- en harde drempels en de besluiten per bestand over plafond en uitsluiting. Regelaantallen zijn een momentopname; REQ-AH-12 maakt ze live gemeten.
     read_when: een bestand over de waarschuwingsdrempel gaat; je een plafondbesluit vastlegt of herziet.
   - path: docs/huisstijl.md
-    what: Leidend document over hoe de app eruitziet en praat — karakter, betekenis van de kleuren, typografie, vorm, beweging, componenten, iconen, schrijfstijl van UI-tekst en een lijst afwijkingen; tokens bij naam, het waarom via de records (HDR-039).
-    read_when: je een scherm, component, kleur, animatie of UI-tekst toevoegt of wijzigt; je twijfelt welke kleur of welk component iets krijgt.
+    what: Leidend document over hoe de app eruitziet en praat — karakter, betekenis van de kleuren, typografie, vorm, beweging en geluid, componenten, iconen, schrijfstijl van UI-tekst en een lijst afwijkingen; tokens bij naam, het waarom via de records (HDR-039).
+    read_when: je een scherm, component, kleur, animatie, geluid of UI-tekst toevoegt of wijzigt; je twijfelt welke kleur of welk component iets krijgt.
   - path: docs/grootboek/CLAUDE.md
     what: Regels voor de grootboekmap — documenttypes, conventies, communicatieplicht.
     read_when: laadt vanzelf bij werk in docs/grootboek.
@@ -303,6 +303,12 @@ documents:
   - path: docs/grootboek/specs/elevenlabs-verbindt-terwijl-de-microfoon-opengaat.md
     what: Bouwplan voor ADR-034 in elevenlabs.ts, met de meting van 29-12-2026 (microfoon, token, socket), het geaccepteerde randgeval, de gevolgen voor de telling van tokens en het plafond van het bestand, en hoe je na de bouw opnieuw meet. Wegwerpdocument zodra het gebouwd is.
     read_when: je ADR-034 bouwt, reviewt of nameet.
+  - path: docs/grootboek/pdr/pdr-024-geluid-als-de-microfoon-klaar-is.md
+    what: Waarom er een kort geluid klinkt zodra de microfoon luistert (twee stijgende noten, 210 ms), altijd aan en zonder instelling, voorlopig zonder geluid bij een mislukte microfoon; op het gehoor gekozen op de iPhone; afgevallen het wachten wegnemen, een geluidsbestand, twee andere varianten en een schakelaar; uit JNL-004 K15.
+    read_when: je het geluid bij de microfoon, zijn klank of zijn moment wijzigt; je overweegt een schakelaar of een geluid bij een mislukte microfoon.
+  - path: docs/grootboek/specs/geluid-als-de-microfoon-klaar-is.md
+    what: Bouwplan voor PDR-024 — het geluid precies (uit de spike), wat de spikes op de iPhone lieten zien, de nieuwe module voor het geluid, playMicReadyChime en de hook useMicReadyChime, en de test met ElevenLabs en Deepgram. Wegwerpdocument zodra het gebouwd is.
+    read_when: je PDR-024 bouwt, reviewt of test.
   - path: docs/grootboek/pdr/pdr-012-setup-formulier.md
     what: Hoe het setup-scherm is opgebouwd: één form, fieldset en legend per veld, aria-labelledby op de select, native radio's met anchor-indicator, mask-pijl, breedte van Start chat; overgezet uit plan.md.
     read_when: je het setup-scherm, de starter-toggle, de niveau-select of de breedte van de Start chat-knop wijzigt.

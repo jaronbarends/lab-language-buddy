@@ -71,7 +71,7 @@ patronen:
   - patroon: id-with-title
     titel: "Een genummerd record wordt alleen met zijn id aangehaald"
     maatregel: HDR-038
-    beoordeeld-tot: 17
+    beoordeeld-tot: 23
     incidenten:
       - datum: 2026-10-21
         wat: "Een kaal requirement-id in een statusupdate, waardoor de lezer het zelf moet opzoeken"
@@ -117,6 +117,10 @@ patronen:
         aantal: 2
         wat: "Bij de reconciliatie van guest-access gaf de lead twee records een titel die niet uit het register kwam. PDR-023 heette in de balans en in berichten 'Wat een gast ziet bij een weigering', afgeleid uit de bestandsnaam; het register zegt 'Wat een gast ziet zonder toegang, boven de limiet of na K beurten'. HDR-035 kreeg in een bericht een verzonnen titel. De hook ving geen van beide: hij kijkt of er een omschrijving staat, niet of die klopt. Oordeel (Jarón, 2026-12-28): de maatregel hield. De maatstaf is of de lezer weet waar het document over gaat, niet of de titel exact gelijk is; de titel van PDR-023 haalde dat, die van HDR-035 maar half, want die suggereerde een bredere regel. Dat restrisico, een verzonnen titel die de reikwijdte verkeerd weergeeft, rechtvaardigt nu geen check tegen het register"
         bron: "de lead zelf, bij het opzoeken van de titel van HDR-035 na Jaróns akkoord op de balans"
+      - datum: 2026-12-29
+        aantal: 6
+        wat: "In de sessie over de open punten na de gastentoegang blokkeerde de hook guard-id-with-title zes beurten, samen tien ids zonder omschrijving bij hun eerste vermelding: ADR-033, PDR-022 en DFT-013 (die stonden met titel in de geplakte startprompt, maar niet in de berichten), HDR-026, DFT-006, DFT-010, ADR-032, DFT-011 en DFT-012 (vooral in een tabel of opsomming waarin een andere kolom de uitkomst noemde). Telkens volgde een aanvulling met de titels. Geboekt pas toen het patroon bij het opzoeken van een andere titel in beeld kwam. Oordeel (Jarón, 2026-12-29): de maatregel hield; de hook ving elke misser"
+        bron: "de Stop-hook guard-id-with-title, in de sessie over de open punten na de gastentoegang (op main)"
   - patroon: branch-before-edit
     titel: "Er wordt gewerkt op de integratiebranch voordat er een branch bestaat"
     maatregel: HDR-011
@@ -128,7 +132,7 @@ patronen:
   - patroon: document-not-fully-read
     titel: "Er wordt een bewering over een document gedaan zonder het volledig te lezen"
     maatregel: HDR-035
-    beoordeeld-tot: 7
+    beoordeeld-tot: 8
     incidenten:
       - datum: 2026-10-27
         wat: "Zei dat de README alleen lint en build noemt, op basis van een zoekopdracht naar npm run die regels mist die met npx beginnen; ook de typecheck stond erin"
@@ -152,7 +156,7 @@ patronen:
         wat: "Liet Jarón vóór de reconciliatie van guest-access /usage noteren omdat 'de tijdelijke kostenmeting' gold, op basis van de samenvatting van het eerdere deel van de sessie; het blok in docs/grootboek/CLAUDE.md zegt 'tot en met DFT-010', en DFT-011 en DFT-012 hebben al geen kostenregel. Het blok zelf staat er nog, hoewel het na DFT-010 weg had gemoeten. Oordeel (Jarón, 2026-12-28): de maatregel hield. HDR-035 gaat over een afwezigheidsclaim en was hier niet in het spel; de oorzaak is het verlopen blok, dat apart, buiten de PR van guest-access, wordt weggehaald"
         bron: "de agent zelf, bij het lezen van DFT-010 tijdens de reconciliatie"
       - datum: 2026-12-29
-        wat: "Bij de heroverweging van HDR-026 aan Jarón gemeld dat vier van de acht DFT's onder dat record iets vonden, afgeleid uit de titels in het DFT-register; het veld bevindingen van DFT-011 staat op 0 (de titel gaat over het moment van de reconciliatie, niet over drift). Het waren er drie. Jarón koos al op basis van het verkeerde getal"
+        wat: "Bij de heroverweging van HDR-026 aan Jarón gemeld dat vier van de acht DFT's onder dat record iets vonden, afgeleid uit de titels in het DFT-register; het veld bevindingen van DFT-011 staat op 0 (de titel gaat over het moment van de reconciliatie, niet over drift). Het waren er drie. Jarón koos al op basis van het verkeerde getal. Oordeel (Jarón, 2026-12-29): de maatregel hield; HDR-035 gaat over afwezigheidsclaims, en dit viel onder HDR-025"
         bron: "de agent zelf, bij het schrijven van de heroverweging in HDR-026"
   - patroon: date-assumed
     titel: "Een datum wordt aangenomen in plaats van van de klok gelezen"

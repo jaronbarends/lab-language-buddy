@@ -202,7 +202,7 @@ documents:
     what: Waarom een bericht dat Jarón iets laat beslissen of uitvoeren één beslissing of stap tegelijk voorlegt, met eerst waar we staan, en waarom losse korte vragen wel samen mogen; de drie incidenten van instructions-overloaded, wat is afgewogen (Stop-hook die telt, vaste slotregel) en hoe een volgend incident gelezen wordt.
     read_when: je Jarón iets laat beslissen of uitvoeren en twijfelt hoeveel er in één bericht past; een incident in instructions-overloaded wordt gelogd; je de werkafspraak wijzigt.
   - path: docs/grootboek/pdr/pdr-007-persona-van-de-ai.md
-    what: De AI is een algemene vriendelijke kennis met vrij onderwerp, 2 tot 4 zinnen en hooguit één vraag per beurt; overgezet uit plan.md.
+    what: De AI is een algemene vriendelijke kennis met vrij onderwerp, 2 tot 4 zinnen en hooguit één vraag per beurt; overgezet uit plan.md; de opening komt sinds versie 1.1 uit een vaste lijst (PDR-024).
     read_when: je de persona, de toon of de prompt-opbouw uit benoemde secties wijzigt of een nieuwe persona toevoegt.
   - path: docs/grootboek/pdr/pdr-008-knoppen.md
     what: Twee knopvarianten met eigen uitgeschakelde stijl, Reply als primaire knop en horizontale padding 16px; overgezet uit plan.md.
@@ -294,6 +294,12 @@ documents:
   - path: docs/grootboek/pdr/pdr-023-wat-een-gast-ziet-bij-een-weigering.md
     what: Wat een gast ziet zonder cookie (eigen scherm bij het openen), boven de limiet of met een uitgezette link, en na K beurten of de maximale leeftijd (het foutpaneel zonder Try again), met de teksten; uit het spec-gesprek over ADR-033.
     read_when: je het scherm zonder toegang, de meldingen bij een weigering of hun teksten bouwt of wijzigt.
+  - path: docs/grootboek/pdr/pdr-024-opening-met-een-onderwerp-uit-een-vaste-lijst.md
+    what: Begint de AI, dan opent hij over een willekeurig onderwerp uit een vaste lijst van 46, gefilterd op niveau (vanaf B1 voor meningen en terugblik); alleen de opening, geen geheugen; met de afgevallen opties.
+    read_when: je de opening van een gesprek, de onderwerpenlijst of de niveaufilter wijzigt; je herhalingen wilt vermijden.
+  - path: docs/grootboek/specs/openingsonderwerpen.md
+    what: Bouwplan voor PDR-024, met waarom de variatie van buiten het model moet komen, waar het onderwerp gaat (input, niet system instruction), de drie goedgekeurde teksten en hoe je het meet. Wegwerpdocument zodra het gebouwd is.
+    read_when: je PDR-024 bouwt, reviewt of nameet.
   - path: docs/grootboek/specs/uitnodigingslinks-en-limieten.md
     what: Bouwplan voor de landing van ADR-033 en PDR-023 — Convex (tabellen, check, internal functions, cron), de gedeelde check en de weigeringen, /i/<code>, het scherm zonder cookie, het ondertekende gesprekstoken, STT en Gemini, reducer en ErrorControls, env vars en deploy, de voorlopige getallen. Wegwerpdocument zodra het gebouwd is.
     read_when: je de uitnodigingslinks, de limieten of de weigeringen bouwt of reviewt.

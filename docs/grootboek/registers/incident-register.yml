@@ -322,3 +322,10 @@ patronen:
       - datum: 2026-12-29
         wat: "Jarón gemeld dat op :3000 een ander project (service-monitor) draaide en Language Buddy op :3001, en dat in een geheugennotitie gezet. De lus gaf de command lines in gesorteerde PID-volgorde, en de lead koppelde ze in netstat-volgorde aan de poorten; het was andersom. Op Jaróns eerste tegenwerping herhaalde de lead het zonder opnieuw te kijken; pas de tweede leidde tot een curl per poort"
         bron: "correctie van Jarón bij de test van de spike mic-ready-timing"
+  - patroon: approved-text-altered
+    titel: "Een door Jarón goedgekeurde tekst komt anders in de opdracht aan de builder dan hij hem zag"
+    maatregel:
+    incidenten:
+      - datum: 2026-12-29
+        wat: "Bij de openingsonderwerpen keurde Jarón voor de corrector 'a hidden system message that starts with \"…\" and names a topic', met de rest van de regel gelijk; de lead schreef in de opdracht aan de builder '; it made the partner speak first' in plaats van 'that made the partner speak first', zonder dat te melden. De builder nam het letterlijk over"
+        bron: "de reviewer van branch vary-opening-topics"

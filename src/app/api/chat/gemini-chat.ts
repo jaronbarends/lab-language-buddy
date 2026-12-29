@@ -2,7 +2,11 @@ import { GoogleGenAI } from "@google/genai";
 import { z } from "zod";
 
 import { ChatResponseSchema, type ChatRequestBody } from "@/lib/chat-schema";
-import { AI_STARTING_PROMPT, buildChatSystemInstruction } from "@/lib/prompt";
+import { pickOpeningTopic } from "@/lib/opening-topics";
+import {
+  buildAiStartingPrompt,
+  buildChatSystemInstruction,
+} from "@/lib/prompt";
 
 // Server only: reads the API key. Never import this from client code.
 
@@ -48,7 +52,12 @@ export async function askGemini(
     throw new Error("Missing GEMINI_API_KEY");
   }
 
-  const input = body.kind === "userTurn" ? body.input : AI_STARTING_PROMPT;
+  // The topic goes in the opening call's input, not in the system instruction: that is
+  // sent again on every call (see below), so a random topic there would change every turn.
+  const input =
+    body.kind === "userTurn"
+      ? body.input
+      : buildAiStartingPrompt(pickOpeningTopic(body.level));
 
   const ai = new GoogleGenAI({ apiKey });
 

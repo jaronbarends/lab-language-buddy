@@ -71,7 +71,7 @@ patronen:
   - patroon: id-with-title
     titel: "Een genummerd record wordt alleen met zijn id aangehaald"
     maatregel: HDR-038
-    beoordeeld-tot: 24
+    beoordeeld-tot: 25
     incidenten:
       - datum: 2026-10-21
         wat: "Een kaal requirement-id in een statusupdate, waardoor de lezer het zelf moet opzoeken"
@@ -124,6 +124,9 @@ patronen:
       - datum: 2026-12-29
         wat: "In het beslispunt over het model van de corrector noemde de lead JNL-004 voor het eerst kaal ('Volgens JNL-004 valt je normale gebruik…'), bij de kostensom die hij net uit dat journaal had gelezen; de hook guard-id-with-title blokkeerde de beurt en de lead stuurde een aanvulling met de titel. Oordeel (Jarón, 2026-12-29): de maatregel hield"
         bron: "de Stop-hook guard-id-with-title, in de sessie over de registerregel van de corrector (K5)"
+      - datum: 2026-12-29
+        wat: "Bij het hernummeren op vary-opening-topics noemde de lead DFT-016 van main en PDR-025 voor het eerst kaal in berichten aan Jarón; de hook blokkeerde de beurt en de lead stuurde een aanvulling. De hook kende PDR-025 niet, omdat hij de registers in repo leest en niet in de worktree. Oordeel (Jarón, 2026-12-29): de maatregel hield"
+        bron: "de Stop-hook guard-id-with-title, in de sessie die vanuit een worktree werkte"
   - patroon: branch-before-edit
     titel: "Er wordt gewerkt op de integratiebranch voordat er een branch bestaat"
     maatregel: HDR-011

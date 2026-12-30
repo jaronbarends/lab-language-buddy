@@ -75,13 +75,13 @@ pdrs:
   - id: "PDR-007"
     titel: "Persona van de AI"
     status: implemented
-    versie: "1.0"
+    versie: "1.1"
     implementatie: 100
     omgeving: geen
     datum: 2026-10-03
     implementatie-datum: 2026-10-03
     beslissing: "De AI is een algemene, vriendelijke kennis met een vrij onderwerp, 2 tot 4 zinnen per beurt en hooguit één vraag; benoemde persona's of scenariokaarten zijn een andere feature"
-    notitie: "Overgezet uit plan.md (HDR-015): open vraag die voor stage 2 is beslist. De datum (2026-10-03) is een aanname, de vraag noemt er geen. De prompt wordt uit benoemde secties opgebouwd zodat latere persona's onderdelen kunnen delen"
+    notitie: "Overgezet uit plan.md (HDR-015): open vraag die voor stage 2 is beslist. De datum (2026-10-03) is een aanname, de vraag noemt er geen. De prompt wordt uit benoemde secties opgebouwd zodat latere persona's onderdelen kunnen delen. Versie 1.1 (2026-12-29): de opening komt uit een vaste lijst (PDR-025); het gesprek daarna blijft vrij"
     bestand: pdr-007-persona-van-de-ai.md
   - id: "PDR-008"
     titel: "Knoppen"
@@ -268,3 +268,14 @@ pdrs:
     beslissing: "Zodra de microfoon in een beurt luistert (het stipje verschijnt) klinkt een kort geluid: twee stijgende noten, een kwint (660 en 990 Hz), samen 210 ms, in code gemaakt; altijd aan, voor iedereen, zonder instelling; het speelt tot het einde; voorlopig geen geluid bij een mislukte microfoon"
     notitie: "Uit het spec-gesprek van 29-12-2026 (JNL-004 K15), met Jaróns twee redenen: te vroeg beginnen te praten en niet naar het scherm willen kijken. Op het gehoor gekozen uit drie varianten op de iPhone; in twee rondes met ElevenLabs namen alle elf beurten op (op een spike-branch, daarna weggegooid). Afgevallen: het wachten wegnemen in plaats van hoorbaar maken (blijft mogelijk, K15), een geluidsbestand, de vaste toon en de bloop, een schakelaar. Bouwplan in specs/geluid-als-de-microfoon-klaar-is.md. Bij de oplevering door Jarón getest op de iPhone met ElevenLabs en Deepgram: alles nam op, de stem van de AI bleef even luid. Gereconcilieerd in DFT-016"
     bestand: pdr-024-geluid-als-de-microfoon-klaar-is.md
+  - id: "PDR-025"
+    titel: "De AI opent met een willekeurig onderwerp uit een vaste lijst"
+    status: implemented
+    versie: "1.0"
+    implementatie: 100
+    omgeving: prod
+    datum: 2026-12-29
+    implementatie-datum: 2026-12-29
+    beslissing: "Begint de AI het gesprek, dan kiest de server willekeurig een onderwerp uit een vaste lijst van 46 (32 voor iedereen, 14 vanaf B1), gefilterd op het niveau; het onderwerp geldt alleen voor de opening, daarna is het gesprek vrij (PDR-007); de opening is hooguit twee zinnen, met hooguit één korte zin over de AI vóór de vraag; geen geheugen, een onderwerp kan terugkomen; de lijst is van Jarón en staat in de code"
+    notitie: "Besluit van Jarón op 2026-12-29 (specs/openingsonderwerpen.md). Afgevallen: de lijst in de prompt met het model als kiezer (kiest niet echt willekeurig); het model eerst onderwerpen laten bedenken (tokens, minder grip); één lijst zonder niveaufilter; een thema voor het hele gesprek; recente onderwerpen vermijden (contractwijziging, kan later). Jarón voegde sport, relaties, politiek en religie toe aan de eerste versie van de agent. De lengteregel voor de opening kwam na zijn test, op elf beoordeelde openingen; daarna 14 van 16 gemeten openingen in twee zinnen. Getest door Jarón in de browser op 2026-12-29"
+    bestand: pdr-025-opening-met-een-onderwerp-uit-een-vaste-lijst.md

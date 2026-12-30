@@ -230,3 +230,17 @@ dfts:
       - src/lib/CLAUDE.md
     getoetst-tegen: 7d31f90
     bestand: dft-016-reconciliatie-na-pdr-024.md
+  - id: "DFT-017"
+    titel: "Reconciliatie na PDR-025 — geen drift; de balans krijgt de openingsonderwerpen"
+    status: resolved
+    datum: 2026-12-29
+    aanleiding: "Reconciliatie per pull request (HDR-026) voor de branch vary-opening-topics: e0d64ae voegt src/lib/opening-topics.ts toe en laat src/app/api/chat/gemini-chat.ts bij aiStarts een onderwerp uit die lijst meegeven in de input van de openingscall, gebouwd in src/lib/prompt.ts (PDR-025). Geen drift; PDR-025 landt in § 3 van de balans (een rij voor opening-topics.ts en een zin in de rij prompt builder) met akkoord van Jarón; src/lib/CLAUDE.md ongewijzigd; § 9 blijft waar, met een kanttekening voor een later veld voor recente onderwerpen; geen kostenregel"
+    bevindingen: 0
+    hoog: 0
+    midden: 0
+    laag: 0
+    documenten:
+      - docs/grootboek/software-architectuur.md
+      - src/lib/CLAUDE.md
+    getoetst-tegen: 1ba4342
+    bestand: dft-017-reconciliatie-na-pdr-025.md

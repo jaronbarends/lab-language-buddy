@@ -21,3 +21,6 @@ wordt, is op het moment van dit besluit nog niet gebouwd.
 
 - Inmiddels bestaan er wel gedeelde secties in `src/lib/prompt.ts` (`sharedContextSection` en
   `sharedConstraintsSection`) (uit de code, niet uit het plan).
+- Sinds 29-12-2026 kiest de AI het onderwerp van de opening niet meer zelf: de server geeft een
+  willekeurig onderwerp uit een vaste lijst mee (PDR-025, De AI opent met een willekeurig onderwerp
+  uit een vaste lijst). Na de opening blijft het gesprek vrij, zoals dit record zegt.
